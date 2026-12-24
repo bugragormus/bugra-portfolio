@@ -1,35 +1,13 @@
-import localFont from "next/font/local";
-import type { Metadata } from "next";
 import "./globals.css";
-import { PortfolioProvider } from "@/context/PortfolioContext";
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import { ViewModeProvider } from "@/context/ViewModeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 
-const jakarta = localFont({
-  src: "../../public/fonts/Jakarta.ttf",
-  weight: "200 800",
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const instrument = localFont({
-  src: "../../public/fonts/Serif.ttf",
-  style: "italic",
-  weight: "400",
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const dmMono = localFont({
-  src: "../../public/fonts/Mono.ttf",
-  weight: "400",
-  variable: "--font-dm-mono",
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://bugragormus.dev"),
-  title: "Buğra Görmüş — Software & AI Engineer",
+export const metadata = {
+  title: "Buğra Görmüş | Software Engineer & Data Scientist",
   description:
-    "Buğra Görmüş in Lugano, Switzerland. Native macOS apps, industrial machine learning and full-stack engineering.",
+    "Personal portfolio of Buğra Görmüş, Software Engineer and Data Scientist. High-performance native systems, predictive machine learning, and enterprise data architectures.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -41,13 +19,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${instrument.variable} ${dmMono.variable}`}
-      suppressHydrationWarning
-    >
-      <body suppressHydrationWarning>
-        <PortfolioProvider>{children}</PortfolioProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
+        <LanguageProvider>
+          <ViewModeProvider>
+            <Header />
+            <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+              {children}
+            </main>
+            <Footer />
+          </ViewModeProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
