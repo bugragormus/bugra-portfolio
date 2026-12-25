@@ -72,9 +72,9 @@ export default function CaseStudyView({ project }: { project: ProjectItem }) {
         <div className="mb-12">
           {project.gallery && project.gallery.length >= 2 ? (
             <div
-              className={`grid gap-4 ${
+              className={`grid gap-4 items-start ${
                 project.gallery.length === 4
-                  ? "grid-cols-2 lg:grid-cols-4"
+                  ? "grid-cols-1 sm:grid-cols-2"
                   : project.gallery.length === 3
                   ? "grid-cols-1 sm:grid-cols-3"
                   : "grid-cols-1 md:grid-cols-2"

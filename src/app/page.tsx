@@ -26,47 +26,28 @@ export default function HomePage() {
 
   return (
     <div className="shell">
-      {/* 1. Compact Personal Hero — lets MyGent peek above the fold */}
-      <section className="pt-10 pb-10 md:pt-14 md:pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      {/* 1. Compact Personal Hero with intentional portrait composition */}
+      <section className="pt-10 pb-10 md:pt-12 md:pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8">
-            <div className="flex items-center gap-3.5 mb-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/work/portrait.webp"
-                alt="Buğra Görmüş"
-                width={52}
-                height={52}
-                className="w-[52px] h-[52px] rounded-full object-cover border shrink-0"
-                style={{ borderColor: "var(--line)" }}
-              />
-              <div className="flex flex-col leading-snug">
-                <span className="text-[0.95rem] font-semibold" style={{ color: "var(--ink)" }}>
-                  {siteText.brand}
-                </span>
-                <span className="text-[0.875rem]" style={{ color: "var(--muted)" }}>
-                  {t(siteText.role, locale)}
-                </span>
-              </div>
-            </div>
-
             <h1
-              className="font-semibold tracking-[-0.035em] leading-[1.08]"
+              className="font-semibold tracking-[-0.035em] leading-[1.06]"
               style={{
-                fontSize: "clamp(2.25rem, 4.6vw, 3.75rem)",
+                fontSize: "clamp(2.25rem, 4.4vw, 3.65rem)",
                 color: "var(--ink)",
-                maxWidth: "18ch",
               }}
             >
-              {t(siteText.hero.headline, locale)}
+              <span className="block">{t(siteText.hero.headlineLine1, locale)}</span>
+              <span className="block" style={{ color: "var(--muted)" }}>
+                {t(siteText.hero.headlineLine2, locale)}
+              </span>
             </h1>
-          </div>
 
-          <div className="lg:col-span-4">
-            <p className="text-[1rem] leading-[1.6]" style={{ color: "var(--muted)" }}>
+            <p className="text-[1.0625rem] leading-[1.6] mt-5 max-w-[58ch]" style={{ color: "var(--muted)" }}>
               {t(siteText.hero.subcopy, locale)}
             </p>
-            <div className="flex flex-wrap items-center gap-3 mt-5">
+
+            <div className="flex flex-wrap items-center gap-3 mt-6">
               <Link href="#selected-work" className="btn-dark">
                 {t(siteText.hero.selectedWork, locale)}
               </Link>
@@ -79,22 +60,61 @@ export default function HomePage() {
                 {t(siteText.hero.resume, locale)}
                 <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
               </a>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-4 text-[0.875rem]" style={{ color: "var(--muted)" }}>
-              <a href={linksMeta.github} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+              <a
+                href={linksMeta.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link text-[0.9rem] ml-2 inline-flex items-center gap-1 min-h-[44px]"
+                style={{ color: "var(--muted)" }}
+              >
                 GitHub <ArrowUpRight size={13} aria-hidden="true" />
               </a>
-              <Link href="/contact" className="text-link">
+              <Link
+                href="/contact"
+                className="text-link text-[0.9rem] ml-1 inline-flex items-center min-h-[44px]"
+                style={{ color: "var(--muted)" }}
+              >
                 {t(siteText.hero.contact, locale)}
               </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex items-center lg:justify-end gap-5">
+            <div className="flex flex-col lg:items-end lg:text-right">
+              <span className="text-[1.05rem] font-semibold" style={{ color: "var(--ink)" }}>
+                {siteText.brand}
+              </span>
+              <span className="text-[0.85rem] mt-0.5" style={{ color: "var(--muted)" }}>
+                {locale === "en" ? "Lugano, Switzerland" : "Lugano, İsviçre"}
+              </span>
+              <span className="meta-label mt-1.5">
+                {locale === "en" ? "MSc AI · USI" : "Yapay Zekâ YL · USI"}
+              </span>
+            </div>
+            <div
+              className="w-[88px] h-[88px] sm:w-[116px] sm:h-[116px] overflow-hidden border shrink-0"
+              style={{
+                borderRadius: "var(--radius-md)",
+                borderColor: "var(--line)",
+                backgroundColor: "#ECEBE6",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/portrait.webp"
+                alt="Buğra Görmüş"
+                width={640}
+                height={640}
+                className="w-full h-full object-cover block"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Selected Work — Curated Product Exhibition */}
-      <section id="selected-work" className="pt-4 pb-16 md:pb-24">
-        <div className="flex items-baseline justify-between mb-6">
+      {/* 2. Selected Work */}
+      <section id="selected-work" className="pt-2 pb-16 md:pb-20">
+        <div className="flex items-baseline justify-between mb-5">
           <h2 className="meta-label uppercase tracking-[0.08em]">
             {t(siteText.home.selectedTitle, locale)}
           </h2>
@@ -103,7 +123,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* 01 — MyGent Full-width Graphite Flagship */}
+        {/* Flagship 01 — MyGent (Dominant product UI + complementary overview + verified outputs) */}
         <Link
           href={`/projects/${mygent.slug}`}
           className="showcase-card block mb-6"
@@ -113,20 +133,18 @@ export default function HomePage() {
             color: "#F8F8F6",
           }}
         >
-          <div className="p-6 md:p-8 lg:p-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div className="p-6 md:p-8 lg:p-9">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
-                <div className="flex flex-wrap items-center gap-2.5 meta-label" style={{ color: "var(--graphite-muted)" }}>
-                  <span>01</span>
-                  <span aria-hidden="true">·</span>
+                <div className="flex flex-wrap items-center gap-2 meta-label" style={{ color: "var(--graphite-muted)" }}>
                   <span>{t(mygent.domain, locale)}</span>
                   <span aria-hidden="true">·</span>
                   <span style={{ color: "#E2836E" }}>{t(mygent.status, locale)}</span>
                 </div>
-                <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] mt-2 text-white">
+                <h3 className="text-[clamp(1.75rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] mt-1.5 text-white">
                   {mygent.name}
                 </h3>
-                <p className="text-[1rem] mt-2 max-w-[58ch] leading-[1.55]" style={{ color: "#C9C9C3" }}>
+                <p className="text-[0.98rem] mt-2 max-w-[64ch] leading-[1.55]" style={{ color: "#C9C9C3" }}>
                   {t(mygent.tagline, locale)}
                 </p>
               </div>
@@ -136,28 +154,10 @@ export default function HomePage() {
               </span>
             </div>
 
-            {/* Real native macOS windows */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+            {/* Dominant macOS UI (8 cols) + Secondary UI & workflow outputs (4 cols) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
               <div
-                className="overflow-hidden border"
-                style={{
-                  borderRadius: "var(--radius-md)",
-                  borderColor: "var(--graphite-line)",
-                  backgroundColor: "var(--graphite-card)",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/mygent/ui-overview-en.webp"
-                  alt={locale === "en" ? "MyGent native macOS Overview window" : "MyGent yerel macOS Genel Bakış penceresi"}
-                  width={1500}
-                  height={1138}
-                  loading="eager"
-                  className="zoom-media w-full h-full object-cover object-top block"
-                />
-              </div>
-              <div
-                className="overflow-hidden border"
+                className="lg:col-span-8 overflow-hidden border"
                 style={{
                   borderRadius: "var(--radius-md)",
                   borderColor: "var(--graphite-line)",
@@ -167,62 +167,83 @@ export default function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/work/mygent/ui-agents.webp"
-                  alt={locale === "en" ? "MyGent Agent Studio with 12 configurable templates" : "12 şablonlu MyGent Ajan Stüdyosu"}
+                  alt={locale === "en" ? "MyGent Agent Studio native macOS interface" : "MyGent Ajan Stüdyosu yerel macOS arayüzü"}
                   width={1600}
                   height={1045}
                   loading="eager"
                   className="zoom-media w-full h-full object-cover object-top block"
                 />
               </div>
-            </div>
 
-            {/* Real verified local generation outputs contact sheet */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-              {[
-                { src: "/work/mygent/s2-outdoor.webp", alt: "MyGent outdoor jacket reference output" },
-                { src: "/work/mygent/s6-profile.webp", alt: "MyGent side profile reference output" },
-                { src: "/work/mygent/s7-lighting.webp", alt: "MyGent lighting variation output" },
-                { src: "/work/mygent/s8-mug.webp", alt: "MyGent ceramic mug hybrid output" },
-                { src: "/work/mygent/cmp-prompt.webp", alt: "MyGent prompt-only baseline output" },
-                { src: "/work/mygent/cmp-ref.webp", alt: "MyGent single-reference output" },
-              ].map((img) => (
+              <div className="lg:col-span-4 flex flex-col gap-3">
                 <div
-                  key={img.src}
-                  className="aspect-square overflow-hidden border"
+                  className="overflow-hidden border flex-1"
                   style={{
-                    borderRadius: "var(--radius-sm)",
+                    borderRadius: "var(--radius-md)",
                     borderColor: "var(--graphite-line)",
                     backgroundColor: "var(--graphite-card)",
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={img.src}
-                    alt={img.alt}
-                    width={512}
-                    height={512}
-                    loading="lazy"
-                    className="zoom-media w-full h-full object-cover block"
+                    src="/work/mygent/ui-overview-en.webp"
+                    alt={locale === "en" ? "MyGent macOS Overview workspace" : "MyGent macOS Genel Bakış ekranı"}
+                    width={1500}
+                    height={1138}
+                    loading="eager"
+                    className="zoom-media w-full h-full object-cover object-top block"
                   />
                 </div>
-              ))}
+
+                <div className="grid grid-cols-4 gap-2">
+                  {[
+                    { src: "/work/mygent/s2-outdoor.webp", alt: "Generated outdoor scene" },
+                    { src: "/work/mygent/s6-profile.webp", alt: "Generated profile study" },
+                    { src: "/work/mygent/s7-lighting.webp", alt: "Generated lighting study" },
+                    { src: "/work/mygent/s8-mug.webp", alt: "Generated product study" },
+                  ].map((img) => (
+                    <div
+                      key={img.src}
+                      className="aspect-square overflow-hidden border"
+                      style={{
+                        borderRadius: "var(--radius-sm)",
+                        borderColor: "var(--graphite-line)",
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        width={512}
+                        height={512}
+                        loading="lazy"
+                        className="zoom-media w-full h-full object-cover block"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div
-              className="flex flex-wrap items-center justify-between gap-3 mt-6 pt-5 border-t meta-label"
+              className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t meta-label"
               style={{ borderColor: "var(--graphite-line)", color: "var(--graphite-muted)" }}
             >
-              <span>Swift 6 · SwiftUI · FastAPI · MLX · mflux · llama.cpp · mlx-audio</span>
               <span>
                 {locale === "en"
-                  ? "Actual local benchmark outputs · Apple M4 Pro (24 GB)"
-                  : "Gerçek yerel ölçüm çıktıları · Apple M4 Pro (24 GB)"}
+                  ? "8 local models · 22 workflow nodes · 30-min soak (35/35)"
+                  : "8 yerel model · 22 iş akışı düğümü · 30 dk test (35/35)"}
+              </span>
+              <span>
+                {locale === "en"
+                  ? "Apple M4 Pro · 24 GB unified memory"
+                  : "Apple M4 Pro · 24 GB birleşik bellek"}
               </span>
             </div>
           </div>
         </Link>
 
-        {/* 02 & 03 — TakeTrace & OnCue Complementary Showcases */}
+        {/* 02 & 03 — TakeTrace (transformation story) & OnCue (macOS Multi-View) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           {/* TakeTrace */}
           <Link
@@ -231,18 +252,18 @@ export default function HomePage() {
             style={{ backgroundColor: "#171819", borderColor: "#2C2E30", color: "#F8F8F6" }}
           >
             <div className="p-6 md:p-7">
-              <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="flex items-center justify-between gap-3 mb-3.5">
                 <div className="flex items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/work/taketrace/icon.webp"
-                    alt="TakeTrace icon"
+                    alt="TakeTrace"
                     width={36}
                     height={36}
                     className="rounded-lg bg-white p-0.5 block"
                   />
                   <div>
-                    <h3 className="text-[1.45rem] font-semibold tracking-[-0.025em] text-white leading-tight">
+                    <h3 className="text-[1.4rem] font-semibold tracking-[-0.025em] text-white leading-tight">
                       {taketrace.name}
                     </h3>
                     <span className="meta-label" style={{ color: "#9C9EA2" }}>
@@ -253,20 +274,32 @@ export default function HomePage() {
                 <ArrowUpRight size={18} className="text-[#9C9EA2] shrink-0" aria-hidden="true" />
               </div>
 
-              <p className="text-[0.95rem] leading-[1.55] mb-5" style={{ color: "#C8CACD" }}>
+              <p className="text-[0.94rem] leading-[1.55] mb-5" style={{ color: "#C8CACD" }}>
                 {t(taketrace.tagline, locale)}
               </p>
 
-              <div className="aspect-[16/9] overflow-hidden border" style={{ borderRadius: "var(--radius-md)", borderColor: "#2C2E30" }}>
+              <div className="aspect-[16/9] overflow-hidden border mb-4" style={{ borderRadius: "var(--radius-md)", borderColor: "#2C2E30" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/work/taketrace/frames.webp"
-                  alt={locale === "en" ? "TakeTrace sample video frames used for timeline matching" : "TakeTrace zaman çizelgesi eşleştirmesinde kullanılan örnek video kareleri"}
+                  alt={locale === "en" ? "TakeTrace sample frames matched back to raw camera clips" : "TakeTrace ham kamera klipleriyle eşleştirilen örnek kareler"}
                   width={1200}
                   height={675}
                   loading="lazy"
                   className="zoom-media w-full h-full object-cover block"
                 />
+              </div>
+
+              {/* Clear visual transformation strip */}
+              <div
+                className="grid grid-cols-3 gap-2 pt-3 border-t meta-label text-center"
+                style={{ borderColor: "#2C2E30", color: "#B8BABE" }}
+              >
+                <span>{locale === "en" ? "1. Finished cut" : "1. Bitmiş video"}</span>
+                <span>{locale === "en" ? "2. Frame + audio match" : "2. Kare + ses eşleştirme"}</span>
+                <span style={{ color: "#E2836E" }}>
+                  {locale === "en" ? "3. FCP7 XML timeline" : "3. FCP7 XML çizelge"}
+                </span>
               </div>
             </div>
           </Link>
@@ -278,9 +311,9 @@ export default function HomePage() {
             style={{ backgroundColor: "#11161C", borderColor: "#242E38", color: "#F8F8F6" }}
           >
             <div className="p-6 md:p-7">
-              <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="flex items-center justify-between gap-3 mb-3.5">
                 <div>
-                  <h3 className="text-[1.45rem] font-semibold tracking-[-0.025em] text-white leading-tight">
+                  <h3 className="text-[1.4rem] font-semibold tracking-[-0.025em] text-white leading-tight">
                     {oncue.name}
                   </h3>
                   <span className="meta-label" style={{ color: "#93A2B2" }}>
@@ -290,7 +323,7 @@ export default function HomePage() {
                 <ArrowUpRight size={18} className="text-[#93A2B2] shrink-0" aria-hidden="true" />
               </div>
 
-              <p className="text-[0.95rem] leading-[1.55] mb-5" style={{ color: "#C5CFD9" }}>
+              <p className="text-[0.94rem] leading-[1.55] mb-5" style={{ color: "#C5CFD9" }}>
                 {t(oncue.tagline, locale)}
               </p>
 
@@ -298,7 +331,7 @@ export default function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/work/oncue/mac-multiview.webp"
-                  alt={locale === "en" ? "OnCue macOS 4-screen Multi-View media player interface" : "OnCue macOS 4 ekranlı Multi-View medya oynatıcı arayüzü"}
+                  alt={locale === "en" ? "OnCue macOS 4-screen Multi-View interface" : "OnCue macOS 4 ekranlı Multi-View arayüzü"}
                   width={1500}
                   height={1061}
                   loading="lazy"
@@ -309,27 +342,27 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* 04 — RetinalVision-XAI Research Feature */}
+        {/* 04 — RetinalVision-XAI */}
         <Link
           href={`/projects/${retinal.slug}`}
           className="showcase-card block"
           style={{ backgroundColor: "var(--surface)", borderColor: "var(--line)" }}
         >
-          <div className="p-6 md:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
               <div className="flex flex-wrap items-center gap-2 meta-label mb-2">
-                <span>04</span>
-                <span aria-hidden="true">·</span>
                 <span>{t(retinal.domain, locale)}</span>
+                <span aria-hidden="true">·</span>
+                <span>{locale === "en" ? "Academic research" : "Akademik araştırma"}</span>
               </div>
-              <h3 className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold tracking-[-0.03em]" style={{ color: "var(--ink)" }}>
+              <h3 className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-[-0.03em]" style={{ color: "var(--ink)" }}>
                 {retinal.name}
               </h3>
-              <p className="text-[0.95rem] leading-[1.6] mt-3" style={{ color: "var(--muted)" }}>
+              <p className="text-[0.94rem] leading-[1.6] mt-2.5" style={{ color: "var(--muted)" }}>
                 {t(retinal.tagline, locale)}
               </p>
 
-              <div className="flex flex-col gap-2 mt-6">
+              <div className="flex flex-col gap-2 mt-5">
                 {retinalChartRows.slice(0, 4).map((row, idx) => (
                   <div key={row.label} className="grid grid-cols-12 items-center gap-2">
                     <span className="col-span-5 text-[0.78rem] truncate" style={{ color: idx === 0 ? "var(--ink)" : "var(--muted)", fontWeight: idx === 0 ? 600 : 400 }}>
@@ -350,16 +383,18 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium mt-6" style={{ color: "var(--ink)" }}>
-                {t(siteText.home.caseStudyLink, locale)} <ArrowRight size={14} aria-hidden="true" />
-              </span>
+              <p className="meta-label mt-4">
+                {locale === "en"
+                  ? "Benchmark on 4,127 fundus scans · not clinically validated"
+                  : "4.127 görüntü üzerinde ölçüm · klinik onaylı değildir"}
+              </p>
             </div>
 
             <div className="lg:col-span-7 overflow-hidden border" style={{ borderRadius: "var(--radius-md)", borderColor: "var(--line)", backgroundColor: "#0B0F19" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/work/retinal/gradcam-live.webp"
-                alt={locale === "en" ? "RetinalVision-XAI live Grad-CAM lesion heatmap interface" : "RetinalVision-XAI canlı Grad-CAM ısı haritası arayüzü"}
+                alt={locale === "en" ? "RetinalVision-XAI live Grad-CAM heatmap overlay" : "RetinalVision-XAI canlı Grad-CAM ısı haritası"}
                 width={1500}
                 height={940}
                 loading="lazy"
@@ -370,7 +405,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* 3. More Independent Products — Visually Differentiated Exhibition */}
+      {/* 3. Additional Independent Products — 2x2 balanced showcase */}
       <section className="py-12 md:py-16 border-t" style={{ borderColor: "var(--line)" }}>
         <div className="flex items-baseline justify-between mb-6">
           <h2 className="section-heading">{t(siteText.home.moreTitle, locale)}</h2>
@@ -379,78 +414,110 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* MoonTicket — Nocturnal warm gold/ink */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Moon Ticket — Artwork + real iPhone screen */}
           <Link
             href={`/projects/${moonticket.slug}`}
-            className="showcase-card flex flex-col justify-between p-5"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "#100D13", borderColor: "#2B222E", color: "#F6E6CA" }}
           >
-            <div>
-              <div className="aspect-[5/4] overflow-hidden mb-4" style={{ borderRadius: "var(--radius-sm)" }}>
+            <div className="grid grid-cols-12 gap-3 mb-5 items-stretch">
+              <div className="col-span-8 aspect-[5/4] overflow-hidden" style={{ borderRadius: "var(--radius-sm)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/work/moonticket/kyoto-train.webp"
-                  alt="MoonTicket Night Train to Kyoto"
+                  alt="Moon Ticket Night Train to Kyoto"
                   width={1200}
                   height={960}
                   loading="lazy"
                   className="zoom-media w-full h-full object-cover block"
                 />
               </div>
+              <div className="col-span-4 aspect-[9/19] overflow-hidden self-center" style={{ borderRadius: "var(--radius-sm)" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/moonticket/01-train.webp"
+                  alt="Moon Ticket iPhone listening interface"
+                  width={900}
+                  height={1956}
+                  loading="lazy"
+                  className="zoom-media w-full h-full object-cover block"
+                />
+              </div>
+            </div>
+            <div>
               <span className="meta-label" style={{ color: "#C0AEA0" }}>
-                {t(moonticket.status, locale)}
+                {t(moonticket.status, locale)} · iOS
               </span>
-              <h3 className="text-[1.2rem] font-semibold mt-1 text-[#F6E6CA]">{moonticket.name}</h3>
-              <p className="text-[0.875rem] mt-1.5 leading-[1.5]" style={{ color: "#C0AEA0" }}>
+              <h3 className="text-[1.35rem] font-semibold mt-1 text-[#F6E6CA]">{moonticket.name}</h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#C0AEA0" }}>
                 {locale === "en"
-                  ? "Atmospheric bedtime audio journeys for iPhone."
-                  : "iPhone için atmosferik sesli uyku yolculukları."}
+                  ? "“Fall asleep somewhere else.” Ticketed nocturnal audio journeys for iPhone."
+                  : "“Başka bir yerde uykuya dal.” iPhone için biletli gece ses yolculukları."}
               </p>
             </div>
           </Link>
 
-          {/* SETTLY — Black & Acid Green */}
+          {/* SETTLY — Dual iPhone composition in Black & Volt Acid Green */}
           <Link
             href={`/projects/${settly.slug}`}
-            className="showcase-card flex flex-col justify-between p-5"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "#121214", borderColor: "#262629", color: "#FFFFFF" }}
           >
-            <div className="aspect-[5/4] overflow-hidden mb-4 flex items-center justify-center p-2" style={{ borderRadius: "var(--radius-sm)", backgroundColor: "#1A1A1D" }}>
+            <div
+              className="flex items-center justify-center gap-4 px-4 pt-4 pb-2 mb-5 overflow-hidden"
+              style={{
+                borderRadius: "var(--radius-sm)",
+                backgroundColor: "#18181B",
+                maxHeight: "290px",
+              }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/work/settly/iphone-discover.webp"
-                alt={locale === "en" ? "SETTLY iPhone discovery screen" : "SETTLY iPhone keşfet ekranı"}
+                alt={locale === "en" ? "SETTLY gym-partner discovery screen" : "SETTLY spor arkadaşı keşfet ekranı"}
                 width={900}
                 height={1956}
                 loading="lazy"
-                className="h-full w-auto rounded-lg block zoom-media"
+                className="h-[260px] w-auto rounded-xl border border-[#2C2C30] block zoom-media"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/settly/iphone-profile.webp"
+                alt={locale === "en" ? "SETTLY user profile and weekly goal screen" : "SETTLY profil ve haftalık hedef ekranı"}
+                width={900}
+                height={1956}
+                loading="lazy"
+                className="h-[260px] w-auto rounded-xl border border-[#2C2C30] block zoom-media"
               />
             </div>
             <div>
               <span className="meta-label" style={{ color: "#CCFF00" }}>
                 {t(settly.domain, locale)}
               </span>
-              <h3 className="text-[1.2rem] font-semibold mt-1 text-white">{settly.name}</h3>
-              <p className="text-[0.875rem] mt-1.5 leading-[1.5]" style={{ color: "#A7A7AC" }}>
+              <h3 className="text-[1.35rem] font-semibold mt-1 text-white">{settly.name}</h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#A7A7AC" }}>
                 {locale === "en"
-                  ? "Cross-platform gym-partner app with Expo and Supabase."
-                  : "Expo ve Supabase ile spor arkadaşı mobil uygulaması."}
+                  ? "Gym-partner discovery and training-slot matching built with Expo and Supabase."
+                  : "Expo ve Supabase ile geliştirilen spor arkadaşı ve antrenman saati eşleştirme uygulaması."}
               </p>
             </div>
           </Link>
 
-          {/* NalburOS — Clean light business software */}
+          {/* NalburOS — Clean business software with subtle orange identity */}
           <Link
             href={`/projects/${nalburos.slug}`}
-            className="showcase-card flex flex-col justify-between p-5"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "var(--surface)", borderColor: "var(--line)" }}
           >
-            <div className="aspect-[5/4] overflow-hidden mb-4 border" style={{ borderRadius: "var(--radius-sm)", borderColor: "var(--line)", backgroundColor: "var(--surface-subtle)" }}>
+            <div
+              className="aspect-[16/10] overflow-hidden mb-5 border"
+              style={{ borderRadius: "var(--radius-sm)", borderColor: "var(--line)", backgroundColor: "var(--surface-subtle)" }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/work/nalburos/pos.webp"
-                alt={locale === "en" ? "NalburOS POS quick-sale interface" : "NalburOS hızlı satış POS arayüzü"}
+                alt={locale === "en" ? "NalburOS point-of-sale interface" : "NalburOS hızlı satış POS arayüzü"}
                 width={1500}
                 height={940}
                 loading="lazy"
@@ -458,25 +525,30 @@ export default function HomePage() {
               />
             </div>
             <div>
-              <span className="meta-label">{t(nalburos.domain, locale)}</span>
-              <h3 className="text-[1.2rem] font-semibold mt-1" style={{ color: "var(--ink)" }}>
+              <span className="meta-label" style={{ color: "#C2410C" }}>
+                {t(nalburos.domain, locale)} · {t(nalburos.status, locale)}
+              </span>
+              <h3 className="text-[1.35rem] font-semibold mt-1" style={{ color: "var(--ink)" }}>
                 {nalburos.name}
               </h3>
-              <p className="text-[0.875rem] mt-1.5 leading-[1.5]" style={{ color: "var(--muted)" }}>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "var(--muted)" }}>
                 {locale === "en"
-                  ? "Offline-first POS and immutable inventory ledger PWA."
-                  : "Çevrimdışı çalışan POS ve stok hareket defteri PWA’sı."}
+                  ? "Offline-first POS, multi-barcode inventory, and immutable stock ledger for hardware stores."
+                  : "Hırdavat işletmeleri için çevrimdışı POS, çoklu barkod ve değiştirilemez stok hareket defteri."}
               </p>
             </div>
           </Link>
 
-          {/* ClipCraft Studio — Graphite macOS video tool */}
+          {/* ClipCraft Studio — Real macOS editor window */}
           <Link
             href={`/projects/${clipcraft.slug}`}
-            className="showcase-card flex flex-col justify-between p-5"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "#18191B", borderColor: "#2C2E32", color: "#F8F8F6" }}
           >
-            <div className="aspect-[5/4] overflow-hidden mb-4 border" style={{ borderRadius: "var(--radius-sm)", borderColor: "#2C2E32", backgroundColor: "#FFFFFF" }}>
+            <div
+              className="aspect-[16/10] overflow-hidden mb-5 border"
+              style={{ borderRadius: "var(--radius-sm)", borderColor: "#2C2E32", backgroundColor: "#FFFFFF" }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/work/clipcraft/mac-editor.webp"
@@ -491,11 +563,11 @@ export default function HomePage() {
               <span className="meta-label" style={{ color: "#9C9EA4" }}>
                 {t(clipcraft.status, locale)}
               </span>
-              <h3 className="text-[1.2rem] font-semibold mt-1 text-white">{clipcraft.name}</h3>
-              <p className="text-[0.875rem] mt-1.5 leading-[1.5]" style={{ color: "#B8BAC0" }}>
+              <h3 className="text-[1.35rem] font-semibold mt-1 text-white">{clipcraft.name}</h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#B8BAC0" }}>
                 {locale === "en"
-                  ? "Local-first macOS video editor with signed releases."
-                  : "İmzalı sürümlere sahip yerel macOS video editörü."}
+                  ? "Local-first macOS video editing studio built with Tauri and Remotion."
+                  : "Tauri ve Remotion ile geliştirilen yerel öncelikli macOS video kurgu stüdyosu."}
               </p>
             </div>
           </Link>
@@ -541,7 +613,7 @@ export default function HomePage() {
             <h2 className="meta-label uppercase tracking-[0.08em] mb-3">
               {t(siteText.home.introTitle, locale)}
             </h2>
-            <p className="text-[1.125rem] leading-[1.6] max-w-[58ch]" style={{ color: "var(--ink)" }}>
+            <p className="text-[1.08rem] leading-[1.6] max-w-[58ch]" style={{ color: "var(--ink)" }}>
               {t(siteText.home.introBody, locale)}
             </p>
             <Link href="/about" className="text-link inline-flex items-center gap-1 mt-4 text-[0.9rem]">

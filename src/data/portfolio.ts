@@ -55,8 +55,8 @@ export interface ProjectItem {
 export const siteText = {
   brand: "Buğra Görmüş",
   role: {
-    en: "Software Engineer & Independent Developer",
-    tr: "Yazılım Mühendisi ve Bağımsız Geliştirici",
+    en: "Software Engineer & Independent Product Builder",
+    tr: "Yazılım Mühendisi ve Bağımsız Ürün Geliştiricisi",
   },
   nav: {
     work: { en: "Work", tr: "Projeler" },
@@ -64,44 +64,48 @@ export const siteText = {
     contact: { en: "Contact", tr: "İletişim" },
   },
   hero: {
-    headline: {
-      en: "Building software at the intersection of AI, engineering and product.",
-      tr: "Yapay zekâ, mühendislik ve ürün kesişiminde yazılım geliştiriyorum.",
+    headlineLine1: {
+      en: "Software engineer.",
+      tr: "Yazılım mühendisi.",
+    },
+    headlineLine2: {
+      en: "Independent product builder.",
+      tr: "Bağımsız ürün geliştiricisi.",
     },
     subcopy: {
-      en: "I build native desktop and mobile apps, applied AI systems, and independent software products. Currently pursuing an MSc in Artificial Intelligence at USI in Switzerland.",
-      tr: "Yerel masaüstü ve mobil uygulamalar, uygulamalı yapay zekâ sistemleri ve bağımsız yazılım ürünleri geliştiriyorum. İsviçre’de USI’da Yapay Zekâ yüksek lisansı yapıyorum.",
+      en: "I build native applications, local AI systems and software that solves practical problems. Currently pursuing an MSc in Artificial Intelligence at USI, Switzerland.",
+      tr: "Yerel uygulamalar, cihaz içi yapay zekâ sistemleri ve gerçek sorunları çözen yazılımlar geliştiriyorum. İsviçre’de USI’da Yapay Zekâ yüksek lisansı yapıyorum.",
     },
-    selectedWork: { en: "Selected work", tr: "Seçili işler" },
+    selectedWork: { en: "Explore my work", tr: "Projeleri incele" },
     resume: { en: "Résumé", tr: "Özgeçmiş" },
     contact: { en: "Contact", tr: "İletişim" },
   },
   home: {
     selectedTitle: { en: "Selected work", tr: "Seçili projeler" },
-    moreTitle: { en: "More products", tr: "Diğer ürünler" },
-    allWorkLink: { en: "Browse all work", tr: "Tüm projelere git" },
+    moreTitle: { en: "Additional independent products", tr: "Diğer bağımsız ürünler" },
+    allWorkLink: { en: "View all work", tr: "Tüm projeler" },
     experienceTitle: { en: "Experience & education", tr: "Deneyim ve eğitim" },
     introTitle: { en: "About", tr: "Kısaca" },
     introBody: {
-      en: "I work across applied AI infrastructure, computer vision, native macOS/mobile development, and data systems. I prefer small, fast feedback loops—benchmarking early, building clean interfaces, and documenting real limits honestly.",
-      tr: "Uygulamalı yapay zekâ altyapısı, bilgisayarlı görü, yerel macOS/mobil geliştirme ve veri sistemleri üzerine çalışıyorum. Hızlı ölçüm döngülerini, sade arayüzleri ve gerçek sınırları açıkça belgelemeyi önemsiyorum.",
+      en: "I’m interested in taking technically challenging ideas beyond the prototype stage and turning them into usable software—across local AI infrastructure, computer vision, native desktop/mobile apps, and data systems.",
+      tr: "Teknik olarak zorlu fikirleri prototip aşamasının ötesine taşıyıp kullanılabilir yazılımlara dönüştürmeye odaklanıyorum: yerel yapay zekâ altyapısı, bilgisayarlı görü, masaüstü/mobil uygulamalar ve veri sistemleri.",
     },
-    moreAbout: { en: "Read more about me", tr: "Hakkımda daha fazlası" },
+    moreAbout: { en: "More about me", tr: "Hakkımda daha fazlası" },
     contactTitle: {
-      en: "Interested in working together?",
-      tr: "Birlikte çalışmak ister misin?",
+      en: "Let’s talk.",
+      tr: "Konuşalım.",
     },
     contactBody: {
-      en: "Open to conversations about software engineering roles, applied AI projects, and product collaborations.",
-      tr: "Yazılım mühendisliği pozisyonları, uygulamalı yapay zekâ çalışmaları ve ürün iş birlikleri için yazabilirsin.",
+      en: "I’m open to conversations about software engineering roles, applied AI projects, and product collaborations.",
+      tr: "Yazılım mühendisliği pozisyonları, uygulamalı yapay zekâ projeleri ve ürün iş birlikleri için konuşmaya açığım.",
     },
-    caseStudyLink: { en: "Read case study", tr: "İncele" },
+    caseStudyLink: { en: "View case study", tr: "Detayları gör" },
   },
   workPage: {
     title: { en: "Work", tr: "Projeler" },
     subtitle: {
-      en: "Independent products, applied AI systems, research benchmarks, and engineering tools.",
-      tr: "Bağımsız ürünler, uygulamalı yapay zekâ sistemleri, araştırma ölçümleri ve mühendislik araçları.",
+      en: "Independent products, local AI systems, computer vision research, and applied engineering.",
+      tr: "Bağımsız ürünler, yerel yapay zekâ sistemleri, bilgisayarlı görü araştırmaları ve uygulamalı mühendislik.",
     },
     filters: {
       all: { en: "All", tr: "Tümü" },
@@ -125,43 +129,35 @@ export const siteText = {
   about: {
     title: { en: "About", tr: "Hakkımda" },
     lead: {
-      en: "I’m Buğra Görmüş, a software engineer and independent developer based in Lugano, Switzerland.",
-      tr: "Lugano, İsviçre’de yaşayan bir yazılım mühendisi ve bağımsız geliştiriciyim.",
+      en: "I’m Buğra, a software engineer and independent developer with a background in software engineering and artificial intelligence.",
+      tr: "Ben Buğra. Yazılım mühendisliği ve yapay zekâ geçmişine sahip bir yazılım mühendisi ve bağımsız geliştiriciyim.",
     },
     paragraphs: {
       en: [
-        "I’m studying Artificial Intelligence at USI (Università della Svizzera italiana) while building independent software across macOS, iOS, Android, and the web.",
-        "Most of my recent work sits where machine learning meets real-world product engineering: running eight local models safely on a single laptop in MyGent, reconstructing lost video edits offline in TakeTrace, and shipping native media software with OnCue and ClipCraft Studio.",
-        "Previously, I built production tracking and SQL financial reporting systems at Kale Group and developed a layered C#/.NET banking application during my internship at Türkiye Vakıflar Bankası.",
+        "I’m particularly interested in taking technically challenging ideas beyond the prototype stage and turning them into usable software. My work ranges from local AI infrastructure and computer vision research to native desktop applications and consumer mobile products.",
+        "Alongside my independent projects, I’ve worked on industrial software, production tracking, financial reporting and data systems.",
+        "I’m currently pursuing an MSc in Artificial Intelligence at Università della Svizzera italiana in Switzerland.",
       ],
       tr: [
-        "USI’da (Università della Svizzera italiana) Yapay Zekâ yüksek lisansı yaparken macOS, iOS, Android ve web platformlarında bağımsız yazılımlar geliştiriyorum.",
-        "Son çalışmalarımın çoğu makine öğrenmesi ile gerçek ürün mühendisliğinin kesişiminde yer alıyor: MyGent ile tek bir dizüstü bilgisayarda sekiz yerel modeli güvenli şekilde çalıştırmak, TakeTrace ile kayıp video kurgularını çevrimdışı kurtarmak, OnCue ve ClipCraft Studio ile yerel medya uygulamaları yayınlamak.",
-        "Daha önce Kale Group’ta üretim takip ve SQL tabanlı finansal raporlama sistemleri üzerinde çalıştım; Türkiye Vakıflar Bankası stajımda ise katmanlı bir C#/.NET bankacılık uygulaması geliştirdim.",
+        "Teknik açıdan zorlu fikirleri prototip aşamasının ötesine taşıyıp kullanılabilir yazılımlara dönüştürmekle ilgileniyorum. Çalışmalarım yerel yapay zekâ altyapısı ve bilgisayarlı görü araştırmalarından yerel masaüstü uygulamalarına ve mobil ürünlere uzanıyor.",
+        "Bağımsız projelerimin yanında endüstriyel yazılım, üretim takibi, finansal raporlama ve veri sistemleri üzerinde çalıştım.",
+        "Şu anda İsviçre’de Università della Svizzera italiana’da Yapay Zekâ yüksek lisansı yapıyorum.",
       ],
     },
     experienceTitle: { en: "Experience", tr: "Deneyim" },
     educationTitle: { en: "Education", tr: "Eğitim" },
-    focusTitle: { en: "Focus areas", tr: "Odak alanları" },
+    skillsTitle: { en: "Technical expertise", tr: "Teknik yetkinlikler" },
   },
   contact: {
-    title: { en: "Contact", tr: "İletişim" },
+    title: { en: "Let’s talk.", tr: "Konuşalım." },
     lead: {
-      en: "Have a role, a product idea, or a technical question? Send an email directly or prepare a quick draft below.",
-      tr: "Bir pozisyon, ürün fikri ya da teknik bir soru için doğrudan e-posta gönderebilir veya aşağıdan hızlı bir taslak hazırlayabilirsin.",
+      en: "I’m open to conversations about software engineering roles, applied AI projects, and product collaborations.",
+      tr: "Yazılım mühendisliği pozisyonları, uygulamalı yapay zekâ projeleri ve ürün iş birlikleri için konuşmaya açığım.",
     },
     email: { en: "Email", tr: "E-posta" },
-    copy: { en: "Copy", tr: "Kopyala" },
-    copied: { en: "Copied", tr: "Kopyalandı" },
+    copy: { en: "Copy email", tr: "E-postayı kopyala" },
+    copied: { en: "Email copied", tr: "E-posta kopyalandı" },
     resume: { en: "Résumé (PDF)", tr: "Özgeçmiş (PDF)" },
-    draftTitle: { en: "Write a message", tr: "Mesaj yaz" },
-    nameLabel: { en: "Name", tr: "Ad" },
-    messageLabel: { en: "Message", tr: "Mesaj" },
-    sendBtn: { en: "Open email draft", tr: "E-posta taslağını aç" },
-    draftNote: {
-      en: "Opens your email app with this message pre-filled. Nothing is sent or stored on this site.",
-      tr: "Bu mesajla varsayılan e-posta uygulamanı açar. Sitede hiçbir veri saklanmaz veya gönderilmez.",
-    },
   },
   footer: {
     resume: { en: "Résumé", tr: "Özgeçmiş" },
@@ -255,6 +251,37 @@ export const focusAreas = [
   },
 ];
 
+export const skillGroups = [
+  {
+    category: { en: "Programming languages", tr: "Programlama dilleri" },
+    items: "Python · Swift · TypeScript · JavaScript · C# · Kotlin · SQL",
+  },
+  {
+    category: { en: "AI & machine learning", tr: "Yapay zekâ ve makine öğrenmesi" },
+    items: "MLX · mflux · TensorFlow · Keras · OpenCV · scikit-learn · llama.cpp",
+  },
+  {
+    category: { en: "Desktop development", tr: "Masaüstü geliştirme" },
+    items: "SwiftUI · AVKit · Sparkle 2 · Tauri · Remotion",
+  },
+  {
+    category: { en: "Mobile development", tr: "Mobil geliştirme" },
+    items: "SwiftUI (iOS) · React Native · Expo · Kotlin (Android)",
+  },
+  {
+    category: { en: "Web & backend", tr: "Web ve backend" },
+    items: "Next.js · React · FastAPI · .NET",
+  },
+  {
+    category: { en: "Databases & data systems", tr: "Veri tabanları ve veri sistemleri" },
+    items: "PostgreSQL · SQLite · Supabase · IndexedDB · SQL reporting",
+  },
+  {
+    category: { en: "Engineering practices", tr: "Mühendislik pratikleri" },
+    items: "Git · Docker · Automated testing · Benchmarking · System architecture · Software distribution",
+  },
+];
+
 export const projectsData: ProjectItem[] = [
   {
     slug: "mygent",
@@ -270,8 +297,8 @@ export const projectsData: ProjectItem[] = [
     },
     stack: ["Swift 6", "SwiftUI", "FastAPI", "SQLite WAL", "MLX", "mflux", "llama.cpp", "mlx-audio"],
     tagline: {
-      en: "A native macOS studio orchestrating eight local image, language, vision, upscale, and voice models on 24 GB Apple Silicon.",
-      tr: "24 GB birleşik bellekli Apple Silicon Mac’te sekiz yerel görüntü, dil, görme, büyütme ve ses modelini yöneten yerel stüdyo.",
+      en: "MyGent brings image generation, language models, visual reasoning and speech synthesis into a single native macOS workspace. Built for Apple Silicon, it coordinates local AI models under strict memory constraints without relying on cloud inference for its core workflows.",
+      tr: "MyGent; görüntü üretimi, dil modelleri, görsel değerlendirme ve ses sentezini tek bir yerel macOS çalışma alanında birleştirir. Apple Silicon için tasarlanmış olup çekirdek akışlarda bulut çıkarımına bağlı kalmadan yerel modelleri sıkı bellek sınırları altında koordine eder.",
     },
     summary: {
       en: "MyGent turns local generative and evaluation models into a reliable desktop workflow—with global resource locking, a pure SwiftUI Canvas DAG editor, commercial export gating, and reproducible soak tests.",
@@ -605,7 +632,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     slug: "moonticket",
-    name: "MoonTicket",
+    name: "Moon Ticket",
     category: "products",
     domain: { en: "iOS Audio App · SwiftUI", tr: "iOS Ses Uygulaması · SwiftUI" },
     status: { en: "Pre-launch", tr: "Yayın öncesi" },
@@ -613,8 +640,8 @@ export const projectsData: ProjectItem[] = [
     role: { en: "Product design, audio spec, iOS app", tr: "Ürün tasarımı, ses şartnamesi, iOS uygulaması" },
     stack: ["Swift", "SwiftUI", "AVFoundation", "Python"],
     tagline: {
-      en: "Atmospheric bedtime audio journeys—each ticket opens a different year, city, and calm nocturnal soundscape.",
-      tr: "Her biletin başka bir yılı, şehri ve sakin gece ses manzarasını açtığı iPhone sesli uyku uygulaması.",
+      en: "Fall asleep somewhere else. Atmospheric bedtime audio journeys designed as ticketed nocturnal trips for iPhone.",
+      tr: "Başka bir yerde uykuya dal. iPhone için biletli gece yolculukları olarak kurgulanan atmosferik sesli uyku deneyimi.",
     },
     summary: {
       en: "Designed for zero friction before sleep: no accounts, no streaks, no ads, and separate narration and ambient tracks so listeners can dial in their own calm.",
@@ -657,8 +684,8 @@ export const projectsData: ProjectItem[] = [
     role: { en: "Mobile engineering & backend schema", tr: "Mobil mühendislik ve backend şeması" },
     stack: ["Expo", "React Native", "TypeScript", "Supabase", "RevenueCat"],
     tagline: {
-      en: "A gym-partner mobile app with real-time matching, push notifications, widgets, and cross-platform subscriptions.",
-      tr: "Gerçek zamanlı eşleşme, bildirimler, widget’lar ve abonelik desteğine sahip spor arkadaşı mobil uygulaması.",
+      en: "A gym-partner mobile app with training-slot matching, profiles, push notifications, and cross-platform subscriptions.",
+      tr: "Antrenman saati eşleşmesi, profiller, bildirimler ve abonelik desteğine sahip spor arkadaşı mobil uygulaması.",
     },
     summary: {
       en: "Built with Expo ~58, React Native 0.88, TypeScript, Supabase, Sign in with Apple, RevenueCat subscriptions, and iOS/Android home widgets.",
@@ -738,10 +765,12 @@ export const projectsData: ProjectItem[] = [
     name: "NalburOS",
     category: "applied",
     domain: { en: "POS & Inventory PWA", tr: "POS ve Stok PWA" },
-    status: { en: "In development", tr: "Geliştirme aşamasında" },
+    status: { en: "Active development", tr: "Aktif geliştirme" },
     year: "2026",
     role: { en: "Product & full-stack architecture", tr: "Ürün ve full-stack mimari" },
     stack: ["Next.js 15", "TypeScript", "Supabase", "IndexedDB", "Zod"],
+    accentBg: "#FFFFFF",
+    accentText: "#181818",
     tagline: {
       en: "Offline-first hardware-store inventory, POS, and credit-ledger system with immutable stock accounting.",
       tr: "Değiştirilemez stok hareket defteriyle çevrimdışı çalışan nalbur stok, kasa ve cari hesap sistemi.",

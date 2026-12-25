@@ -7,22 +7,47 @@ import SiteFooter from "@/components/editorial/SiteFooter";
 export const metadata: Metadata = {
   metadataBase: new URL("https://bugragormus.dev"),
   title: {
-    default: "Buğra Görmüş — Software & AI Systems Engineer",
+    default: "Buğra Görmüş — Software Engineer & Independent Product Builder",
     template: "%s — Buğra Görmüş",
   },
   description:
-    "Applied AI infrastructure, computer vision, native desktop and mobile applications, and data systems. Built from early benchmarks to usable software.",
+    "Software engineer building native macOS and mobile apps, local AI systems, and practical software. MSc in Artificial Intelligence at USI, Switzerland.",
   openGraph: {
     type: "website",
     siteName: "Buğra Görmüş",
-    title: "Buğra Görmüş — Software & AI Systems Engineer",
+    title: "Buğra Görmüş — Software Engineer & Independent Product Builder",
     description:
-      "Applied AI infrastructure, computer vision, native desktop and mobile applications, and data systems.",
+      "Native applications, local AI systems, computer vision research, and independent software products.",
     url: "https://bugragormus.dev",
   },
   icons: {
     icon: "/favicon.ico",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Buğra Görmüş",
+      url: "https://bugragormus.dev",
+      jobTitle: "Software Engineer & Independent Product Builder",
+      sameAs: [
+        "https://github.com/bugragormus",
+        "https://linkedin.com/in/bugragormus",
+      ],
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Università della Svizzera italiana",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: "Buğra Görmüş",
+      url: "https://bugragormus.dev",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -42,6 +67,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body suppressHydrationWarning>

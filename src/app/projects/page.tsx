@@ -69,7 +69,7 @@ export default function WorkPage() {
 
       {/* Visual Exhibition Grid */}
       {visualProjects.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
           {visualProjects.map((proj) => {
             const isDark = Boolean(proj.accentBg);
             return (
@@ -108,7 +108,7 @@ export default function WorkPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <span
-                        className="meta-label"
+                        className="meta-label block truncate"
                         style={{ color: isDark ? "rgba(255,255,255,0.65)" : "var(--muted)" }}
                       >
                         {t(proj.domain, locale)}
