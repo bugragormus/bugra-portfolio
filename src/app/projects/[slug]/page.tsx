@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, projects } from "@/data/portfolio";
+import { getProject, projectsData } from "@/data/portfolio";
 import CaseStudyView from "@/components/editorial/CaseStudyView";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projectsData.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -13,18 +13,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getProject(slug);
   if (!project) return {};
 
   return {
     title: project.name,
-    description: project.premise.en,
-    alternates: {
-      canonical: `/projects/${project.slug}`,
-    },
+    description: project.tagline.en,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: `${project.name} — Buğra Görmüş`,
-      description: project.premise.en,
+      description: project.tagline.en,
       url: `/projects/${project.slug}`,
     },
   };
@@ -36,7 +34,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
   return <CaseStudyView project={project} />;

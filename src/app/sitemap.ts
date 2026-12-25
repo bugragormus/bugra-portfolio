@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/portfolio";
+import { projectsData } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://bugragormus.dev";
@@ -9,10 +9,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.8,
   }));
 
-  const projectRoutes = projects.map((proj) => ({
+  const projectRoutes = projectsData.map((proj) => ({
     url: `${baseUrl}/projects/${proj.slug}`,
     changeFrequency: "monthly" as const,
-    priority: proj.featured ? 0.9 : 0.6,
+    priority: proj.featuredRank ? 0.9 : 0.6,
   }));
 
   return [...staticRoutes, ...projectRoutes];

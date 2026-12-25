@@ -1,149 +1,124 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/context/PortfolioLocaleContext";
 import {
-  capabilityGroups,
-  contactInfo,
-  educationList,
-  experienceList,
-  pickText,
-  siteCopy,
+  educationItems,
+  experienceItems,
+  focusAreas,
+  linksMeta,
+  siteText,
+  t,
 } from "@/data/portfolio";
 
 export default function AboutPage() {
   const { locale } = useLocale();
 
   return (
-    <div className="container-editorial py-14 md:py-24">
-      <header className="reading-col mb-16 md:mb-20">
-        <p className="section-kicker mb-4">
-          {pickText(siteCopy.about.title, locale)}
-        </p>
-        <h1 className="heading-section" style={{ color: "var(--ink)" }}>
-          {pickText(siteCopy.about.lead, locale)}
-        </h1>
-        <div className="flex flex-col gap-5 mt-8">
-          <p className="body-lead" style={{ color: "var(--muted)" }}>
-            {pickText(siteCopy.about.body1, locale)}
+    <div className="shell py-12 md:py-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-7">
+          <h1 className="section-heading" style={{ fontSize: "clamp(2rem, 3.8vw, 3rem)" }}>
+            {t(siteText.about.title, locale)}
+          </h1>
+          <p className="text-[1.2rem] leading-[1.5] mt-5 font-medium" style={{ color: "var(--ink)" }}>
+            {t(siteText.about.lead, locale)}
           </p>
-          <p className="body-copy">{pickText(siteCopy.about.body2, locale)}</p>
+          <div className="flex flex-col gap-4 mt-6">
+            {siteText.about.paragraphs[locale].map((para, i) => (
+              <p key={i} className="text-[1rem] leading-[1.68]" style={{ color: "var(--muted)" }}>
+                {para}
+              </p>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3 mt-8">
+            <a href={linksMeta.resume} target="_blank" rel="noopener noreferrer" className="btn-dark">
+              {t(siteText.contact.resume, locale)}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <Link href="/projects" className="btn-outline">
+              {t(siteText.nav.work, locale)} <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        <div className="mt-8">
-          <a
-            href={contactInfo.cvHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary"
+
+        <aside className="lg:col-span-5 flex flex-col gap-6">
+          <div
+            className="overflow-hidden border aspect-square max-w-[300px]"
+            style={{
+              backgroundColor: "#ECEBE6",
+              borderColor: "var(--line)",
+              borderRadius: "var(--radius-md)",
+            }}
           >
-            {pickText(siteCopy.contact.cvLabel, locale)}
-            <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
-          </a>
-        </div>
-      </header>
-
-      {/* Experience */}
-      <section className="section-block">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-4">
-            <h2 className="heading-sub">
-              {pickText(siteCopy.about.experienceHeading, locale)}
-            </h2>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/work/portrait.webp"
+              alt="Buğra Görmüş"
+              width={640}
+              height={640}
+              className="w-full h-full object-cover block"
+            />
           </div>
-          <div className="lg:col-span-8">
-            {experienceList.map((exp) => (
-              <div
-                key={exp.company}
-                className="py-6 first:pt-0 border-b last:border-b-0"
-                style={{ borderColor: "var(--line)" }}
-              >
-                <div className="flex flex-wrap justify-between items-baseline gap-2">
-                  <h3 className="text-[1.25rem] font-medium" style={{ color: "var(--ink)" }}>
-                    {exp.company}
+
+          <div
+            className="p-6 border"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--line)",
+              borderRadius: "var(--radius-md)",
+            }}
+          >
+            <h2 className="meta-label uppercase tracking-[0.08em] mb-4">
+              {t(siteText.about.focusTitle, locale)}
+            </h2>
+            <div className="flex flex-col gap-5">
+              {focusAreas.map((area) => (
+                <div key={area.title.en} className="pb-4 border-b last:border-b-0 last:pb-0" style={{ borderColor: "var(--line)" }}>
+                  <h3 className="text-[0.98rem] font-semibold" style={{ color: "var(--ink)" }}>
+                    {t(area.title, locale)}
                   </h3>
-                  <span className="font-mono-meta">{exp.period}</span>
+                  <p className="text-[0.875rem] mt-1 leading-[1.55]" style={{ color: "var(--muted)" }}>
+                    {t(area.desc, locale)}
+                  </p>
                 </div>
-                <p className="text-[0.9375rem] mt-1" style={{ color: "var(--accent)" }}>
-                  {pickText(exp.role, locale)}
-                </p>
-                <p className="body-copy mt-2 reading-col">
-                  {pickText(exp.summary, locale)}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </aside>
+      </div>
 
-      {/* Education */}
-      <section className="section-block">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-4">
-            <h2 className="heading-sub">
-              {pickText(siteCopy.about.educationHeading, locale)}
-            </h2>
-          </div>
-          <div className="lg:col-span-8">
-            {educationList.map((edu) => (
-              <div
-                key={edu.school}
-                className="py-6 first:pt-0 border-b last:border-b-0"
-                style={{ borderColor: "var(--line)" }}
-              >
-                <div className="flex flex-wrap justify-between items-baseline gap-2">
-                  <h3 className="text-[1.25rem] font-medium" style={{ color: "var(--ink)" }}>
-                    {edu.school}
-                  </h3>
-                  <span className="font-mono-meta">{edu.period}</span>
-                </div>
-                <p className="text-[0.9375rem] mt-1" style={{ color: "var(--accent)" }}>
-                  {pickText(edu.degree, locale)}
-                </p>
-                <p className="body-copy mt-2 reading-col">
-                  {pickText(edu.detail, locale)}
-                </p>
+      {/* Experience & Education */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16 pt-12 border-t" style={{ borderColor: "var(--line)" }}>
+        <section>
+          <h2 className="section-heading mb-6">{t(siteText.about.experienceTitle, locale)}</h2>
+          {experienceItems.map((item) => (
+            <div key={item.company} className="py-5 first:pt-0 border-b last:border-b-0" style={{ borderColor: "var(--line)" }}>
+              <div className="flex flex-wrap justify-between items-baseline gap-2">
+                <h3 className="text-[1.0625rem] font-semibold" style={{ color: "var(--ink)" }}>{item.company}</h3>
+                <span className="meta-label">{t(item.range, locale)}</span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <p className="text-[0.9rem] mt-0.5" style={{ color: "var(--accent)" }}>{t(item.role, locale)}</p>
+              <p className="text-[0.92rem] mt-2 leading-[1.6]" style={{ color: "var(--muted)" }}>{t(item.detail, locale)}</p>
+            </div>
+          ))}
+        </section>
 
-      {/* Capabilities tied to actual work */}
-      <section className="section-block">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-4">
-            <h2 className="heading-sub">
-              {pickText(siteCopy.about.capabilitiesHeading, locale)}
-            </h2>
-          </div>
-          <div className="lg:col-span-8 flex flex-col gap-8">
-            {capabilityGroups.map((group) => (
-              <div
-                key={group.title.en}
-                className="pb-8 border-b last:border-b-0 last:pb-0"
-                style={{ borderColor: "var(--line)" }}
-              >
-                <h3 className="text-[1.1875rem] font-medium" style={{ color: "var(--ink)" }}>
-                  {pickText(group.title, locale)}
-                </h3>
-                <p className="body-copy mt-2 reading-col">
-                  {pickText(group.body, locale)}
-                </p>
-                <p className="font-mono-meta mt-3">{group.projects}</p>
+        <section>
+          <h2 className="section-heading mb-6">{t(siteText.about.educationTitle, locale)}</h2>
+          {educationItems.map((edu) => (
+            <div key={edu.school} className="py-5 first:pt-0 border-b last:border-b-0" style={{ borderColor: "var(--line)" }}>
+              <div className="flex flex-wrap justify-between items-baseline gap-2">
+                <h3 className="text-[1.0625rem] font-semibold" style={{ color: "var(--ink)" }}>{edu.school}</h3>
+                <span className="meta-label">{t(edu.range, locale)}</span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="pt-8 border-t flex justify-between items-center flex-wrap gap-4" style={{ borderColor: "var(--line)" }}>
-        <Link href="/projects" className="editorial-link text-[0.9375rem]">
-          {pickText(siteCopy.nav.work, locale)} →
-        </Link>
-        <Link href="/contact" className="editorial-link text-[0.9375rem]">
-          {pickText(siteCopy.nav.contact, locale)} →
-        </Link>
+              <p className="text-[0.9rem] mt-0.5" style={{ color: "var(--ink)" }}>{t(edu.degree, locale)}</p>
+              <p className="text-[0.92rem] mt-2 leading-[1.6]" style={{ color: "var(--muted)" }}>{t(edu.detail, locale)}</p>
+            </div>
+          ))}
+        </section>
       </div>
     </div>
   );

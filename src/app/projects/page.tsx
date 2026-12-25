@@ -1,100 +1,200 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/context/PortfolioLocaleContext";
 import {
-  archiveEntries,
-  pickText,
-  projects,
-  siteCopy,
-  type ProjectGroup,
+  archiveList,
+  projectsData,
+  siteText,
+  t,
+  type ProjectCategory,
 } from "@/data/portfolio";
 
-export default function ProjectsIndexPage() {
+type FilterKey = "all" | ProjectCategory;
+
+export default function WorkPage() {
   const { locale } = useLocale();
-  const groups: ProjectGroup[] = ["products", "research", "applied"];
+  const [filter, setFilter] = useState<FilterKey>("all");
+
+  const filterKeys: FilterKey[] = ["all", "products", "ai-research", "applied"];
+  const visible =
+    filter === "all"
+      ? projectsData
+      : projectsData.filter((p) => p.category === filter);
+
+  const visualProjects = visible.filter((p) => p.heroMedia);
+  const compactProjects = visible.filter((p) => !p.heroMedia);
 
   return (
-    <div className="container-editorial py-14 md:py-24">
-      <header className="mb-14 md:mb-20 reading-col">
-        <p className="section-kicker mb-4">
-          {pickText(siteCopy.nav.work, locale)}
-        </p>
-        <h1 className="heading-section" style={{ color: "var(--ink)" }}>
-          {locale === "en" ? "Project index" : "Proje dizini"}
-        </h1>
-        <p className="body-lead mt-5" style={{ color: "var(--muted)" }}>
-          {locale === "en"
-            ? "Grouped by type and status. Release-only and companion repositories are documented under their parent product."
-            : "Tür ve duruma göre gruplanmıştır. Sürüm ve eşlikçi repolar ana ürün altında belgelenmiştir."}
-        </p>
+    <div className="shell py-12 md:py-16">
+      <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h1 className="section-heading" style={{ fontSize: "clamp(2rem, 3.8vw, 3rem)" }}>
+            {t(siteText.workPage.title, locale)}
+          </h1>
+          <p className="text-[1rem] mt-2 max-w-[54ch]" style={{ color: "var(--muted)" }}>
+            {t(siteText.workPage.subtitle, locale)}
+          </p>
+        </div>
+
+        <div
+          role="group"
+          aria-label={locale === "en" ? "Filter projects" : "Projeleri filtrele"}
+          className="flex flex-wrap items-center gap-2"
+        >
+          {filterKeys.map((key) => {
+            const active = filter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(key)}
+                className="min-h-[40px] px-3.5 text-[0.85rem] font-medium border transition-colors"
+                style={{
+                  borderRadius: "var(--radius-sm)",
+                  backgroundColor: active ? "var(--ink)" : "var(--surface)",
+                  borderColor: active ? "var(--ink)" : "var(--line)",
+                  color: active ? "var(--surface)" : "var(--muted)",
+                }}
+              >
+                {t(siteText.workPage.filters[key], locale)}
+              </button>
+            );
+          })}
+        </div>
       </header>
 
-      {groups.map((group) => {
-        const items = projects.filter((p) => p.group === group);
-        return (
-          <section key={group} className="mb-16 md:mb-20">
-            <h2 className="section-kicker mb-5">
-              {pickText(siteCopy.groups[group], locale)} ({items.length})
-            </h2>
-            <div className="border-t" style={{ borderColor: "var(--line)" }}>
-              {items.map((proj) => (
-                <Link
-                  key={proj.slug}
-                  href={`/projects/${proj.slug}`}
-                  className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 py-6 border-b items-baseline"
-                  style={{ borderColor: "var(--line)" }}
+      {/* Visual Exhibition Grid */}
+      {visualProjects.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          {visualProjects.map((proj) => {
+            const isDark = Boolean(proj.accentBg);
+            return (
+              <Link
+                key={proj.slug}
+                href={`/projects/${proj.slug}`}
+                className="showcase-card flex flex-col justify-between p-5"
+                style={{
+                  backgroundColor: proj.accentBg || "var(--surface)",
+                  borderColor: isDark ? "rgba(255,255,255,0.1)" : "var(--line)",
+                  color: isDark ? (proj.accentText || "#FFFFFF") : "var(--ink)",
+                }}
+              >
+                <div>
+                  <div
+                    className="aspect-[16/10] overflow-hidden mb-4 flex items-center justify-center"
+                    style={{
+                      borderRadius: "var(--radius-sm)",
+                      backgroundColor: isDark ? "rgba(255,255,255,0.06)" : "var(--surface-subtle)",
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={proj.heroMedia!.src}
+                      alt={t(proj.heroMedia!.alt, locale)}
+                      width={proj.heroMedia!.width}
+                      height={proj.heroMedia!.height}
+                      loading="lazy"
+                      className={
+                        proj.heroMedia!.src.includes("iphone-")
+                          ? "h-full w-auto rounded-lg block zoom-media py-2"
+                          : "zoom-media w-full h-full object-cover object-top block"
+                      }
+                    />
+                  </div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span
+                        className="meta-label"
+                        style={{ color: isDark ? "rgba(255,255,255,0.65)" : "var(--muted)" }}
+                      >
+                        {t(proj.domain, locale)}
+                      </span>
+                      <h2 className="text-[1.25rem] font-semibold mt-0.5 leading-snug">
+                        {proj.name}
+                      </h2>
+                    </div>
+                    <ArrowUpRight
+                      size={17}
+                      className="shrink-0 mt-1"
+                      style={{ color: isDark ? "rgba(255,255,255,0.65)" : "var(--muted)" }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p
+                    className="text-[0.9rem] mt-2 leading-[1.55]"
+                    style={{ color: isDark ? "rgba(255,255,255,0.78)" : "var(--muted)" }}
+                  >
+                    {t(proj.tagline, locale)}
+                  </p>
+                </div>
+                <div
+                  className="meta-label mt-4 pt-3 border-t flex justify-between"
+                  style={{
+                    borderColor: isDark ? "rgba(255,255,255,0.12)" : "var(--line)",
+                    color: isDark ? "rgba(255,255,255,0.6)" : "var(--muted)",
+                  }}
                 >
-                  <div className="md:col-span-4">
-                    <span className="text-[1.1875rem] font-medium group-hover:text-[#AD432B] transition-colors">
-                      {proj.name}
-                    </span>
-                    {proj.ecosystem && (
-                      <p className="font-mono-meta mt-1">
-                        {pickText(proj.ecosystem, locale)}
-                      </p>
-                    )}
-                  </div>
-                  <div className="md:col-span-5 text-[0.9375rem]" style={{ color: "var(--muted)" }}>
-                    {pickText(proj.premise, locale)}
-                  </div>
-                  <div className="md:col-span-2 font-mono-meta">
-                    {pickText(proj.status, locale)}
-                  </div>
-                  <div className="md:col-span-1 md:text-right font-mono-meta">
-                    {proj.year}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+                  <span>{t(proj.status, locale)}</span>
+                  <span>{proj.year}</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
-      {/* Archive & templates */}
-      <section className="mt-20">
-        <h2 className="section-kicker mb-5">
-          {pickText(siteCopy.groups.archive, locale)} ({archiveEntries.length})
+      {/* Compact Secondary Projects */}
+      {compactProjects.length > 0 && (
+        <section className="mb-14">
+          <div className="border-t" style={{ borderColor: "var(--line)" }}>
+            {compactProjects.map((proj) => (
+              <Link
+                key={proj.slug}
+                href={`/projects/${proj.slug}`}
+                className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 py-4 border-b items-baseline"
+                style={{ borderColor: "var(--line)" }}
+              >
+                <span className="md:col-span-3 text-[1rem] font-medium group-hover:text-[#B44730] transition-colors">
+                  {proj.name}
+                </span>
+                <span className="md:col-span-6 text-[0.9rem]" style={{ color: "var(--muted)" }}>
+                  {t(proj.tagline, locale)}
+                </span>
+                <span className="md:col-span-2 meta-label">{t(proj.domain, locale)}</span>
+                <span className="md:col-span-1 md:text-right meta-label">{proj.year}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Archive */}
+      <section className="pt-8 border-t" style={{ borderColor: "var(--line)" }}>
+        <h2 className="meta-label uppercase tracking-[0.08em] mb-4">
+          {t(siteText.workPage.archiveTitle, locale)}
         </h2>
-        <div className="border-t" style={{ borderColor: "var(--line)" }}>
-          {archiveEntries.map((entry) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {archiveList.map((item) => (
             <div
-              key={entry.name}
-              className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 py-5 border-b items-baseline"
-              style={{ borderColor: "var(--line)" }}
+              key={item.name}
+              className="border p-4"
+              style={{
+                borderColor: "var(--line)",
+                backgroundColor: "var(--surface)",
+                borderRadius: "var(--radius-sm)",
+              }}
             >
-              <span className="md:col-span-4 font-mono text-[0.875rem]" style={{ color: "var(--ink)" }}>
-                {entry.name}
-              </span>
-              <span className="md:col-span-5 text-[0.9375rem]" style={{ color: "var(--muted)" }}>
-                {pickText(entry.note, locale)}
-              </span>
-              <span className="md:col-span-2 font-mono-meta">
-                {pickText(entry.type, locale)}
-              </span>
-              <span className="md:col-span-1 md:text-right font-mono-meta">
-                {entry.year}
-              </span>
+              <div className="font-mono text-[0.8rem] break-words" style={{ color: "var(--ink)" }}>
+                {item.name}
+              </div>
+              <div className="meta-label mt-1.5 flex justify-between">
+                <span>{t(item.label, locale)}</span>
+                <span>{item.year}</span>
+              </div>
             </div>
           ))}
         </div>
