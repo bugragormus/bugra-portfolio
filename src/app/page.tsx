@@ -1,475 +1,284 @@
 "use client";
 
 import Link from "next/link";
-import Hero from "@/components/Hero/Hero";
-import PadokSimulator from "@/components/Lab/PadokSimulator";
-import { projectCategories } from "@/models/projectsData";
-import { ArrowRight, Github, ExternalLink, Zap, Workflow, Target, Cpu, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { useViewMode } from "@/context/ViewModeContext";
-import { useLanguage } from "@/context/LanguageContext";
-import styles from "../components/Projects/ProjectsList.module.css";
+import { ArrowUpRight } from "lucide-react";
+import { useLocale } from "@/context/PortfolioLocaleContext";
+import {
+  contactInfo,
+  experienceList,
+  getFeaturedProjects,
+  pickText,
+  projects,
+  siteCopy,
+} from "@/data/portfolio";
+import TechnicalVisual from "@/components/editorial/TechnicalVisual";
 
-export default function Home() {
-  const { mode } = useViewMode();
-  const { t } = useLanguage();
-
-  // Extract featured projects across categories
-  const featuredProjects = projectCategories.flatMap((cat) =>
-    cat.projects
-      .filter((proj) => proj.isFeatured)
-      .map((proj) => ({ ...proj, categoryId: cat.id, categoryTitle: cat.title }))
-  );
+export default function HomePage() {
+  const { locale } = useLocale();
+  const [mygent, taketrace, retinal, oncue] = getFeaturedProjects();
+  const moreProjects = projects.filter((p) => !p.featured).slice(0, 6);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section with Live Telemetry */}
-      <Hero />
+    <div>
+      {/* 1. Editorial Hero — 8 / 4 asymmetric grid */}
+      <section className="container-editorial py-14 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-end">
+          <div className="lg:col-span-8">
+            <p className="section-kicker mb-6">
+              {pickText(siteCopy.hero.kicker, locale)}
+            </p>
+            <h1 className="heading-display" style={{ color: "var(--ink)" }}>
+              {pickText(siteCopy.hero.line1, locale)}
+              <span
+                className="block font-editorial italic font-normal mt-2"
+                style={{
+                  letterSpacing: "-0.02em",
+                  fontSize: "clamp(2.5rem, 6vw, 5.25rem)",
+                  lineHeight: 1.02,
+                }}
+              >
+                {pickText(siteCopy.hero.line2, locale)}
+              </span>
+            </h1>
 
-      {/* Featured Research & Systems Overview */}
-      <section
-        className={`${styles.section} border-t`}
-        style={{
-          borderColor: "var(--card-border)",
-          backgroundColor: "var(--background)",
-          padding: "5rem 0",
-        }}
-      >
-        <div className="editorial-container">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              flexWrap: "wrap",
-              gap: "1.5rem",
-              marginBottom: "2.75rem",
-            }}
-          >
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.5rem" }}>
-                <span className="mono-tag" style={{ color: "var(--accent)" }}>
-                  {t("curatedStudies")}
-                </span>
-                <span
-                  style={{
-                    fontSize: "0.7rem",
-                    padding: "0.15rem 0.5rem",
-                    borderRadius: "4px",
-                    fontFamily: "var(--font-mono)",
-                    backgroundColor: mode === "recruiter" ? "var(--accent-light)" : "rgba(88, 166, 255, 0.12)",
-                    color: mode === "recruiter" ? "var(--accent)" : "var(--primary)",
-                    fontWeight: 600,
-                  }}
-                >
-                  {mode === "recruiter" ? t("modeNoticeRecruiter") : t("modeNoticeEngineer")}
-                </span>
+            <div className="flex flex-wrap items-center gap-5 mt-10">
+              <Link href="/projects" className="btn-primary">
+                {pickText(siteCopy.hero.primaryCta, locale)}
+              </Link>
+              <a
+                href={contactInfo.cvHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link text-[0.9375rem] font-medium inline-flex items-center gap-1 min-h-[44px]"
+              >
+                {pickText(siteCopy.hero.secondaryCta, locale)}
+                <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 lg:pb-2">
+            <p className="body-copy" style={{ color: "var(--ink)" }}>
+              {pickText(siteCopy.hero.intro, locale)}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Selected Work — 4 asymmetric editorial rows */}
+      <section className="section-block">
+        <div className="container-editorial">
+          <div className="flex items-baseline justify-between gap-4 mb-12 md:mb-16">
+            <h2 className="heading-section">
+              {pickText(siteCopy.sections.selectedWork, locale)}
+            </h2>
+            <span className="font-mono-meta">
+              {siteCopy.sections.selectedRange}
+            </span>
+          </div>
+
+          {/* Row 01: Full-width MyGent */}
+          <article className="mb-16 md:mb-24">
+            <Link href={`/projects/${mygent.slug}`} className="group block">
+              <TechnicalVisual
+                kind={mygent.visualKind}
+                caption={pickText(mygent.visualCaption, locale)}
+              />
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-6 items-baseline">
+                <div className="md:col-span-5">
+                  <span className="font-mono-meta">
+                    {mygent.index} / {pickText(mygent.domain, locale)}
+                  </span>
+                  <h3 className="heading-sub mt-1.5 group-hover:text-[#AD432B] transition-colors">
+                    {mygent.name}
+                  </h3>
+                </div>
+                <div className="md:col-span-5">
+                  <p className="body-copy">{pickText(mygent.premise, locale)}</p>
+                </div>
+                <div className="md:col-span-2 md:text-right font-mono-meta">
+                  {pickText(mygent.status, locale)}
+                </div>
               </div>
-              <h2 className={styles.title} style={{ margin: 0 }}>
-                {t("featuredTitle")}
+            </Link>
+          </article>
+
+          {/* Row 02: Asymmetric pair — TakeTrace (5 cols) + RetinalVision-XAI (7 cols) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16 md:mb-24">
+            <article className="lg:col-span-6">
+              <Link href={`/projects/${taketrace.slug}`} className="group block">
+                <TechnicalVisual
+                  kind={taketrace.visualKind}
+                  caption={pickText(taketrace.visualCaption, locale)}
+                  compact
+                />
+                <div className="mt-5">
+                  <span className="font-mono-meta">
+                    {taketrace.index} / {pickText(taketrace.domain, locale)}
+                  </span>
+                  <h3 className="heading-sub mt-1.5 group-hover:text-[#AD432B] transition-colors">
+                    {taketrace.name}
+                  </h3>
+                  <p className="body-copy mt-2">
+                    {pickText(taketrace.premise, locale)}
+                  </p>
+                </div>
+              </Link>
+            </article>
+
+            <article className="lg:col-span-6">
+              <Link href={`/projects/${retinal.slug}`} className="group block">
+                <TechnicalVisual
+                  kind={retinal.visualKind}
+                  caption={pickText(retinal.visualCaption, locale)}
+                  compact
+                />
+                <div className="mt-5">
+                  <span className="font-mono-meta">
+                    {retinal.index} / {pickText(retinal.domain, locale)}
+                  </span>
+                  <h3 className="heading-sub mt-1.5 group-hover:text-[#AD432B] transition-colors">
+                    {retinal.name}
+                  </h3>
+                  <p className="body-copy mt-2">
+                    {pickText(retinal.premise, locale)}
+                  </p>
+                </div>
+              </Link>
+            </article>
+          </div>
+
+          {/* Row 03: Full-width OnCue ecosystem */}
+          <article>
+            <Link href={`/projects/${oncue.slug}`} className="group block">
+              <TechnicalVisual
+                kind={oncue.visualKind}
+                caption={pickText(oncue.visualCaption, locale)}
+              />
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-6 items-baseline">
+                <div className="md:col-span-5">
+                  <span className="font-mono-meta">
+                    {oncue.index} / {pickText(oncue.domain, locale)}
+                  </span>
+                  <h3 className="heading-sub mt-1.5 group-hover:text-[#AD432B] transition-colors">
+                    {oncue.name}
+                  </h3>
+                </div>
+                <div className="md:col-span-5">
+                  <p className="body-copy">{pickText(oncue.premise, locale)}</p>
+                </div>
+                <div className="md:col-span-2 md:text-right font-mono-meta">
+                  {oncue.year}
+                </div>
+              </div>
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      {/* 3. Experience rows */}
+      <section className="section-block">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <h2 className="heading-sub">
+                {pickText(siteCopy.sections.experience, locale)}
               </h2>
             </div>
-            <Link
-              href="/projects"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.55rem 1.15rem",
-                borderRadius: "8px",
-                border: "1px solid var(--card-border)",
-                backgroundColor: "var(--card-bg)",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                color: "var(--foreground)",
-                transition: "all 0.2s ease",
-                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
-                whiteSpace: "nowrap",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "var(--primary)";
-                e.currentTarget.style.color = "var(--primary)";
-                e.currentTarget.style.transform = "translateY(-1px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "var(--card-border)";
-                e.currentTarget.style.color = "var(--foreground)";
-                e.currentTarget.style.transform = "translateY(0)";
-              }}
-            >
-              <span>{t("browseAll")}</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className={styles.grid}>
-            {featuredProjects.map((project, index) => {
-              const catColors: Record<string, { text: string; bg: string; border: string }> = {
-                all: { text: "#94a3b8", bg: "rgba(148, 163, 184, 0.1)", border: "rgba(148, 163, 184, 0.2)" },
-                systems: { text: "#38bdf8", bg: "rgba(56, 189, 248, 0.1)", border: "rgba(56, 189, 248, 0.25)" },
-                ml: { text: "#34d399", bg: "rgba(52, 211, 153, 0.1)", border: "rgba(52, 211, 153, 0.25)" },
-                data: { text: "#fb923c", bg: "rgba(251, 146, 60, 0.1)", border: "rgba(251, 146, 60, 0.25)" },
-                tools: { text: "#818cf8", bg: "rgba(129, 140, 248, 0.1)", border: "rgba(129, 140, 248, 0.25)" },
-                web: { text: "#a78bfa", bg: "rgba(167, 139, 250, 0.1)", border: "rgba(167, 139, 250, 0.25)" },
-              };
-              const activeColors = catColors[project.categoryId] || catColors.all;
-
-              return (
-                <motion.div
-                  key={project.title}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className={styles.card}
-                  style={{
-                    backgroundColor: "var(--card-bg)",
-                    borderColor: activeColors.border,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
+            <div className="lg:col-span-8">
+              {experienceList.map((exp) => (
+                <div
+                  key={exp.company}
+                  className="py-6 first:pt-0 border-b last:border-b-0"
+                  style={{ borderColor: "var(--line)" }}
                 >
-                  <div>
-                    {/* Header with Category & Metric */}
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.75rem", flexWrap: "wrap", gap: "0.5rem" }}>
-                      <span
-                        className="mono-tag"
-                        style={{
-                          color: activeColors.text,
-                          fontSize: "0.7rem",
-                          fontWeight: 600,
-                        }}
-                      >
-                        {project.categoryTitle}
-                      </span>
-
-                      {project.metric && (
-                        <span
-                          style={{
-                            fontSize: "0.68rem",
-                            fontFamily: "var(--font-mono)",
-                            fontWeight: 700,
-                            padding: "0.2rem 0.5rem",
-                            borderRadius: "4px",
-                            backgroundColor: activeColors.bg,
-                            border: `1px solid ${activeColors.border}`,
-                            color: activeColors.text,
-                          }}
-                        >
-                          {project.metric}
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className={styles.cardTitle} style={{ fontSize: "1.25rem", marginBottom: "0.75rem" }}>
-                      {project.title}
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-[1.25rem] font-medium" style={{ color: "var(--ink)" }}>
+                      {exp.company}
                     </h3>
-
-                    {/* Mode-Sensitive Pitch */}
-                    <div
-                      style={{
-                        fontSize: "0.88rem",
-                        color: "var(--foreground)",
-                        lineHeight: 1.55,
-                        marginBottom: "1rem",
-                      }}
-                    >
-                      {mode === "recruiter" ? (
-                        <div style={{ display: "flex", gap: "0.5rem" }}>
-                          <Target size={16} color="var(--accent)" style={{ flexShrink: 0, marginTop: "0.2rem" }} />
-                          <p style={{ margin: 0 }}>
-                            {project.recruiterPitch || project.description}
-                          </p>
-                        </div>
-                      ) : (
-                        <div style={{ display: "flex", gap: "0.5rem" }}>
-                          <Workflow size={16} color="var(--primary)" style={{ flexShrink: 0, marginTop: "0.2rem" }} />
-                          <p style={{ margin: 0 }}>
-                            {project.engineerPitch || project.description}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Architecture Pipeline Badges */}
-                    {project.architecture && (
-                      <div
-                        style={{
-                          marginBottom: "1rem",
-                          padding: "0.6rem 0.75rem",
-                          borderRadius: "6px",
-                          backgroundColor: "var(--background)",
-                          border: "1px solid var(--card-border)",
-                        }}
-                      >
-                        <span
-                          style={{
-                            display: "block",
-                            fontSize: "0.68rem",
-                            fontFamily: "var(--font-mono)",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.05em",
-                            color: "var(--secondary)",
-                            marginBottom: "0.4rem",
-                          }}
-                        >
-                          {t("systemFlow")}
-                        </span>
-                        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.35rem" }}>
-                          {project.architecture.map((step, sIdx) => (
-                            <span key={step} style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontSize: "0.72rem", fontFamily: "var(--font-mono)" }}>
-                              <span style={{ padding: "0.15rem 0.4rem", borderRadius: "3px", backgroundColor: "var(--card-bg)", border: "1px solid var(--card-border)", color: "var(--foreground)" }}>
-                                {step}
-                              </span>
-                              {sIdx < project.architecture!.length - 1 && (
-                                <span style={{ color: "var(--secondary)" }}>&rarr;</span>
-                              )}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                    <span className="font-mono-meta">{exp.period}</span>
                   </div>
-
-                  <div>
-                    <div className={styles.tagsContainer}>
-                      {project.tags.map((tag) => (
-                        <span key={tag} className={styles.tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className={styles.links}>
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.projectLink}
-                        >
-                          <Github size={14} /> {t("codeRepo")}
-                        </a>
-                      )}
-                      {project.live && (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.projectLink}
-                        >
-                          <ExternalLink size={14} /> {t("liveSystem")}
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+                  <p className="text-[0.9375rem] mt-1" style={{ color: "var(--accent)" }}>
+                    {pickText(exp.role, locale)}
+                  </p>
+                  <p className="body-copy mt-2 reading-col">
+                    {pickText(exp.summary, locale)}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Lab Section */}
-      <section
-        id="interactive-lab"
-        style={{
-          borderTop: "1px solid var(--card-border)",
-          backgroundColor: "var(--card-bg)",
-          padding: "5rem 0",
-        }}
-      >
-        <div className="editorial-container">
-          <div style={{ marginBottom: "2rem" }}>
-            <span
-              className="mono-tag"
-              style={{ color: "var(--accent)", display: "block", marginBottom: "0.5rem" }}
-            >
-              {t("labTag")}
-            </span>
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-              <div>
-                <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>
-                  {t("labTitle")}
-                </h2>
-                <p style={{ color: "var(--secondary)", fontSize: "0.95rem", marginTop: "0.35rem" }}>
-                  {t("labDesc")}
-                </p>
-              </div>
-
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  padding: "0.4rem 0.8rem",
-                  borderRadius: "999px",
-                  backgroundColor: "var(--accent-light)",
-                  fontSize: "0.75rem",
-                  fontFamily: "var(--font-mono)",
-                  color: "var(--accent)",
-                  fontWeight: 600,
-                }}
-              >
-                <Zap size={13} /> {t("labReactive")}
-              </div>
-            </div>
+      {/* 4. More work compact index */}
+      <section className="section-block">
+        <div className="container-editorial">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
+            <h2 className="heading-sub">
+              {pickText(siteCopy.sections.moreWork, locale)}
+            </h2>
+            <Link href="/projects" className="editorial-link text-[0.9375rem]">
+              {pickText(siteCopy.sections.viewAllWork, locale)} →
+            </Link>
           </div>
 
-          <PadokSimulator />
+          <div className="border-t" style={{ borderColor: "var(--line)" }}>
+            {moreProjects.map((proj) => (
+              <Link
+                key={proj.slug}
+                href={`/projects/${proj.slug}`}
+                className="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 py-5 border-b items-baseline transition-colors"
+                style={{ borderColor: "var(--line)" }}
+              >
+                <span className="md:col-span-4 text-[1.125rem] font-medium group-hover:text-[#AD432B] transition-colors">
+                  {proj.name}
+                </span>
+                <span className="md:col-span-5 text-[0.9375rem]" style={{ color: "var(--muted)" }}>
+                  {pickText(proj.domain, locale)}
+                </span>
+                <span className="md:col-span-2 font-mono-meta">
+                  {pickText(proj.status, locale)}
+                </span>
+                <span className="md:col-span-1 md:text-right font-mono-meta">
+                  {proj.year}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Candidate Value Proposition / Core Pillars */}
-      <section
-        style={{
-          borderTop: "1px solid var(--card-border)",
-          backgroundColor: "var(--background)",
-          padding: "5rem 0",
-        }}
-      >
-        <div className="editorial-container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "2rem",
-            }}
-          >
-            <div
-              style={{
-                padding: "2rem",
-                borderRadius: "12px",
-                backgroundColor: "var(--card-bg)",
-                border: "1px solid var(--card-border)",
-              }}
-            >
-              <div
-                style={{
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "8px",
-                  backgroundColor: "var(--accent-light)",
-                  color: "var(--accent)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginBottom: "1.25rem",
-                }}
-              >
-                <Target size={20} />
-              </div>
-              <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "0.5rem" }}>
-                {t("pillar1Title")}
-              </h3>
-              <p style={{ fontSize: "0.9rem", color: "var(--secondary)", lineHeight: 1.6 }}>
-                {t("pillar1Desc")}
+      {/* 5. About teaser & Contact band */}
+      <section className="section-block">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-baseline">
+            <div className="lg:col-span-7">
+              <p className="section-kicker mb-4">
+                {pickText(siteCopy.sections.aboutTeaser, locale)}
               </p>
+              <p className="text-[clamp(1.375rem,2.4vw,1.875rem)] leading-[1.35] tracking-[-0.02em]" style={{ color: "var(--ink)" }}>
+                {pickText(siteCopy.about.body1, locale)}
+              </p>
+              <Link
+                href="/about"
+                className="editorial-link inline-flex items-center gap-1 mt-6 text-[0.9375rem] min-h-[44px]"
+              >
+                {pickText(siteCopy.nav.about, locale)} →
+              </Link>
             </div>
 
-            <div
-              style={{
-                padding: "2rem",
-                borderRadius: "12px",
-                backgroundColor: "var(--card-bg)",
-                border: "1px solid var(--card-border)",
-              }}
-            >
-              <div
-                style={{
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "8px",
-                  backgroundColor: "rgba(56, 189, 248, 0.15)",
-                  color: "#38bdf8",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginBottom: "1.25rem",
-                }}
-              >
-                <Cpu size={20} />
-              </div>
-              <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "0.5rem" }}>
-                {t("pillar2Title")}
-              </h3>
-              <p style={{ fontSize: "0.9rem", color: "var(--secondary)", lineHeight: 1.6 }}>
-                {t("pillar2Desc")}
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l" style={{ borderColor: "var(--line)" }}>
+              <p className="text-[1.1875rem] font-medium mb-4" style={{ color: "var(--ink)" }}>
+                {pickText(siteCopy.sections.contactBand, locale)}
               </p>
-            </div>
-
-            <div
-              style={{
-                padding: "2rem",
-                borderRadius: "12px",
-                backgroundColor: "var(--card-bg)",
-                border: "1px solid var(--card-border)",
-              }}
-            >
-              <div
-                style={{
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "8px",
-                  backgroundColor: "rgba(167, 139, 250, 0.15)",
-                  color: "#a78bfa",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  marginBottom: "1.25rem",
-                }}
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="editorial-link text-[1rem] break-all"
               >
-                <Workflow size={20} />
-              </div>
-              <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "0.5rem" }}>
-                {t("pillar3Title")}
-              </h3>
-              <p style={{ fontSize: "0.9rem", color: "var(--secondary)", lineHeight: 1.6 }}>
-                {t("pillar3Desc")}
-              </p>
+                {contactInfo.email}
+              </a>
             </div>
-          </div>
-
-          <div
-            style={{
-              marginTop: "3rem",
-              textAlign: "center",
-              display: "flex",
-              justifyContent: "center",
-              gap: "1.5rem",
-              flexWrap: "wrap",
-            }}
-          >
-            <Link
-              href="/about"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.4rem",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.85rem",
-                fontWeight: 600,
-                color: "var(--primary)",
-              }}
-            >
-              {t("readFullJourney")} <ArrowUpRight size={14} />
-            </Link>
-            <Link
-              href="/contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.4rem",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.85rem",
-                fontWeight: 600,
-                color: "var(--foreground)",
-              }}
-            >
-              {t("getInTouch")} <ArrowUpRight size={14} />
-            </Link>
           </div>
         </div>
       </section>

@@ -1,13 +1,48 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header/Header";
-import Footer from "@/components/Footer/Footer";
-import { ViewModeProvider } from "@/context/ViewModeContext";
-import { LanguageProvider } from "@/context/LanguageContext";
+import { PortfolioLocaleProvider } from "@/context/PortfolioLocaleContext";
+import SiteHeader from "@/components/editorial/SiteHeader";
+import SiteFooter from "@/components/editorial/SiteFooter";
 
-export const metadata = {
-  title: "Buğra Görmüş | Software Engineer & Data Scientist",
+const geist = Geist({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://bugragormus.dev"),
+  title: {
+    default: "Buğra Görmüş — Software & AI Systems Engineer",
+    template: "%s — Buğra Görmüş",
+  },
   description:
-    "Personal portfolio of Buğra Görmüş, Software Engineer and Data Scientist. High-performance native systems, predictive machine learning, and enterprise data architectures.",
+    "Applied AI infrastructure, computer vision, native desktop and mobile applications, and data systems. Built from early benchmarks to usable software.",
+  openGraph: {
+    type: "website",
+    siteName: "Buğra Görmüş",
+    title: "Buğra Görmüş — Software & AI Systems Engineer",
+    description:
+      "Applied AI infrastructure, computer vision, native desktop and mobile applications, and data systems.",
+    url: "https://bugragormus.dev",
+  },
   icons: {
     icon: "/favicon.ico",
   },
@@ -19,17 +54,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
-        <LanguageProvider>
-          <ViewModeProvider>
-            <Header />
-            <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              {children}
-            </main>
-            <Footer />
-          </ViewModeProvider>
-        </LanguageProvider>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>
+        <PortfolioLocaleProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+        </PortfolioLocaleProvider>
       </body>
     </html>
   );

@@ -1,116 +1,271 @@
 @import "tailwindcss";
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
-
 :root {
-  --spacing: 0.25rem;          /* Standard 4px spacing unit for Tailwind */
-  /* Balanced Soft Slate / Graphite Palette (Not harsh black, not glaring white) */
-  --background: #141820;       /* Calm dark slate background */
-  --foreground: #e6edf3;       /* High-readability crisp light text */
-  --primary: #58a6ff;          /* Vibrant developer blue */
-  --primary-hover: #388bfd;    /* Hover blue */
-  --secondary: #94a3b8;        /* Muted slate gray */
-  --accent: #3fb950;           /* Clean emerald/sage green for metrics & data */
-  --accent-light: rgba(63, 185, 80, 0.12); /* Subtle green tint */
-  --card-bg: #1c222e;          /* Elevated slate card background */
-  --card-border: #293242;      /* Hairline border for structure */
-  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  --card-hover-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-  
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
-  --font-mono: "DM Mono", "Courier New", monospace;
-  --header-bg: rgba(20, 24, 32, 0.85); /* Frosted dark slate */
+  --paper: #F5F3EE;
+  --ink: #20211F;
+  --muted: #575B54;
+  --line: #D4D2CA;
+  --accent: #AD432B;
+  --white: #FFFFFF;
+
+  --display: clamp(3rem, 7vw, 6.5rem);
+  --heading: clamp(2.5rem, 4.5vw, 4rem);
+  --subhead: clamp(1.625rem, 2.5vw, 2.25rem);
+  --body: 1.0625rem;
+  --body-lg: 1.1875rem;
+  --caption: 0.8125rem;
+
+  --content: 1280px;
+  --reading: 68ch;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --section: clamp(56px, 8vw, 128px);
+  --gap: 24px;
+  --radius: 4px;
+  --motion: 180ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-mono: var(--font-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-white: var(--white);
+  --font-sans: var(--font-geist), "Geist", Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist), "Geist", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
 }
 
-/* Custom Scrollbar - Minimal and Sleek */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+main {
+  flex: 1;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
+h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+  margin: 0;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--card-border);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary);
-}
-
-/* Base Styles and Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans);
-  color: var(--foreground);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+ul, ol {
+  padding: 0;
+  list-style: none;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: all 0.2s ease;
 }
 
-/* Subtle technical dot grid */
-.bg-grid-pattern {
-  background-image: radial-gradient(var(--card-border) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.35;
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
-/* Editorial layout structures */
-.editorial-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.editorial-divider {
+::selection {
+  background-color: #E7CFC7;
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
   height: 1px;
-  background-color: var(--card-border);
-  width: 100%;
-  margin: 2rem 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.serif-display {
-  font-family: var(--font-serif);
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.container-editorial {
+  width: min(var(--content), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.reading-col {
+  max-width: var(--reading);
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   font-weight: 400;
-  font-style: italic;
 }
 
-.mono-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+.font-mono-meta {
+  font-family: var(--font-geist-mono), "Geist Mono", monospace;
+  font-size: var(--caption);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.editorial-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color var(--motion) ease, text-decoration-color var(--motion) ease;
+}
+
+.editorial-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  background: var(--ink);
+  color: var(--white);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: opacity var(--motion) ease, transform var(--motion) ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: border-color var(--motion) ease, color var(--motion) ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+}
+
+.section-block {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.section-kicker {
+  font-family: var(--font-geist-mono), "Geist Mono", monospace;
+  font-size: var(--caption);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+.heading-display {
+  font-size: var(--display);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+
+.heading-section {
+  font-size: var(--heading);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+.heading-sub {
+  font-size: var(--subhead);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.body-copy {
+  font-size: var(--body);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.body-lead {
+  font-size: var(--body-lg);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
