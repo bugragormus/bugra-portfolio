@@ -302,8 +302,8 @@ export const projectsData: ProjectItem[] = [
         src: "/work/mygent/ui-agents.webp",
         alt: { en: "MyGent Agent Studio with 12 configurable templates", tr: "12 şablonlu MyGent Ajan Stüdyosu" },
         caption: { en: "Agent Studio · 12 templates", tr: "Ajan Stüdyosu · 12 şablon" },
-        width: 1500,
-        height: 980,
+        width: 1600,
+        height: 1045,
       },
       {
         src: "/work/mygent/s2-outdoor.webp",
@@ -803,28 +803,6 @@ export const projectsData: ProjectItem[] = [
     ],
   },
   {
-    slug: "medya-studyosu",
-    name: "Medya Stüdyosu",
-    category: "applied",
-    domain: { en: "Local Media Automation", tr: "Yerel Medya Otomasyonu" },
-    status: { en: "Public local tool", tr: "Açık yerel araç" },
-    year: "2026",
-    role: { en: "Solo developer", tr: "Geliştirici" },
-    stack: ["Node.js 22", "FFmpeg", "Puppeteer", "Ollama"],
-    tagline: {
-      en: "Local content pipeline turning scripts into landscape and portrait video drafts using Ollama and FFmpeg.",
-      tr: "Ollama ve FFmpeg kullanarak senaryoları yatay ve dikey video taslaklarına dönüştüren yerel üretim aracı.",
-    },
-    summary: {
-      en: "Runs locally at 127.0.0.1:4173 with no automatic social uploading—outputs stay local for human review.",
-      tr: "127.0.0.1:4173 üzerinde yerel çalışır; otomatik yükleme yapmaz ve çıktıları insan incelemesi için yerelde saklar.",
-    },
-    sections: [],
-    links: [
-      { label: { en: "GitHub", tr: "GitHub" }, href: "https://github.com/bugragormus/youtube-otomasyon", external: true },
-    ],
-  },
-  {
     slug: "stock-tracking",
     name: "Inditex Stock Tracker",
     category: "applied",
@@ -909,26 +887,6 @@ export const projectsData: ProjectItem[] = [
     links: [
       { label: { en: "Visit site", tr: "Siteye git" }, href: "https://troysarl.com", external: true },
     ],
-  },
-  {
-    slug: "lunasol",
-    name: "Lunasol Events",
-    category: "applied",
-    domain: { en: "Multilingual Web", tr: "Çok Dilli Web" },
-    status: { en: "Client project", tr: "Müşteri projesi" },
-    year: "2026",
-    role: { en: "Full-stack web developer", tr: "Full-stack web geliştirici" },
-    stack: ["Next.js 16", "TypeScript", "Supabase", "next-intl"],
-    tagline: {
-      en: "Multilingual event website built with Next.js 16, next-intl, and Supabase.",
-      tr: "Next.js 16, next-intl ve Supabase ile geliştirilen çok dilli etkinlik sitesi.",
-    },
-    summary: {
-      en: "Supports localized pages and Cloudinary asset delivery.",
-      tr: "Yerelleştirilmiş sayfalar ve Cloudinary medya dağıtımı sunar.",
-    },
-    sections: [],
-    links: [],
   },
 ];
 

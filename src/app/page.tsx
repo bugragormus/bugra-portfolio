@@ -168,8 +168,8 @@ export default function HomePage() {
                 <img
                   src="/work/mygent/ui-agents.webp"
                   alt={locale === "en" ? "MyGent Agent Studio with 12 configurable templates" : "12 şablonlu MyGent Ajan Stüdyosu"}
-                  width={1500}
-                  height={980}
+                  width={1600}
+                  height={1045}
                   loading="eager"
                   className="zoom-media w-full h-full object-cover object-top block"
                 />
