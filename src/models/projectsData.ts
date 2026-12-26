@@ -28,19 +28,19 @@ export const projectCategories: ProjectCategory[] = [
     icon: Tv,
     projects: [
       {
-        title: "OnCue — Cinematic IPTV & Media Player for macOS",
+        title: "OnCue — Cross-Platform IPTV & Media Player",
         description:
-          "High-performance native macOS media player engineered with Swift, SwiftUI, and Apple AVKit. Features hardware-accelerated 4K 60fps HDR rendering, simultaneous Multi-View streams, and interactive EPG schedule grids.",
+          "Native media player spanning macOS, iOS, iPadOS, Android, and Android TV. Combines dual AVKit + MPVKit playback, DVR recording, offline downloads, and Command Palette (⌘K) on Apple with Jetpack Compose, Media3 ExoPlayer, Android Keystore, and Leanback D-Pad navigation on Android.",
         recruiterPitch:
-          "Engineered a polished, commercial-grade macOS desktop media player from scratch in native Swift, leveraging Apple's low-level AVFoundation frameworks for silky smooth 60fps 4K playback.",
+          "Built and shipped a multi-platform commercial media player from scratch across Apple (live on App Store + 15 macOS releases) and Android/TV with hardware-accelerated decoding and zero telemetry.",
         engineerPitch:
-          "Built purely with native Swift & SwiftUI, bypassing Electron bloat. Implements AVPlayerLayer hardware acceleration, concurrent multi-pipeline video decoding, dynamic Electronic Program Guide (EPG) XML parsing, and secure Apple Keychain credential storage.",
-        metric: "Hardware 4K 60fps HDR & Native Swift",
-        architecture: ["SwiftUI UI Layer", "AVKit / AVPlayerCore", "Concurrent Multi-View", "Keychain Vault"],
+          "Pure native Swift/SwiftUI (AVKit, MPVKit, FFmpeg, Keychain, Sparkle 2) and Kotlin/Jetpack Compose (Media3 ExoPlayer, EncryptedSharedPreferences, SoundPool SFX) with Multi-View split-screen, interactive EPG guides, and parental PIN lockouts.",
+        metric: "5 Platforms · 15 macOS Releases · App Store Live",
+        architecture: ["SwiftUI + AVKit/MPVKit", "Compose + Media3 ExoPlayer", "Multi-View & EPG Core", "Keychain / Keystore Vault"],
         image: null,
-        tags: ["Swift", "SwiftUI", "macOS", "Apple AVKit", "Hardware Acceleration", "OLED UI"],
+        tags: ["Swift", "SwiftUI", "MPVKit", "Kotlin", "Jetpack Compose", "Media3 ExoPlayer", "Android TV"],
         github: "https://github.com/bugragormus/OnCue-Releases",
-        live: null,
+        live: "https://oncue.bugragormus.dev/",
         isFeatured: true,
       },
       {
