@@ -552,7 +552,7 @@ export default function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/work/clipcraft/mac-editor.webp"
-                alt={locale === "en" ? "ClipCraft Studio v0.8.0 macOS editor" : "ClipCraft Studio v0.8.0 macOS editör"}
+                alt={locale === "en" ? "ClipCraft Studio v0.8.0 macOS desktop app" : "ClipCraft Studio v0.8.0 macOS masaüstü uygulaması"}
                 width={1500}
                 height={1060}
                 loading="lazy"
@@ -566,8 +566,8 @@ export default function HomePage() {
               <h3 className="text-[1.35rem] font-semibold mt-1 text-white">{clipcraft.name}</h3>
               <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#B8BAC0" }}>
                 {locale === "en"
-                  ? "Local-first macOS video editing studio built with Tauri and Remotion."
-                  : "Tauri ve Remotion ile geliştirilen yerel öncelikli macOS video kurgu stüdyosu."}
+                  ? "Local-first macOS vertical video studio with Tauri, Remotion, VideoToolbox, and whisper.cpp."
+                  : "Tauri, Remotion, VideoToolbox ve whisper.cpp destekli yerel öncelikli macOS dikey video stüdyosu."}
               </p>
             </div>
           </Link>
