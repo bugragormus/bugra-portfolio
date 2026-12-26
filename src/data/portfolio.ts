@@ -289,7 +289,7 @@ export const projectsData: ProjectItem[] = [
     category: "products",
     featuredRank: 1,
     domain: { en: "Local AI Studio · macOS", tr: "Yerel Yapay Zekâ Stüdyosu · macOS" },
-    status: { en: "Active prototype · Public source", tr: "Aktif prototip · Açık kaynak" },
+    status: { en: "v1.0.0-rc2 · Public source", tr: "v1.0.0-rc2 · Açık kaynak" },
     year: "2026",
     role: {
       en: "Architecture, Python backend, native SwiftUI app & benchmarking",
@@ -348,10 +348,10 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     highlights: [
-      { label: { en: "Local models orchestrated", tr: "Yönetilen yerel model" }, value: "8" },
+      { label: { en: "Local models validated", tr: "Doğrulanmış yerel model" }, value: "9" },
+      { label: { en: "Workspaces", tr: "Çalışma alanı" }, value: "16" },
+      { label: { en: "Automated tests", tr: "Otomatik testler" }, value: "86 Py · 5 Swift" },
       { label: { en: "30-min mixed soak", tr: "30 dk karma test" }, value: "35 / 35" },
-      { label: { en: "Automated tests", tr: "Otomatik testler" }, value: "69 Py · 5 Swift" },
-      { label: { en: "Workflow nodes", tr: "İş akışı düğümü" }, value: "22 typed" },
     ],
     sections: [
       {
@@ -364,13 +364,14 @@ export const projectsData: ProjectItem[] = [
       {
         title: { en: "Product & architecture", tr: "Ürün ve mimari" },
         body: {
-          en: "A native Swift 6 / SwiftUI macOS client with 11 workspaces and a pure Canvas visual DAG editor talks over loopback (127.0.0.1) to a FastAPI + SQLite WAL backend. Every heavy MLX, mflux, llama.cpp, and mlx-audio subprocess executes under one global lock with constant-time auth, SHA-256 checksums, and real kill-based cancellation.",
-          tr: "11 çalışma alanı ve saf SwiftUI Canvas iş akışı editörüne sahip yerel Swift 6 uygulaması, 127.0.0.1 loopback üzerinden FastAPI + SQLite WAL backend’ine bağlanır. Tüm ağır MLX, mflux, llama.cpp ve mlx-audio alt süreçleri tek bir global kilit, sabit zamanlı doğrulama, SHA-256 kontrolü ve gerçek süreç iptali altında çalışır.",
+          en: "A native Swift 6 / SwiftUI macOS client with 16 workspaces (Primary Creative flow + Advanced Studios) and a pure Canvas visual DAG editor auto-starts its loopback (127.0.0.1) FastAPI + SQLite WAL (v11) backend. Every heavy MLX, mflux, llama.cpp, and mlx-audio subprocess executes under one global lock with constant-time auth, SHA-256 checksums, and real kill-based cancellation.",
+          tr: "16 çalışma alanı (ana Yaratıcı akış + Gelişmiş Stüdyolar) ve saf SwiftUI Canvas iş akışı editörüne sahip yerel Swift 6 uygulaması, 127.0.0.1 loopback üzerinden FastAPI + SQLite WAL (v11) backend’ini otomatik başlatır. Tüm ağır MLX, mflux, llama.cpp ve mlx-audio alt süreçleri tek bir global kilit, sabit zamanlı doğrulama, SHA-256 kontrolü ve gerçek süreç iptali altında çalışır.",
         },
         bullets: [
           { en: "Image & edit: Z-Image Turbo Q4, FLUX.2 Klein 4B Q4, SeedVR2 3B upscaler", tr: "Görüntü ve düzenleme: Z-Image Turbo Q4, FLUX.2 Klein 4B Q4, SeedVR2 3B" },
-          { en: "Reasoning & quality: Qwen3-4B (84.03 tok/s), Qwen2.5-VL-7B, PhotoAgent-7B GGUF", tr: "Planlama ve kalite: Qwen3-4B (84,03 tok/sn), Qwen2.5-VL-7B, PhotoAgent-7B GGUF" },
-          { en: "Speech: Kokoro-82M (EN, RTF 0.24–0.27) and Chatterbox MTL v3 (TR/EN, reference conditioning)", tr: "Ses: Kokoro-82M (EN, RTF 0,24–0,27) ve Chatterbox MTL v3 (TR/EN, referans koşullu)" },
+          { en: "Reasoning & quality: Qwen3-4B (84.03 tok/s), Qwen3-8B, Qwen2.5-VL-7B, PhotoAgent-7B GGUF", tr: "Planlama ve kalite: Qwen3-4B (84,03 tok/sn), Qwen3-8B, Qwen2.5-VL-7B, PhotoAgent-7B GGUF" },
+          { en: "Speech & video: Kokoro-82M (EN), Chatterbox MTL v3 (TR/EN, custom ref WAV voice binding), and static LGPL v2.1+ FFmpeg 7.1.1 VideoToolbox assembly", tr: "Ses ve video: Kokoro-82M (EN), Chatterbox MTL v3 (TR/EN, özel referans WAV ses bağlama) ve statik LGPL v2.1+ FFmpeg 7.1.1 VideoToolbox kurgu" },
+          { en: "Product & Campaign Studio: locked product references, up to 15-angle character reference sets (portrait, waist-up, full-body), 4-step guided campaign wizard, pre-generation editable storyboard, and 2× supersampled jitter-free Ken Burns video export", tr: "Ürün ve Kampanya Stüdyosu: kilitli ürün referansları, 15 açıya kadar karakter referans seti (portre, bel üstü, tam boy), 4 adımlı rehberli kampanya sihirbazı, üretim öncesi düzenlenebilir storyboard ve 2× supersampled titreşimsiz Ken Burns video çıktısı" },
         ],
       },
       {
@@ -400,10 +401,11 @@ export const projectsData: ProjectItem[] = [
     ],
     limitations: [
       { en: "The 16-step smoke test confirms technical feasibility, not production-quality identity LoRA training.", tr: "16 adımlık kısa test teknik uygulanabilirliği gösterir; üretime hazır karakter LoRA kalitesi anlamına gelmez." },
-      { en: "The macOS .app bundle is ad-hoc signed and expects local uv/MLX tooling (not Developer-ID notarized).", tr: "macOS .app paketi ad-hoc imzalıdır ve yerel uv/MLX araçlarına bağlıdır (Developer-ID noter onaylı değildir)." },
+      { en: "Standalone v1.0.0-rc2 DMG includes a guided first-launch bootstrapper (isolated Python, MLX, mflux, audio-env, and static LGPL FFmpeg — no Homebrew required), but the app bundle is ad-hoc signed rather than Developer-ID notarized.", tr: "Bağımsız v1.0.0-rc2 DMG paketi rehberli ilk açılış kurulum sihirbazıyla (yalıtılmış Python, MLX, mflux, audio-env ve statik LGPL FFmpeg — Homebrew gerekmez) gelir; ancak paket Developer-ID noter onaylı değil, ad-hoc imzalıdır." },
       { en: "Local video generation remains deferred after hardware feasibility research.", tr: "Yerel video üretimi donanım fizibilite araştırması sonrası ertelendi." },
     ],
     links: [
+      { label: { en: "Download v1.0.0-rc2 (DMG)", tr: "v1.0.0-rc2 İndir (DMG)" }, href: "https://github.com/bugragormus/mygent/releases/tag/v1.0.0-rc2", external: true },
       { label: { en: "View source on GitHub", tr: "GitHub’da incele" }, href: "https://github.com/bugragormus/mygent", external: true },
     ],
   },

@@ -231,8 +231,8 @@ export default function HomePage() {
             >
               <span>
                 {locale === "en"
-                  ? "8 local models · 22 workflow nodes · 30-min soak (35/35)"
-                  : "8 yerel model · 22 iş akışı düğümü · 30 dk test (35/35)"}
+                  ? "9 validated local models · 16 workspaces · 86 Py / 5 Swift tests · v1.0.0-rc2 DMG"
+                  : "9 doğrulanmış yerel model · 16 çalışma alanı · 86 Py / 5 Swift test · v1.0.0-rc2 DMG"}
               </span>
               <span>
                 {locale === "en"
