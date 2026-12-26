@@ -281,10 +281,10 @@ export default function HomePage() {
               <div className="aspect-[16/9] overflow-hidden border mb-4" style={{ borderRadius: "var(--radius-md)", borderColor: "#2C2E30" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/work/taketrace/frames.webp"
-                  alt={locale === "en" ? "TakeTrace sample frames matched back to raw camera clips" : "TakeTrace ham kamera klipleriyle eşleştirilen örnek kareler"}
-                  width={1200}
-                  height={675}
+                  src={locale === "en" ? "/work/taketrace/poster-en.jpg" : "/work/taketrace/poster-tr.jpg"}
+                  alt={locale === "en" ? "TakeTrace v1.0.0 macOS app matching finished cuts to raw camera files" : "TakeTrace v1.0.0 macOS uygulaması bitmiş kesimleri ham kamera dosyalarıyla eşleştirirken"}
+                  width={1280}
+                  height={720}
                   loading="lazy"
                   className="zoom-media w-full h-full object-cover block"
                 />
@@ -298,7 +298,7 @@ export default function HomePage() {
                 <span>{locale === "en" ? "1. Finished cut" : "1. Bitmiş video"}</span>
                 <span>{locale === "en" ? "2. Frame + audio match" : "2. Kare + ses eşleştirme"}</span>
                 <span style={{ color: "#E2836E" }}>
-                  {locale === "en" ? "3. FCP7 XML timeline" : "3. FCP7 XML çizelge"}
+                  {locale === "en" ? "3. XML · FCPXML · EDL" : "3. XML · FCPXML · EDL"}
                 </span>
               </div>
             </div>

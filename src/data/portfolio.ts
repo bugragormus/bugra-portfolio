@@ -415,45 +415,51 @@ export const projectsData: ProjectItem[] = [
     category: "products",
     featuredRank: 2,
     domain: { en: "Video Conform · macOS", tr: "Video Eşleştirme · macOS" },
-    status: { en: "Working prototype", tr: "Çalışan prototip" },
+    status: { en: "v1.0.0 · Notarized macOS app", tr: "v1.0.0 · Notarizasyonlu macOS" },
     year: "2026",
     role: { en: "Algorithm design, Python engine & macOS app", tr: "Algoritma tasarımı, Python motoru ve macOS uygulaması" },
-    stack: ["Python", "NumPy", "FFmpeg", "VideoToolbox", "SwiftUI", "FCP7 XML"],
+    stack: ["Python", "NumPy", "FFmpeg", "VideoToolbox", "SwiftUI", "FCP7 XML", "FCPXML v1.10", "CMX 3600 EDL", "CryptoKit (Ed25519)"],
     tagline: {
       en: "Reconstructs a lost editing timeline locally from an exported film and raw camera files.",
       tr: "Dışa aktarılmış film ve ham kamera dosyalarından kayıp kurgu zaman çizelgesini yerelde yeniden kurar.",
     },
     summary: {
-      en: "When project files go missing, TakeTrace matches visual and audio fingerprints offline and writes FCP7 XML + CSV timelines—leaving ambiguous cuts blank rather than guessing the wrong clip.",
-      tr: "Proje dosyası kaybolduğunda TakeTrace görüntü ve ses parmak izlerini çevrimdışı eşleştirerek FCP7 XML ve CSV zaman çizelgesi üretir; belirsiz kesimleri tahmin etmek yerine boş bırakır.",
+      en: "When project files go missing, TakeTrace matches visual and audio fingerprints offline and exports FCP7 XML, FCPXML v1.10, CMX 3600 EDL, and CSV timelines—shipping as an Apple-notarized macOS app with bundled Python and FFmpeg.",
+      tr: "Proje dosyası kaybolduğunda TakeTrace görüntü ve ses parmak izlerini çevrimdışı eşleştirerek FCP7 XML, FCPXML v1.10, CMX 3600 EDL ve CSV zaman çizelgeleri üretir; yerleşik Python ve FFmpeg içeren Apple notarizasyonlu macOS uygulaması olarak dağıtılır.",
     },
     heroMedia: {
-      src: "/work/taketrace/frames.webp",
+      src: "/work/taketrace/poster-en.jpg",
       alt: {
-        en: "Sample frame contact sheet used by TakeTrace to match edited cuts back to original source clips",
-        tr: "TakeTrace’in kurgu kesimlerini orijinal kaynak kliplerle eşleştirmek için kullandığı örnek kare dizisi",
+        en: "TakeTrace macOS app matching finished video cuts back to original camera files",
+        tr: "Bitmiş video kesimlerini orijinal kamera dosyalarıyla eşleştiren TakeTrace macOS uygulaması",
       },
       caption: {
-        en: "Real sample frames from TakeTrace matching validation.",
-        tr: "TakeTrace eşleştirme doğrulamasından gerçek örnek kareler.",
+        en: "TakeTrace v1.0.0 running locally on macOS.",
+        tr: "macOS üzerinde yerelde çalışan TakeTrace v1.0.0.",
       },
-      width: 1200,
-      height: 675,
+      width: 1280,
+      height: 720,
     },
     gallery: [
       {
-        src: "/work/taketrace/poster-en.jpg",
-        alt: { en: "TakeTrace product promo frame", tr: "TakeTrace ürün tanıtım karesi" },
-        caption: { en: "TakeTrace workflow preview", tr: "TakeTrace akış önizlemesi" },
-        width: 1280,
-        height: 720,
+        src: "/work/taketrace/frames.webp",
+        alt: {
+          en: "Sample frame contact sheet used in the interactive web demo",
+          tr: "Etkileşimli web demosunda kullanılan örnek kare dizisi",
+        },
+        caption: {
+          en: "Interactive Dolomites demo frames (browser-only, no uploads).",
+          tr: "Etkileşimli Dolomitler demo kareleri (yalnızca tarayıcıda, yükleme yok).",
+        },
+        width: 1200,
+        height: 675,
       },
     ],
     highlights: [
-      { label: { en: "Controlled test", tr: "Kontrollü test" }, value: "6 / 6 cuts" },
-      { label: { en: "DaVinci Resolve 21", tr: "DaVinci Resolve 21" }, value: "3 / 3 online" },
-      { label: { en: "Audio fingerprint", tr: "Ses parmak izi" }, value: "16 log-bands" },
-      { label: { en: "Privacy model", tr: "Gizlilik modeli" }, value: "100% local" },
+      { label: { en: "Verified NLEs", tr: "Doğrulanan NLE" }, value: "Resolve · Premiere · FCP" },
+      { label: { en: "Frame rates", tr: "Kare hızları" }, value: "9 CFR (incl. 48 fps)" },
+      { label: { en: "Export formats", tr: "Çıktı formatları" }, value: "XML · FCPXML · EDL · CSV" },
+      { label: { en: "Distribution", tr: "Dağıtım" }, value: "Notarized · 100% local" },
     ],
     sections: [
       {
@@ -466,24 +472,31 @@ export const projectsData: ProjectItem[] = [
       {
         title: { en: "How it works", tr: "Nasıl çalışır?" },
         body: {
-          en: "TakeTrace combines parallel FFmpeg/VideoToolbox decoding, 16-band log-frequency audio fingerprinting, chunked dynamic programming with bit-packed backpointers, and a second-pass 64×36 gradient verification check. Embedded SMPTE timecode is carried into FCP7 XML (xmeml v5) and CSV outputs.",
-          tr: "TakeTrace; paralel FFmpeg/VideoToolbox çözümleme, 16 bantlı log-frekans ses parmak izi, bit-paketli geri izlemeli parçalı dinamik programlama ve 64×36 gradyan doğrulamasını birleştirerek SMPTE zaman kodunu FCP7 XML (xmeml v5) ve CSV çıktısına aktarır.",
+          en: "TakeTrace combines parallel FFmpeg/VideoToolbox decoding, 16-band log-frequency audio fingerprinting (with silent-track fallback), chunked dynamic programming with bit-packed backpointers, and 64×36 gradient verification. It handles mixed-FPS conform via exact rational mapping, 90°/270° displaymatrix rotation, locked-off shot micro-gap coalescing, and Stage-2 constant speed-change detection (slow-mo, speed-up, reverse). The native SwiftUI app adds side-by-side/wipe review, manual confirm, frame slip, persistent recent sessions, bundled Python + FFmpeg, and offline Ed25519 licensing via CryptoKit.",
+          tr: "TakeTrace; paralel FFmpeg/VideoToolbox çözümleme, 16 bantlı log-frekans ses parmak izi (sessiz kanal korumalı), bit-paketli geri izlemeli parçalı dinamik programlama ve 64×36 gradyan doğrulamasını birleştirir. Tam kesirli oranla karışık FPS conform, 90°/270° displaymatrix döndürme, sabit kamera mikro-boşluk birleştirme ve sabit hız değişimi (slow-mo, speed-up, reverse) tespitini destekler. Yerel SwiftUI uygulaması; yan yana/perde karşılaştırma, elle onay, kare kaydırma, kalıcı son oturumlar, gömülü Python + FFmpeg ve CryptoKit tabanlı çevrimdışı Ed25519 lisanslama sunar.",
         },
       },
       {
         title: { en: "Verified results", tr: "Doğrulanmış sonuçlar" },
         body: {
-          en: "In a controlled 12-second 24 fps test (3 source clips, 6 cuts), TakeTrace passed standard, reversed-order, missing-clip, and duplicate-clip checks. The exported XML imported cleanly into DaVinci Resolve 21 on macOS with 3/3 online clips and exact 00:00:12:00 duration. Cropped stress tests recovered 6/6 cuts (within ±1 frame on one off-center cut).",
-          tr: "12 saniyelik 24 fps kontrollü testte (3 kaynak klip, 6 kesim) standart, ters sıra, eksik klip ve yinelenen klip senaryoları geçti. Üretilen XML macOS’ta DaVinci Resolve 21’e 3/3 çevrimiçi ve tam 00:00:12:00 süresiyle aktarıldı. Kırpmalı stres testlerinde 6/6 kesim (±1 kare toleransla) kurtarıldı.",
+          en: "Timeline exports are verified in DaVinci Resolve 21 (FCP7 XML + CMX 3600 EDL), Adobe Premiere Pro (FCP7 XML), and Final Cut Pro (FCPXML v1.10 with rational frameDuration, gaps, and timeMap). On real footage, mixed-FPS ProRes testing (23.976–60 fps including 48 fps) scanned 16/16 clips with 5/5 frame-exact matches in 11s, and micro-gap coalescing reduced a locked-off interview cut from 23 fragments to 6 clean cuts. Released as a Developer ID signed, Apple-notarized 27.4 MB arm64 DMG (macOS 14+, Gatekeeper accepted).",
+          tr: "Zaman çizelgesi çıktıları DaVinci Resolve 21 (FCP7 XML + CMX 3600 EDL), Adobe Premiere Pro (FCP7 XML) ve Final Cut Pro (rasyonel frameDuration, boşluk ve timeMap destekli FCPXML v1.10) üzerinde doğrulandı. Gerçek çekim testinde karışık FPS ProRes klasörü (48 fps dahil 23.976–60 fps) 16/16 klip taranıp 11 sn’de 5/5 kare-hassas eşleşti; mikro-boşluk birleştirme ise sabit kameralı röportaj kurgusunu 23 parçadan 6 temiz kesime indirdi. Developer ID imzalı ve Apple notarizasyonlu 27.4 MB arm64 DMG (macOS 14+, Gatekeeper onaylı) olarak yayımlandı.",
         },
       },
     ],
     limitations: [
-      { en: "Premiere Pro XML import has not been tested yet.", tr: "Premiere Pro içe aktarım testi henüz yapılmadı." },
-      { en: "Focuses on normal-speed straight cuts; effects, titles, and speed ramps are not reconstructed.", tr: "Normal hızlı düz kesimlere odaklanır; efekt, yazı ve hız değişimleri geri kurulmaz." },
+      {
+        en: "Constant speed changes (slow-mo, speed-up, reverse) are detected and flagged for Review; variable speed ramps, heavy masks/transitions, and VFR recordings are not reconstructed automatically.",
+        tr: "Sabit hız değişimleri (slow-mo, hızlandırma, ters oynatma) tespit edilip Kontrol olarak işaretlenir; değişken hız rampaları, ağır maske/geçiş efektleri ve VFR kayıtlar otomatik yeniden kurulmaz.",
+      },
+      {
+        en: "Produces editable timelines linked to camera originals (XML, FCPXML, EDL, CSV); original .drp/.prproj project files, titles, grades, and audio mixes are not recovered.",
+        tr: "Orijinal çekimlere bağlı düzenlenebilir zaman çizelgeleri (XML, FCPXML, EDL, CSV) üretir; özgün .drp/.prproj proje dosyaları, yazılar, renk ayarları ve ses miksi geri getirilmez.",
+      },
     ],
     links: [
       { label: { en: "Visit TakeTrace", tr: "TakeTrace’i aç" }, href: "https://taketrace.bugragormus.dev", external: true },
+      { label: { en: "Download v1.0.0 DMG", tr: "v1.0.0 DMG indir" }, href: "https://taketrace.bugragormus.dev/#/en/download/", external: true },
     ],
   },
   {
