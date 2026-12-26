@@ -652,15 +652,15 @@ export const projectsData: ProjectItem[] = [
     domain: { en: "iOS Audio App · SwiftUI", tr: "iOS Ses Uygulaması · SwiftUI" },
     status: { en: "Live on the App Store", tr: "App Store’da yayında" },
     year: "2026",
-    role: { en: "Product design, audio spec, iOS app", tr: "Ürün tasarımı, ses şartnamesi, iOS uygulaması" },
-    stack: ["Swift", "SwiftUI", "AVFoundation", "StoreKit 2", "iCloud", "Cloudflare R2", "Python"],
+    role: { en: "Product design, audio pipeline (Studio), iOS app", tr: "Ürün tasarımı, ses üretim hattı (Studio), iOS uygulaması" },
+    stack: ["Swift", "SwiftUI", "AVFoundation", "StoreKit 2", "iCloud", "Cloudflare R2", "Python", "FFmpeg"],
     tagline: {
       en: "Fall asleep somewhere else. Atmospheric bedtime audio journeys designed as ticketed nocturnal trips for iPhone.",
       tr: "Başka bir yerde uykuya dal. iPhone için biletli gece yolculukları olarak kurgulanan atmosferik sesli uyku deneyimi.",
     },
     summary: {
-      en: "Live on the App Store for iPhone with zero friction before sleep: no accounts, no streaks, no ads, selectable narrator voices, per-layer ambience mixing, Midnight Reset, and 24 gapless sleep loops.",
-      tr: "iPhone için App Store’da yayında: hesap yok, seri baskısı yok, reklam yok; seçilebilir anlatıcı sesleri, katman bazlı ortam mikseri, Midnight Reset ve 24 kesintisiz uyku döngüsüyle uykudan önce sıfır sürtünme sunar.",
+      en: "Live on the App Store for iPhone with 12 full journeys across 5 countries, 4 selectable narrator voices, 50 bespoke ambient atmospheres, Midnight Reset, and 24 gapless sleep loops—with no accounts, streaks, or ads.",
+      tr: "iPhone için App Store’da yayında: 5 ülkede 12 tam bölüm, 4 seçilebilir anlatıcı sesi, 50 özel ortam atmosferi, Midnight Reset ve 24 kesintisiz uyku döngüsü — hesap, seri baskısı ve reklam olmadan.",
     },
     accentBg: "#100D13",
     accentText: "#F6E6CA",
@@ -672,22 +672,26 @@ export const projectsData: ProjectItem[] = [
     },
     gallery: [
       { src: "/work/moonticket/01-train.webp", alt: { en: "Moon Ticket Night Train 1968 iPhone screen", tr: "Moon Ticket 1968 Gece Treni iPhone ekranı" }, caption: { en: "Journey ticket view", tr: "Yolculuk bileti" }, width: 900, height: 1956 },
-      { src: "/work/moonticket/02-countries.webp", alt: { en: "Moon Ticket destination catalog iPhone screen", tr: "Moon Ticket destinasyon kataloğu ekranı" }, caption: { en: "Destinations", tr: "Rotalar" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/02-countries.webp", alt: { en: "Moon Ticket five-country destination catalog", tr: "Moon Ticket 5 ülke destinasyon kataloğu" }, caption: { en: "Five countries", tr: "5 ülke kataloğu" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/03-voices.webp", alt: { en: "Moon Ticket narrator voice selection screen", tr: "Moon Ticket anlatıcı ses seçimi ekranı" }, caption: { en: "Four narrators", tr: "4 anlatıcı sesi" }, width: 900, height: 1956 },
       { src: "/work/moonticket/04-mixer.webp", alt: { en: "Moon Ticket ambience mixer iPhone screen", tr: "Moon Ticket ortam sesi mikseri ekranı" }, caption: { en: "Ambience mixer", tr: "Ortam mikseri" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/05-reset-loops.webp", alt: { en: "Moon Ticket Midnight Reset and Pure Sleep Loops", tr: "Moon Ticket Midnight Reset ve Pure Sleep Loops" }, caption: { en: "Reset & sleep loops", tr: "Reset ve döngüler" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/06-timer-offline.webp", alt: { en: "Moon Ticket sleep timer and offline downloads", tr: "Moon Ticket uyku zamanlayıcısı ve çevrimdışı indirme" }, caption: { en: "Timer & offline", tr: "Zamanlayıcı ve çevrimdışı" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/07-passport.webp", alt: { en: "Moon Ticket Sleep Passport and country stamps", tr: "Moon Ticket Sleep Passport ve ülke damgaları" }, caption: { en: "Sleep Passport", tr: "Sleep Passport" }, width: 900, height: 1956 },
     ],
     sections: [
       {
         title: { en: "Design philosophy", tr: "Tasarım yaklaşımı" },
         body: {
-          en: "Built exclusively for iPhone with low-contrast nocturnal typography, separate narration and environment audio stems, and gentle mastering to prevent sudden peaks at night.",
-          tr: "Yalnızca iPhone için düşük kontrastlı gece tipografisi, ayrı anlatım/ortam ses kanalları ve gece ani ses sıçramalarını önleyen yumuşak mastering ilkeleriyle tasarlandı.",
+          en: "Built exclusively for iPhone with low-contrast nocturnal typography, separate narration and environment audio stems, and gentle mastering to prevent sudden peaks at night. Launch ships with 12 complete journeys across Japan, Turkey, Switzerland, Italy, and Scotland, backed by 60 custom 5:4 and 4:5 gouache illustrations.",
+          tr: "Yalnızca iPhone için düşük kontrastlı gece tipografisi, ayrı anlatım/ortam ses kanalları ve gece ani ses sıçramalarını önleyen yumuşak mastering ilkeleriyle tasarlandı. İlk sürüm Japonya, Türkiye, İsviçre, İtalya ve İskoçya’da geçen 12 tam bölüm ve 60 özel 5:4 / 4:5 illüstrasyonla yayında.",
         },
       },
       {
-        title: { en: "Audio & product architecture", tr: "Ses ve ürün mimarisi" },
+        title: { en: "Audio & Studio production pipeline", tr: "Ses ve Studio üretim mimarisi" },
         body: {
-          en: "Supports multiple narrator voices, independent ambience layer sliders with a 20-minute post-story tail, the short Midnight Reset series, and 24 gapless Pure Sleep Loops. Audio and artwork stream from Cloudflare R2 with offline caching to keep the app bundle lean. Favorites and Sleep Passport stamps sync silently via iCloud without requiring sign-in.",
-          tr: "Çoklu anlatıcı sesleri, hikâye sonrası 20 dakika devam edebilen bağımsız ortam katmanı mikseri, kısa Midnight Reset serisi ve 24 kesintisiz Pure Sleep Loops içerir. Ses ve görseller uygulamayı hafif tutmak için Cloudflare R2 üzerinden servis edilip çevrimdışı dinleme için önbelleğe alınır. Favoriler ve Sleep Passport damgaları giriş gerektirmeden iCloud ile senkronize olur.",
+          en: "Supports four calm narrator voices (Clara, Arthur, Lily, Brian), 50 bespoke ambient atmospheres with independent layer sliders and a 20-minute post-story tail, the short Midnight Reset series, and 24 gapless Pure Sleep Loops. A custom local Python/FFmpeg Studio panel enforces automated script QA (sleep-curve pacing, sibilance, cliché, and novelty checks) before packaging stems to Cloudflare R2. Favorites and 10 illustrated Sleep Passport stamps sync silently via iCloud without sign-in.",
+          tr: "Dört sakin anlatıcı sesi (Clara, Arthur, Lily, Brian), hikâye sonrası 20 dakika devam edebilen 50 özel ortam atmosferi, kısa Midnight Reset serisi ve 24 kesintisiz Pure Sleep Loops içerir. Yerel Python/FFmpeg tabanlı Studio paneli, sesler Cloudflare R2’ye paketlenmeden önce otomatik senaryo QA (uyku eğrisi, sibilans, klişe ve tekrar kontrolü) uygular. Favoriler ve 10 resimli Sleep Passport damgası giriş gerektirmeden iCloud ile senkronize olur.",
         },
       },
       {
