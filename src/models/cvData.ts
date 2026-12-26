@@ -117,7 +117,7 @@ export const cvData = {
     {
       degree: "MSc in Artificial Intelligence",
       school: "USI (Università della Svizzera italiana)",
-      period: "Sep 2025 – June 2027",
+      period: "Sep 2025 – Dec 2026 (Expected)",
       description: "Currently pursuing a Master's degree in Artificial Intelligence at USI Lugano, specializing in advanced machine learning, NLP, and neural networks. Funded as a YLSY Scholarship Recipient, sponsored by the Republic of Turkey as the sole selected candidate for graduate studies abroad in this category.",
       icon: GraduationCap,
     },

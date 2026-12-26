@@ -202,7 +202,10 @@ export const experienceItems = [
 
 export const educationItems = [
   {
-    range: { en: "2025 – 2027", tr: "2025 – 2027" },
+    range: {
+      en: "Sep 2025 – Dec 2026 (Expected)",
+      tr: "Eyl 2025 – Ara 2026 (Beklenen)",
+    },
     school: "USI · Università della Svizzera italiana",
     degree: {
       en: "MSc in Artificial Intelligence",
