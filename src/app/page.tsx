@@ -437,7 +437,7 @@ export default function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/work/moonticket/01-train.webp"
-                  alt="Moon Ticket iPhone listening interface"
+                  alt="Moon Ticket iPhone home ticket view"
                   width={900}
                   height={1956}
                   loading="lazy"

@@ -637,17 +637,17 @@ export const projectsData: ProjectItem[] = [
     name: "Moon Ticket",
     category: "products",
     domain: { en: "iOS Audio App · SwiftUI", tr: "iOS Ses Uygulaması · SwiftUI" },
-    status: { en: "Pre-launch", tr: "Yayın öncesi" },
+    status: { en: "Live on the App Store", tr: "App Store’da yayında" },
     year: "2026",
     role: { en: "Product design, audio spec, iOS app", tr: "Ürün tasarımı, ses şartnamesi, iOS uygulaması" },
-    stack: ["Swift", "SwiftUI", "AVFoundation", "Python"],
+    stack: ["Swift", "SwiftUI", "AVFoundation", "StoreKit 2", "iCloud", "Cloudflare R2", "Python"],
     tagline: {
       en: "Fall asleep somewhere else. Atmospheric bedtime audio journeys designed as ticketed nocturnal trips for iPhone.",
       tr: "Başka bir yerde uykuya dal. iPhone için biletli gece yolculukları olarak kurgulanan atmosferik sesli uyku deneyimi.",
     },
     summary: {
-      en: "Designed for zero friction before sleep: no accounts, no streaks, no ads, and separate narration and ambient tracks so listeners can dial in their own calm.",
-      tr: "Uykudan önce sıfır sürtünme için tasarlandı: hesap yok, seri baskısı yok, reklam yok; anlatım ve ortam sesleri ayrı kanallarda dengelenir.",
+      en: "Live on the App Store for iPhone with zero friction before sleep: no accounts, no streaks, no ads, selectable narrator voices, per-layer ambience mixing, Midnight Reset, and 24 gapless sleep loops.",
+      tr: "iPhone için App Store’da yayında: hesap yok, seri baskısı yok, reklam yok; seçilebilir anlatıcı sesleri, katman bazlı ortam mikseri, Midnight Reset ve 24 kesintisiz uyku döngüsüyle uykudan önce sıfır sürtünme sunar.",
     },
     accentBg: "#100D13",
     accentText: "#F6E6CA",
@@ -658,9 +658,9 @@ export const projectsData: ProjectItem[] = [
       height: 960,
     },
     gallery: [
-      { src: "/work/moonticket/01-train.webp", alt: { en: "MoonTicket Night Train 1968 iPhone screen", tr: "MoonTicket 1968 Gece Treni iPhone ekranı" }, caption: { en: "Journey ticket view", tr: "Yolculuk bileti" }, width: 900, height: 1956 },
-      { src: "/work/moonticket/02-countries.webp", alt: { en: "MoonTicket destination catalog iPhone screen", tr: "MoonTicket destinasyon kataloğu ekranı" }, caption: { en: "Destinations", tr: "Rotalar" }, width: 900, height: 1956 },
-      { src: "/work/moonticket/04-mixer.webp", alt: { en: "MoonTicket ambience mixer iPhone screen", tr: "MoonTicket ortam sesi mikseri ekranı" }, caption: { en: "Ambience mixer", tr: "Ortam mikseri" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/01-train.webp", alt: { en: "Moon Ticket Night Train 1968 iPhone screen", tr: "Moon Ticket 1968 Gece Treni iPhone ekranı" }, caption: { en: "Journey ticket view", tr: "Yolculuk bileti" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/02-countries.webp", alt: { en: "Moon Ticket destination catalog iPhone screen", tr: "Moon Ticket destinasyon kataloğu ekranı" }, caption: { en: "Destinations", tr: "Rotalar" }, width: 900, height: 1956 },
+      { src: "/work/moonticket/04-mixer.webp", alt: { en: "Moon Ticket ambience mixer iPhone screen", tr: "Moon Ticket ortam sesi mikseri ekranı" }, caption: { en: "Ambience mixer", tr: "Ortam mikseri" }, width: 900, height: 1956 },
     ],
     sections: [
       {
@@ -670,11 +670,26 @@ export const projectsData: ProjectItem[] = [
           tr: "Yalnızca iPhone için düşük kontrastlı gece tipografisi, ayrı anlatım/ortam ses kanalları ve gece ani ses sıçramalarını önleyen yumuşak mastering ilkeleriyle tasarlandı.",
         },
       },
+      {
+        title: { en: "Audio & product architecture", tr: "Ses ve ürün mimarisi" },
+        body: {
+          en: "Supports multiple narrator voices, independent ambience layer sliders with a 20-minute post-story tail, the short Midnight Reset series, and 24 gapless Pure Sleep Loops. Audio and artwork stream from Cloudflare R2 with offline caching to keep the app bundle lean. Favorites and Sleep Passport stamps sync silently via iCloud without requiring sign-in.",
+          tr: "Çoklu anlatıcı sesleri, hikâye sonrası 20 dakika devam edebilen bağımsız ortam katmanı mikseri, kısa Midnight Reset serisi ve 24 kesintisiz Pure Sleep Loops içerir. Ses ve görseller uygulamayı hafif tutmak için Cloudflare R2 üzerinden servis edilip çevrimdışı dinleme için önbelleğe alınır. Favoriler ve Sleep Passport damgaları giriş gerektirmeden iCloud ile senkronize olur.",
+        },
+      },
+      {
+        title: { en: "Pricing model", tr: "Ücretlendirme modeli" },
+        body: {
+          en: "No dark patterns or countdown timers. Night Train to Kyoto, Midnight Reset, and all 24 Pure Sleep Loops remain free. Moon Ticket Pro unlocks the full archive via StoreKit 2 (annual with a 7-day trial, monthly, or one-time lifetime).",
+          tr: "Karanlık tasarım kalıpları veya geri sayım baskısı yok. Night Train to Kyoto, Midnight Reset ve 24 Pure Sleep Loops ücretsizdir. Moon Ticket Pro tüm arşivi StoreKit 2 ile açar (7 gün denemeli yıllık, aylık veya tek seferlik ömür boyu).",
+        },
+      },
     ],
-    limitations: [
-      { en: "Working title; trademark and App Store launch are pending.", tr: "Çalışma adıdır; marka ve App Store çıkışı beklenmektedir." },
+    limitations: [],
+    links: [
+      { label: { en: "Download on the App Store", tr: "App Store’dan indir" }, href: "https://apps.apple.com/us/app/moon-ticket-sleep-stories/id6851744378", external: true },
+      { label: { en: "Website & Support", tr: "Web sitesi ve destek" }, href: "https://moonticket.bugragormus.dev", external: true },
     ],
-    links: [],
   },
   {
     slug: "settly",
