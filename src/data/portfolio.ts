@@ -809,35 +809,91 @@ export const projectsData: ProjectItem[] = [
     status: { en: "10 public releases (v0.8.0)", tr: "10 açık sürüm (v0.8.0)" },
     year: "2026",
     role: { en: "Creator & desktop architecture", tr: "Geliştirici ve masaüstü mimari" },
-    stack: ["Tauri", "Remotion", "React", "TypeScript", "Vitest"],
+    stack: [
+      "Tauri v2",
+      "Rust",
+      "Remotion",
+      "React 19",
+      "TypeScript",
+      "FFmpeg / VideoToolbox",
+      "whisper.cpp",
+      "Gemini API",
+      "Zod",
+      "Vitest",
+    ],
     tagline: {
-      en: "Local-first Apple Silicon video editing studio powered by Tauri and Remotion.",
-      tr: "Tauri ve Remotion destekli, yerel öncelikli Apple Silicon video kurgu stüdyosu.",
+      en: "Local-first Apple Silicon vertical video studio combining Tauri, Remotion, bundled FFmpeg/whisper.cpp, and opt-in Gemini AI.",
+      tr: "Tauri, Remotion, paket içi FFmpeg/whisper.cpp ve isteğe bağlı Gemini AI’yı birleştiren yerel öncelikli Apple Silicon dikey video stüdyosu.",
     },
     summary: {
-      en: "Migrated from an earlier Next.js/Supabase/R2 cloud worker architecture to run directly in macOS WKWebView with local MP4 rendering and signed auto-update releases.",
-      tr: "Önceki bulut worker mimarisinden doğrudan macOS WKWebView içinde yerel MP4 üreten ve imzalı güncellemelerle dağıtılan masaüstü uygulamasına taşındı.",
+      en: "Migrated from an earlier Next.js/Supabase/R2 cloud worker architecture to a standalone, Apple-notarized macOS desktop application. Handles iPhone HDR-to-SDR tone mapping, Apple Silicon hardware encoding, word-level Turkish transcription, multi-clip editing, live 9:16 preview, and local 1080×1920 MP4 + PNG cover rendering with signed auto-updates.",
+      tr: "Önceki Next.js/Supabase/R2 bulut worker mimarisinden Apple noter onaylı bağımsız macOS masaüstü uygulamasına taşındı. iPhone HDR→SDR renk-doğru dönüşümü, Apple Silicon donanım kodlaması, kelime bazlı Türkçe transkripsiyon, çoklu klip yönetimi, canlı 9:16 önizleme ve imzalı otomatik güncellemelerle yerel 1080×1920 MP4 + PNG kapak üretimi sunar.",
     },
     accentBg: "#18191B",
     accentText: "#F8F8F6",
     heroMedia: {
       src: "/work/clipcraft/mac-editor.webp",
-      alt: { en: "ClipCraft Studio v0.8.0 macOS desktop editor window", tr: "ClipCraft Studio v0.8.0 macOS masaüstü editör penceresi" },
-      caption: { en: "ClipCraft Studio v0.8.0 on macOS.", tr: "macOS üzerinde ClipCraft Studio v0.8.0." },
+      alt: {
+        en: "ClipCraft Studio v0.8.0 macOS desktop project launcher with 8 content presets",
+        tr: "8 içerik şablonuyla ClipCraft Studio v0.8.0 macOS proje başlatıcı ekranı",
+      },
+      caption: {
+        en: "ClipCraft Studio v0.8.0 on macOS — project setup and content presets.",
+        tr: "macOS üzerinde ClipCraft Studio v0.8.0 — proje kurulumu ve içerik şablonları.",
+      },
       width: 1500,
       height: 1060,
     },
     highlights: [
       { label: { en: "Public releases", tr: "Açık sürümler" }, value: "10 (v0.8.0)" },
-      { label: { en: "Render target", tr: "Çıktı hedefi" }, value: "Local MP4" },
+      { label: { en: "Media pipeline", tr: "Medya hattı" }, value: "VideoToolbox + whisper.cpp" },
+      { label: { en: "Distribution", tr: "Dağıtım" }, value: "Signed & Notarized .dmg" },
     ],
     sections: [
       {
         title: { en: "Why move local?", tr: "Neden yerele taşındı?" },
         body: {
-          en: "Cloud video rendering adds upload delays and recurring server cost. Moving to Tauri + Remotion lets creators keep projects on their Mac while keeping optional Gemini analysis strictly opt-in.",
-          tr: "Bulutta video üretimi yükleme gecikmesi ve sunucu maliyeti yaratıyordu. Tauri + Remotion geçişiyle projeler Mac’te kalır; isteğe bağlı Gemini analizi yalnızca kullanıcı anahtarıyla çalışır.",
+          en: "Cloud video rendering introduces slow multi-gigabyte uploads, queue latency, and recurring GPU/worker costs. Moving to Tauri v2 + Remotion keeps raw footage, projects, and 1080×1920 MP4 rendering entirely on the user’s Mac, while optional Gemini multimodal analysis and chat-based plan patching run strictly with the user’s own key stored in macOS Keychain.",
+          tr: "Bulutta video üretimi yavaş yükleme süreleri, kuyruk gecikmesi ve sürekli sunucu maliyeti yaratıyordu. Tauri v2 + Remotion geçişiyle ham görüntüler, projeler ve 1080×1920 MP4 çıktısı tamamen kullanıcının Mac’inde kalır; isteğe bağlı Gemini analizi ve sohbetle kurgu düzenleme ise yalnızca macOS Keychain’de saklanan kullanıcı anahtarıyla çalışır.",
         },
+      },
+      {
+        title: { en: "Media & speech engineering", tr: "Medya ve konuşma mühendisliği" },
+        body: {
+          en: "Built around deterministic, color-accurate local processing so iPhone footage looks identical in preview and final export.",
+          tr: "iPhone çekimlerinin önizlemede ve son çıktıda renk kaybı olmadan birebir korunması için deterministik yerel işleme hattı üzerine kuruldu.",
+        },
+        bullets: [
+          {
+            en: "Native macOS avconvert HDR/Dolby Vision → bt709 SDR tone mapping and Apple Silicon h264_videotoolbox hardware encoding (with automatic libx264 fallback).",
+            tr: "Yerel macOS avconvert ile HDR/Dolby Vision → bt709 SDR renk-doğru dönüşümü ve Apple Silicon h264_videotoolbox donanım hızlandırması (otomatik libx264 yedeğiyle).",
+          },
+          {
+            en: "Dual-stream playback: short-GOP 540p fast-seek proxy for stutter-free WKWebView scrubbing while final MP4 and PNG cover renders read full-resolution 1080p footage.",
+            tr: "Çift akış mimarisi: WKWebView’de donmasız canlı önizleme için kısa-GOP 540p proxy; final MP4 ve PNG kapak çıktıları ise tam çözünürlüklü 1080p kaynaktan üretilir.",
+          },
+          {
+            en: "Bundled whisper.cpp (whisper-cli -ojf) extracts word-level Turkish timestamps locally to drive synced Karaoke and 6 other subtitle styles without cloud speech APIs.",
+            tr: "Paket içi whisper.cpp (whisper-cli -ojf) ile bulut API’ye gerek kalmadan yerel kelime bazlı Türkçe zaman damgaları çıkarılır ve senkronize Karaoke dahil 7 altyazı stili beslenir.",
+          },
+        ],
+      },
+      {
+        title: { en: "Editing studio & signed delivery", tr: "Kurgu stüdyosu ve imzalı dağıtım" },
+        body: {
+          en: "Every edit plan is validated through a strict Zod schema so manual tweaks, multi-clip operations, and AI patches cannot corrupt a project.",
+          tr: "Her kurgu planı katı Zod şemasıyla doğrulanır; manuel düzenlemeler, çoklu klip işlemleri ve AI yamaları projeyi bozamaz.",
+        },
+        bullets: [
+          {
+            en: "Multi-video source manager (natural numeric sorting, insert at start/middle/end, reorder, remove, split, and playhead-synced trim) plus 10 trending themes, 10 offline fonts, 8 card shapes, 9 synthesized royalty-free SFX, and live-previewed PNG cover export.",
+            tr: "Çoklu video kaynak yöneticisi (doğal sayısal sıralama, başa/araya/sona ekleme, sıralama, çıkarma, bölme ve oynatıcıdan kırpma) ile 10 tema, 10 çevrimdışı font, 8 kart şekli, 9 sentezlenmiş telifsiz ses efekti ve canlı önizlemeli PNG kapak dışa aktarımı.",
+          },
+          {
+            en: "Automated GitHub Actions macOS ARM64 pipeline with Apple Developer ID signing, Apple Notarization (.dmg), strict CSP/path-canonicalization hardening, and in-app tauri-plugin-updater auto-updates.",
+            tr: "Apple Developer ID imzalama, Apple Notarization (.dmg), katı CSP/yol doğrulama sertleştirmesi ve uygulama içi tauri-plugin-updater otomatik güncellemeleriyle tam otomatik GitHub Actions macOS ARM64 yayın hattı.",
+          },
+        ],
       },
     ],
     links: [
@@ -967,23 +1023,59 @@ export const projectsData: ProjectItem[] = [
   },
   {
     slug: "stock-tracking",
-    name: "Inditex Stock Tracker",
+    name: "Indistock",
     category: "applied",
-    domain: { en: "Automation & Dashboard", tr: "Otomasyon ve Panel" },
-    status: { en: "Private project", tr: "Özel proje" },
+    domain: { en: "SaaS · Automation & Dashboard", tr: "SaaS · Otomasyon ve Panel" },
+    status: { en: "Live web app", tr: "Canlı web uygulaması" },
     year: "2026",
-    role: { en: "Backend, dashboard & bot", tr: "Backend, panel ve bot" },
-    stack: ["Python", "Docker", "Tailwind CSS", "Telegram Bot"],
+    role: { en: "Full-stack, backend & bot", tr: "Full-stack, backend ve bot" },
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Tailwind CSS",
+      "Telegram Bot",
+    ],
     tagline: {
-      en: "Containerized stock monitor with deduplicated URL polling and instant Telegram alerts across six brands.",
-      tr: "Altı markada tekilleştirilmiş URL sorgulama ve anlık Telegram uyarısı sunan Docker tabanlı stok takip aracı.",
+      en: "Live stock and price-drop monitor with deduplicated polling, instant Telegram alerts, and a web dashboard across six Inditex brands.",
+      tr: "Altı Inditex markasında tekilleştirilmiş tarama, anlık Telegram bildirimi ve web paneli sunan canlı stok ve fiyat indirimi takip platformu.",
     },
     summary: {
-      en: "Polls each shared product page once per cycle across subscribers and sends size-level restock alerts.",
-      tr: "Aynı ürünü takip eden tüm kullanıcılar için döngüde tek istek atarak beden bazlı stok uyarısı gönderir.",
+      en: "Polls each shared product URL once per cycle with a hybrid fast-HTTP and headless browser engine, guards price-drop alerts with strict numeric validation, and combines user accounts, credit/VIP tiers, and deep-linked Telegram notifications.",
+      tr: "Hibrit hızlı HTTP ve headless tarayıcı motoruyla aynı ürün bağlantısını döngüde tek sefer tarar, fiyat indirimi alarmlarını sayısal doğrulamayla korur; hesap, kredi/VIP yönetimi ve eşleştirilmiş Telegram bildirimleriyle çalışır.",
     },
-    sections: [],
-    links: [],
+    highlights: [
+      { label: { en: "Brands", tr: "Marka" }, value: "6 Inditex" },
+      { label: { en: "Alerts", tr: "Bildirim" }, value: "Stock & price" },
+      { label: { en: "Polling", tr: "Tarama" }, value: "Deduplicated" },
+    ],
+    sections: [
+      {
+        title: { en: "Architecture & Reliability", tr: "Mimari ve Dayanıklılık" },
+        body: {
+          en: "Built on FastAPI and PostgreSQL with an isolated background worker option and low-memory browser safeguards for container deployments. Shared product URLs are deduplicated per cycle, while a hybrid fast-HTTP and browser fallback flow keeps checks responsive.",
+          tr: "FastAPI ve PostgreSQL üzerine kurulu sistem, web sunucusundan ayrılabilen bağımsız worker ve düşük bellekli tarayıcı kısıtlamalarıyla konteyner ortamında kararlı çalışır. Ortak ürün URL’leri döngü başına tekilleştirilir; hibrit hızlı HTTP ve tarayıcı yedeği akışı tepki süresini kısaltır.",
+        },
+      },
+      {
+        title: { en: "Accurate Price & Stock Alerts", tr: "Doğru Fiyat ve Stok Alarmları" },
+        body: {
+          en: "Numeric price comparison prevents false discount alerts and preserves the last valid price during transient fetch failures. Users connect their Telegram account via deep-link codes to receive size-level restock and real price-drop notifications with discount percentages.",
+          tr: "Sayısal fiyat karşılaştırması hatalı indirim alarmlarını önler ve geçici okuma hatalarında son geçerli fiyatı korur. Kullanıcılar Telegram hesaplarını deep-link koduyla bağlayarak beden bazlı stok ve indirim oranını içeren gerçek fiyat düşüşü bildirimleri alır.",
+        },
+      },
+      {
+        title: { en: "Accounts, Tiers & Checkout Flow", tr: "Hesap, Paket ve Ödeme Akışı" },
+        body: {
+          en: "Includes session/email/Google authentication, credit packages and VIP tier management, an admin dashboard, transactional email support, and an integrated 3D Secure iFrame payment & webhook architecture.",
+          tr: "Oturum, e-posta ve Google giriş desteği, kredi paketi ve VIP üyelik yönetimi, yönetim paneli, e-posta altyapısı ve entegre 3D Secure iFrame ödeme/webhook mimarisi içerir.",
+        },
+      },
+    ],
+    links: [
+      { label: { en: "Visit site", tr: "Siteye git" }, href: "https://indistock.bugragormus.dev", external: true },
+    ],
   },
   {
     slug: "finance-report",
