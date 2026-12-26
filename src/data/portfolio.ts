@@ -795,10 +795,18 @@ export const projectsData: ProjectItem[] = [
     name: "NalburOS",
     category: "applied",
     domain: { en: "POS & Inventory PWA", tr: "POS ve Stok PWA" },
-    status: { en: "Active development", tr: "Aktif geliştirme" },
+    status: { en: "Live · Active development", tr: "Canlı · Aktif geliştirme" },
     year: "2026",
     role: { en: "Product & full-stack architecture", tr: "Ürün ve full-stack mimari" },
-    stack: ["Next.js 15", "TypeScript", "Supabase", "IndexedDB", "Zod"],
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL / RLS",
+      "IndexedDB",
+      "Cloudflare Workers",
+      "Zod",
+    ],
     accentBg: "#FFFFFF",
     accentText: "#181818",
     tagline: {
@@ -806,9 +814,14 @@ export const projectsData: ProjectItem[] = [
       tr: "Değiştirilemez stok hareket defteriyle çevrimdışı çalışan nalbur stok, kasa ve cari hesap sistemi.",
     },
     summary: {
-      en: "Built for real hardware-retail realities: multi-barcode SKUs, unit conversions, FX-adjusted margin warnings, integer-based currency arithmetic, and IndexedDB offline sync.",
-      tr: "Hırdavat perakendesinin gerçekleri için tasarlandı: çoklu barkod, birim dönüşümü, kur bazlı marj uyarısı, tam sayı kuruş aritmetiği ve IndexedDB çevrimdışı senkronizasyon.",
+      en: "Built for real hardware-retail realities: multi-barcode SKUs, unit conversions, FX-adjusted margin warnings, weighted average cost (WAC), supplier-linked bulk stock entry, partial returns, GİB e-Arşiv Portal prep, and IndexedDB offline sync backed by multi-tenant Supabase RLS.",
+      tr: "Hırdavat perakendesinin gerçekleri için tasarlandı: çoklu barkod, birim dönüşümü, kur bazlı marj uyarısı, Ağırlıklı Ortalama Maliyet (WAC), tedarikçi bağlantılı toplu mal kabul, kısmi iade, GİB e-Arşiv Portal hazırlık çıktısı ve çoklu kiracılı Supabase RLS destekli çevrimdışı senkronizasyon.",
     },
+    highlights: [
+      { label: { en: "Arithmetic", tr: "Aritmetik" }, value: "BigInt / kuruş" },
+      { label: { en: "Isolation", tr: "İzolasyon" }, value: "org_id + RLS" },
+      { label: { en: "Sync", tr: "Senkron" }, value: "Offline-first PWA" },
+    ],
     heroMedia: {
       src: "/work/nalburos/pos.webp",
       alt: { en: "NalburOS point-of-sale interface with quick sale buttons and barcode search", tr: "Barkod arama ve hızlı satış tuşlarıyla NalburOS kasa ekranı" },
@@ -823,12 +836,49 @@ export const projectsData: ProjectItem[] = [
       {
         title: { en: "Key engineering rules", tr: "Temel mühendislik kuralları" },
         body: {
-          en: "Every sale, return, and adjustment writes an append-only row in stock_movements rather than mutating a counter in place. Monetary values use integer kuruş / NUMERIC(14,4) instead of floating-point numbers.",
-          tr: "Her satış, iade ve sayım farkı doğrudan sayaç değiştirmek yerine stock_movements tablosuna ekleme-yalnızca (append-only) satır olarak yazılır. Para hesabında float yerine tam sayı kuruş / NUMERIC(14,4) kullanılır.",
+          en: "Every sale, return, and adjustment writes an append-only row in stock_movements rather than mutating a counter in place. Monetary values use integer kuruş / NUMERIC(14,4) instead of floating-point numbers, and every table is strictly isolated per store with org_id and PostgreSQL Row Level Security.",
+          tr: "Her satış, iade ve sayım farkı doğrudan sayaç değiştirmek yerine stock_movements tablosuna ekleme-yalnızca (append-only) satır olarak yazılır. Para hesabında float yerine tam sayı kuruş / NUMERIC(14,4) kullanılır ve her tablo org_id ile PostgreSQL Row Level Security (RLS) üzerinden kiracı bazlı izole edilir.",
         },
       },
+      {
+        title: { en: "Real hardware-store workflows", tr: "Gerçek nalbur iş akışları" },
+        body: {
+          en: "Designed around day-to-day counter speed, pricing protection, and clear role separation.",
+          tr: "Günlük tezgâh hızı, fiyat/marj koruması ve net rol ayrımı etrafında şekillendirildi.",
+        },
+        bullets: [
+          {
+            en: "Supplier-linked bulk stock entry with barcode quick-add, Excel/CSV paste, inline new product creation, live WAC calculation, and one-click 40×20mm shelf labels.",
+            tr: "Barkod okutma, Excel/CSV yapıştırma, modal içi yeni ürün ekleme, canlı WAC hesabı, tedarikçi cari borçlandırma ve tek tıkla 40×20mm raf etiketi basımıyla toplu mal kabul.",
+          },
+          {
+            en: "Counter flexibility: partial item returns, ad-hoc quick items for unbarcoded parts, default tradesman discounts, mixed payments, and 58/80mm thermal bilgi fişi.",
+            tr: "Tezgâh esnekliği: kısmi kalem iadesi, barkodsuz ürünler için muhtelif kalem, sabit usta iskontosu, karma ödeme ve 58/80mm termal bilgi fişi.",
+          },
+          {
+            en: "GİB e-Arşiv Portal preparation modal with copy buttons, VAT breakdown, partial-return net totals, VKN/TCKN checks, CSV export, and cross-device invoiced status tracking.",
+            tr: "Tek tıkla kopyalanabilen GİB e-Arşiv Portal hazırlık çıktısı: KDV kırılımı, kısmi iade düşülmüş net tutar, VKN/TCKN kontrolü, CSV indirme ve cihazlar arası Faturalandı takibi.",
+          },
+          {
+            en: "Owner/cashier privacy separation, invite-code team onboarding, WhatsApp statements/quotes/low-stock orders, and Z physical cash count.",
+            tr: "Patron / kasiyer gizlilik ayrımı, davet koduyla ekip ekleme, WhatsApp ekstre/teklif/kritik stok siparişi ve gün sonu fiziksel kasa sayımı (Z farkı).",
+          },
+        ],
+      },
     ],
-    links: [],
+    limitations: [
+      {
+        en: "Thermal slips are non-fiscal informational receipts (Bilgi Fişi); official ÖKC slips or e-Arşiv/e-Fatura documents are issued separately.",
+        tr: "Termal fişler mali değeri olmayan Bilgi Fişi niteliğindedir; resmi ÖKC fişi veya e-Arşiv/e-Fatura ayrıca düzenlenir.",
+      },
+    ],
+    links: [
+      {
+        label: { en: "Live demo", tr: "Canlı demo" },
+        href: "https://nalburos.bugragormus.dev",
+        external: true,
+      },
+    ],
   },
   {
     slug: "padok",
