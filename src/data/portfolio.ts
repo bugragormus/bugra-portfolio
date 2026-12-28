@@ -759,6 +759,7 @@ export const projectsData: ProjectItem[] = [
     links: [
       { label: { en: "Download on the App Store", tr: "App Store’dan indir" }, href: "https://apps.apple.com/us/app/moon-ticket-sleep-stories/id6851744378", external: true },
       { label: { en: "Website & Support", tr: "Web sitesi ve destek" }, href: "https://moonticket.bugragormus.dev", external: true },
+      { label: { en: "Moon Ticket Studio (pipeline)", tr: "Moon Ticket Studio (üretim hattı)" }, href: "/projects/moonticket-studio" },
     ],
   },
   {
@@ -901,6 +902,181 @@ export const projectsData: ProjectItem[] = [
     ],
     links: [
       { label: { en: "Public releases", tr: "Açık sürümler" }, href: "https://github.com/bugragormus/clipcraft-studio-releases", external: true },
+    ],
+  },
+  {
+    slug: "moonticket-studio",
+    name: "Moon Ticket Studio",
+    category: "applied",
+    domain: {
+      en: "Internal Tooling · Audio & QA Pipeline",
+      tr: "İç Araçlar · Ses ve QA Üretim Hattı",
+    },
+    status: {
+      en: "Active internal platform",
+      tr: "Aktif iç üretim platformu",
+    },
+    year: "2026",
+    role: {
+      en: "Architecture, Python automation, FFmpeg mastering & local web UI",
+      tr: "Mimari, Python otomasyonu, FFmpeg mastering ve yerel web arayüzü",
+    },
+    stack: [
+      "Python",
+      "HTTP / Threading",
+      "FFmpeg",
+      "Kokoro v1.0",
+      "ElevenLabs",
+      "Cloudflare R2",
+      "HTML / JS / CSS",
+    ],
+    accentBg: "#EFF2F5",
+    accentText: "#161C22",
+    tagline: {
+      en: "A local-first web control panel, deterministic QA auditor, hybrid TTS builder, and FFmpeg mastering pipeline powering Moon Ticket.",
+      tr: "Moon Ticket’ı besleyen yerel öncelikli web kontrol paneli, deterministik QA denetçisi, hibrit ses sentez ve FFmpeg mastering hattı.",
+    },
+    summary: {
+      en: "Purpose-built to produce, verify, master, and ship long-form bedtime audio reliably from one browser tab—combining a zero-dependency local Python server, a 0-token QA v2 script gate, local/hybrid multi-narrator synthesis, separate-stem FFmpeg mastering, and incremental Cloudflare R2 packaging.",
+      tr: "Uzun soluklu uyku seslerini tek tarayıcı sekmesinden güvenilir şekilde üretmek, doğrulamak, masterlamak ve yayınlamak için geliştirildi: bağımlılıksız yerel Python sunucusu, 0-token QA v2 metin denetimi, yerel/hibrit çoklu anlatıcı sentezi, ayrı stem FFmpeg mastering ve artımlı Cloudflare R2 paketleme.",
+    },
+    highlights: [
+      { label: { en: "Catalog & assets", tr: "Katalog ve varlıklar" }, value: "30 scripts · 50 amb" },
+      { label: { en: "Script QA gate", tr: "Senaryo QA kapısı" }, value: "0-token · 0–100" },
+      { label: { en: "Narrators", tr: "Anlatıcılar" }, value: "4 voices (hybrid)" },
+      { label: { en: "Packaging", tr: "Paketleme" }, value: "R2 CDN · SHA-256" },
+    ],
+    heroMedia: {
+      src: "/work/moonticket-studio/01-catalog.webp",
+      alt: {
+        en: "Moon Ticket Studio catalog board showing episode status badges, audio progress, and R2 sync state",
+        tr: "Bölüm durum rozetleri, ses ilerlemesi ve R2 senkron bilgisini gösteren Moon Ticket Studio katalog panosu",
+      },
+      caption: {
+        en: "Catalog & queue view — status filtering, R2 sync badges, and batch production controls.",
+        tr: "Katalog ve kuyruk görünümü — durum filtreleri, R2 senkron rozetleri ve toplu üretim kontrolleri.",
+      },
+      width: 1600,
+      height: 970,
+    },
+    gallery: [
+      {
+        src: "/work/moonticket-studio/01-catalog.webp",
+        alt: { en: "Moon Ticket Studio catalog overview", tr: "Moon Ticket Studio katalog genel görünümü" },
+        caption: { en: "Catalog & batch queue", tr: "Katalog ve toplu kuyruk" },
+        width: 1600,
+        height: 970,
+      },
+      {
+        src: "/work/moonticket-studio/02-episode-studio.webp",
+        alt: { en: "Moon Ticket Studio episode editor with dual-stem mix preview, QA v2 report, and human checklist", tr: "Çift stem miks önizleme, QA v2 raporu ve insan kontrol listesi içeren bölüm stüdyosu" },
+        caption: { en: "Episode Studio · dual-stem preview & QA v2", tr: "Bölüm Stüdyosu · canlı miks ve QA v2" },
+        width: 1600,
+        height: 970,
+      },
+      {
+        src: "/work/moonticket-studio/03-ambience-library.webp",
+        alt: { en: "Moon Ticket Studio 50-stem shared ambience library with inline players", tr: "Satır içi oynatıcılı 50 stem’lik ortak ambiyans kütüphanesi" },
+        caption: { en: "Shared ambience library (50 stems)", tr: "Ortak ambiyans kütüphanesi (50 stem)" },
+        width: 1600,
+        height: 970,
+      },
+      {
+        src: "/work/moonticket-studio/04-publish-r2.webp",
+        alt: { en: "Moon Ticket Studio publish and Cloudflare R2 packaging tab with redacted bucket input", tr: "Bucket adı sansürlenmiş yayın ve Cloudflare R2 paketleme sekmesi" },
+        caption: { en: "Validation, CDN packaging & R2 sync", tr: "Doğrulama, CDN paketleme ve R2 senkronu" },
+        width: 1600,
+        height: 970,
+      },
+    ],
+    sections: [
+      {
+        title: { en: "Why build a dedicated Studio?", tr: "Neden ayrı bir Studio geliştirildi?" },
+        body: {
+          en: "Producing dozens of 30+ minute sleep episodes by hand with scattered scripts, ad-hoc CLI flags, and manual audio checks does not scale. Moon Ticket Studio replaces terminal friction with a calm, local-only control center running on 127.0.0.1—turning editorial QA, multi-voice synthesis, human listening sign-off, and CDN deployment into one repeatable workflow.",
+          tr: "Onlarca 30+ dakikalık uyku bölümünü dağınık metin dosyaları, karmaşık CLI komutları ve elle ses kontrolleriyle yönetmek sürdürülebilir değildi. Moon Ticket Studio, terminal karmaşasını 127.0.0.1 üzerinde çalışan sakin ve yerel bir kontrol merkeziyle değiştirerek editoryal QA, çoklu ses sentezi, insan dinleme onayı ve CDN dağıtımını tek bir tekrarlanabilir akışa dönüştürür.",
+        },
+      },
+      {
+        title: { en: "Local web control panel", tr: "Yerel web kontrol paneli" },
+        body: {
+          en: "Served by a lightweight threaded Python server (Studio/server.py) and a single-file frontend (Studio/panel/index.html) organized around five core workspaces—Catalog, Episode Studio, Ambience Library, Brand & Asset Packs, and Publish & R2—plus a built-in reference guide tab.",
+          tr: "Hafif, çok iş parçacıklı bir Python sunucusu (Studio/server.py) ve tek dosyalı arayüzle (Studio/panel/index.html) beş temel çalışma alanını — Katalog, Bölüm Stüdyosu, Ambiyans Kütüphanesi, Marka & Paketler ve Yayın & R2 — ve yerleşik bir kullanım kılavuzu sekmesini birleştirir.",
+        },
+        bullets: [
+          {
+            en: "Sequential batch production queue with live progress tracking, expandable console drawer, and graceful process stop/cancel.",
+            tr: "Canlı ilerleme çubuğu, açılır konsol çekmecesi ve güvenli süreç durdurma/iptal desteğine sahip sıralı toplu üretim kuyruğu.",
+          },
+          {
+            en: "Synchronized dual-stem preview player pairing any narrator track with the episode ambience bed, plus phase jump shortcuts and compact 5-layer ambience mixing.",
+            tr: "Herhangi bir anlatıcıyı bölüm ambiyansıyla eş zamanlı çalan çift stem önizleme oynatıcı, faz atlama kısayolları ve kompakt 5 katmanlı ambiyans mikseri.",
+          },
+          {
+            en: "Human QA gate (headphone/speaker listening, factual review, rights sign-off), live R2 sync status badges, soft-delete trash archive, and ⌘K episode search.",
+            tr: "İnsan QA onay kapısı (kulaklık/hoparlör dinleme, tarihsel doğruluk, hak onayı), canlı R2 senkron rozetleri, geri alınabilir çöp kutusu (.trash/) ve ⌘K bölüm arama.",
+          },
+        ],
+      },
+      {
+        title: { en: "0-token deterministic QA v2 auditor", tr: "0-token deterministik QA v2 denetçisi" },
+        body: {
+          en: "Before any audio is synthesized, Studio/audit_episode.py evaluates every script locally—without LLM token cost—and writes structured metrics plus a 0–100 score (Grade A–D) into scorecard.json.",
+          tr: "Herhangi bir ses sentezlenmeden önce Studio/audit_episode.py her senaryoyu LLM maliyeti olmadan yerelde denetler ve yapılandırılmış metriklerle birlikte 0–100 arası puanı (A–D) scorecard.json dosyasına yazar.",
+        },
+        bullets: [
+          {
+            en: "Wakeful-trigger detection (exclamation marks, questions, urgent phrasing) and strict proper-noun decay keeping named places out of late sleep phases.",
+            tr: "Uyandırıcı tetikleyici tespiti (ünlem, soru, telaşlı ifadeler) ve ilerleyen uyku fazlarında özel isimleri engelleyen proper-noun decay kontrolü.",
+          },
+          {
+            en: "Bedtime comfort heuristics: sibilance ratio (s/sh/ch density), cliché words per 1,000, five-sense balance (sight, sound, touch, temperature, smell), and progressive pause growth.",
+            tr: "Uyku konforu ölçümleri: sibilans oranı (s/sh/ch yoğunluğu), 1.000 kelimede klişe sayısı, beş duyu dengesi (görme, işitme, dokunma, sıcaklık, koku) ve kademeli duraklama artışı.",
+          },
+          {
+            en: "Cross-episode 3-gram Jaccard similarity checks to prevent repetitive phrasing across the entire catalog.",
+            tr: "Tüm katalog genelinde tekrar eden kalıpları önlemek için bölümler arası 3-gram Jaccard benzerlik analizi.",
+          },
+        ],
+      },
+      {
+        title: { en: "Hybrid synthesis & FFmpeg mastering", tr: "Hibrit ses sentezi ve FFmpeg mastering" },
+        body: {
+          en: "VOICES.json configures four calm narrators across local and cloud engines: Clara and Arthur Soft 1 run locally and free via Kokoro v1.0, while Lily and Brian support ElevenLabs narration when needed. build_episode.py renders narration and ambience as separate, duration-matched stems so the iOS app can mix them live.",
+          tr: "VOICES.json yerel ve bulut motorlarda dört sakin anlatıcı tanımlar: Clara ve Arthur Soft 1 Kokoro v1.0 ile yerelde ve ücretsiz çalışır; Lily ve Brian gerektiğinde ElevenLabs seslendirmesini destekler. build_episode.py anlatım ve ambiyansı ayrı, süre eşli stem’ler olarak üretir; böylece iOS uygulaması bunları canlı miksleyebilir.",
+        },
+        bullets: [
+          {
+            en: "PCM WAV intermediate pipeline avoiding MP3 encoder padding glitches during silence padding and multi-phase concatenation.",
+            tr: "Sessizlik ekleme ve çok fazlı birleştirme sırasında MP3 kodlayıcı hatalarını önleyen PCM WAV ara katman hattı.",
+          },
+          {
+            en: "Progressive low-pass softening across Anchor → Settle → Drift, gentle de-harshing for male resonance, multi-layer weighted ambience blending, dissolve tails, and peak-ceiling verification.",
+            tr: "Anchor → Settle → Drift fazlarında kademeli low-pass yumuşatma, erkek seste tiz sertliği azaltma, ağırlıklı çok katmanlı ambiyans miksleme, dissolve kuyruğu ve tepe seviye (peak) doğrulaması.",
+          },
+        ],
+      },
+      {
+        title: { en: "Validation & Cloudflare R2 delivery", tr: "Doğrulama ve Cloudflare R2 dağıtımı" },
+        body: {
+          en: "run_pipeline.py orchestrates QA, catalog publishing, schema checks (validate_catalog.py), incremental CDN staging (package_cdn.py → cdn-dist/), and SHA-256-tracked uploads to Cloudflare R2 (upload_r2.py)—skipping unchanged assets automatically so releases stay fast and predictable.",
+          tr: "run_pipeline.py; QA, katalog güncelleme, şema doğrulama (validate_catalog.py), artımlı CDN paketleme (package_cdn.py → cdn-dist/) ve SHA-256 takipli Cloudflare R2 yüklemesini (upload_r2.py) tek hatta bağlar; değişmeyen varlıkları otomatik atlayarak yayınları hızlı ve öngörülebilir tutar.",
+        },
+      },
+    ],
+    limitations: [
+      {
+        en: "Runs strictly as a local single-user production workstation (127.0.0.1); not designed as a multi-tenant cloud CMS.",
+        tr: "Yalnızca yerel ve tek kullanıcılı üretim istasyonu (127.0.0.1) olarak çalışır; çok kiracılı bir bulut CMS olarak tasarlanmamıştır.",
+      },
+      {
+        en: "Full human listening review on headphones and speaker remains a required manual gate before publishing any new episode.",
+        tr: "Yeni bölümler yayınlanmadan önce kulaklık ve hoparlörde insan dinleme onayı zorunlu bir manuel kontrol kapısı olarak korunur.",
+      },
+    ],
+    links: [
+      { label: { en: "Moon Ticket (iOS app)", tr: "Moon Ticket (iOS uygulaması)" }, href: "/projects/moonticket" },
+      { label: { en: "Live website", tr: "Canlı site" }, href: "https://moonticket.bugragormus.dev", external: true },
     ],
   },
   {
