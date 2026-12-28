@@ -71,7 +71,14 @@ export default function WorkPage() {
       {visualProjects.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
           {visualProjects.map((proj) => {
-            const isDark = Boolean(proj.accentBg);
+            const isDark = (() => {
+              const hex = (proj.accentBg || "").replace("#", "");
+              if (hex.length !== 6) return false;
+              const r = parseInt(hex.slice(0, 2), 16);
+              const g = parseInt(hex.slice(2, 4), 16);
+              const b = parseInt(hex.slice(4, 6), 16);
+              return (0.299 * r + 0.587 * g + 0.114 * b) < 140;
+            })();
             return (
               <Link
                 key={proj.slug}
