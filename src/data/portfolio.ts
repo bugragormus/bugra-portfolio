@@ -1193,6 +1193,140 @@ export const projectsData: ProjectItem[] = [
     ],
   },
   {
+    slug: "ai-cyberchef",
+    name: "AI CyberChef",
+    category: "applied",
+    domain: {
+      en: "Developer Tool · Privacy-First Web App",
+      tr: "Geliştirici Aracı · Gizlilik Odaklı Web",
+    },
+    status: {
+      en: "v2.1 · Live · Open source (MIT)",
+      tr: "v2.1 · Canlı · Açık kaynak (MIT)",
+    },
+    year: "2026",
+    role: {
+      en: "Architecture, client-side engine, hybrid AI layer & UI",
+      tr: "Mimari, tarayıcı içi motor, hibrit AI katmanı ve arayüz",
+    },
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Cloudflare Workers",
+      "vinext",
+      "Vercel AI SDK",
+      "Zod",
+      "fflate",
+      "Web Crypto API",
+    ],
+    accentBg: "#F8F8F6",
+    accentText: "#181818",
+    tagline: {
+      en: "Natural-language recipe builder inspired by GCHQ CyberChef—AI plans the chain, your browser transforms the data locally.",
+      tr: "GCHQ CyberChef’ten ilham alan doğal dil tarif oluşturucu — AI zinciri kurar, tarayıcınız veriyi yerelde işler.",
+    },
+    summary: {
+      en: "Zero-raw-payload-exfiltration data transformation workbench running on Cloudflare Workers. Features 25 browser-side operations (Base64, Gzip/Deflate, Regex, JSON, JWT, YAML, CSV, XML, ROT13, SHA-256/512, secret redaction), inline step-by-step diff view, drag-and-drop pipeline editing, BYOK Gemini mode with an offline deterministic fallback, ⌘K command palette, URL hash sharing, and one-click export to official GCHQ CyberChef.",
+      tr: "Cloudflare Workers üzerinde çalışan, ham veriyi dışarı çıkarmayan veri dönüştürme çalışma alanı. 25 tarayıcı içi operasyon (Base64, Gzip/Deflate, Regex, JSON, JWT, YAML, CSV, XML, ROT13, SHA-256/512, sır maskeleme), adım içi diff görünümü, sürükle-bırak tarif düzenleme, çevrimdışı kural tabanlı yedekli BYOK Gemini modu, ⌘K komut paleti, URL hash paylaşımı ve resmi GCHQ CyberChef’e tek tık aktarım sunar.",
+    },
+    highlights: [
+      { label: { en: "Browser operations", tr: "Tarayıcı operasyonu" }, value: "25" },
+      { label: { en: "Worker startup", tr: "Worker açılışı" }, value: "31 ms" },
+      { label: { en: "Unit tests", tr: "Birim test" }, value: "8 / 8 pass" },
+      { label: { en: "Raw payload sent", tr: "Gönderilen ham veri" }, value: "0 B" },
+    ],
+    heroMedia: {
+      src: "/work/ai-cyberchef/workbench.webp",
+      alt: {
+        en: "AI CyberChef warm alabaster workbench showing Broken Log + Base64 + Gzip decoded into syntax-highlighted JSON with inline Diff expanded",
+        tr: "Bozuk Log + Base64 + Gzip örneğinin açık Diff sekmesi ve renklendirilmiş JSON çıktısıyla AI CyberChef arayüzü",
+      },
+      caption: {
+        en: "AI CyberChef v2.1 — 3-column hairline workbench with inline Diff and syntax-highlighted JSON output.",
+        tr: "AI CyberChef v2.1 — satır içi Diff ve renklendirilmiş JSON çıktısıyla 3 sütunlu çalışma alanı.",
+      },
+      width: 1024,
+      height: 640,
+    },
+    gallery: [
+      {
+        src: "/work/ai-cyberchef/workbench.webp",
+        alt: {
+          en: "AI CyberChef 3-column pipeline with inline diff expanded",
+          tr: "Satır içi diff açık halde AI CyberChef 3 sütunlu tarif zinciri",
+        },
+        caption: {
+          en: "Broken Log + Base64 + Gzip pipeline with step-level Diff",
+          tr: "Bozuk Log + Base64 + Gzip zinciri ve adım bazlı Diff",
+        },
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/work/ai-cyberchef/jwt.webp",
+        alt: {
+          en: "AI CyberChef JWT Token Inspector with live expiration countdown badge",
+          tr: "Canlı süre geri sayım rozetiyle AI CyberChef JWT Token Inspector",
+        },
+        caption: {
+          en: "JWT Token Inspector with live expiration countdown",
+          tr: "Canlı süre geri sayım rozetiyle JWT Token çözme",
+        },
+        width: 1024,
+        height: 640,
+      },
+    ],
+    sections: [
+      {
+        title: { en: "Privacy architecture", tr: "Gizlilik mimarisi" },
+        body: {
+          en: "Built around one strict invariant: raw logs, tokens, and files never leave the browser. When building a recipe with AI, only the user’s natural-language prompt, active locale (EN/TR), and anonymous structural format flags (e.g. hasJwt, hasBase64, hasGzipInBase64) are sent to /api/recipe.",
+          tr: "Tek bir katı kural üzerine kuruldu: ham loglar, token’lar ve dosyalar tarayıcı dışına asla çıkmaz. AI ile tarif oluştururken /api/recipe endpoint’ine yalnızca kullanıcının doğal dil komutu, aktif dil (EN/TR) ve anonim yapı sinyalleri (hasJwt, hasBase64, hasGzipInBase64 gibi) gönderilir.",
+        },
+        bullets: [
+          {
+            en: "Zero arbitrary code execution: AI responses are strictly validated with Zod against the registered operation catalog—no eval or generated JavaScript.",
+            tr: "Rastgele kod çalıştırma yok: AI yanıtları Zod şemasıyla kayıtlı operasyon kataloğuna karşı doğrulanır; eval veya üretilmiş JS çalıştırılmaz.",
+          },
+          {
+            en: "Three-tier planning: optional server Gemini key with IP rate limiting, browser-only BYOK key (localStorage), and a deterministic offline EN/TR heuristic fallback.",
+            tr: "Üç katmanlı planlama: IP limitli sunucu Gemini anahtarı, tarayıcı içi BYOK anahtarı (localStorage) ve çevrimdışı deterministik EN/TR kural tabanlı planlayıcı.",
+          },
+        ],
+      },
+      {
+        title: { en: "Workbench & edge deployment", tr: "Çalışma alanı ve edge dağıtımı" },
+        body: {
+          en: "All 25 operations execute in browser memory via Web APIs and fflate, with lossless binary carriers for Base64→Gzip pipelines, per-step timing in milliseconds, inline line-level diffs, drag-and-drop reordering, a ⌘K command palette, client-side #recipe= URL sharing, and one-click export to official GCHQ CyberChef.",
+          tr: "25 operasyonun tamamı Web API’leri ve fflate ile tarayıcı belleğinde çalışır: Base64→Gzip zincirleri için kayıpsız ikili taşıma, milisaniye bazlı adım süresi, satır içi diff, sürükle-bırak sıralama, ⌘K komut paleti, #recipe= URL paylaşımı ve resmi GCHQ CyberChef’e tek tık aktarım.",
+        },
+      },
+    ],
+    limitations: [
+      {
+        en: "Independent MIT open-source project inspired by GCHQ CyberChef; not affiliated with or endorsed by GCHQ.",
+        tr: "GCHQ CyberChef’ten ilham alan bağımsız, MIT lisanslı açık kaynak projedir; GCHQ ile bağlantılı değildir.",
+      },
+      {
+        en: "Live deployment runs the offline local planner by default; users can enable Gemini AI anytime via BYOK (localStorage) without sending raw payloads.",
+        tr: "Canlı yayın varsayılan olarak çevrimdışı yerel planlayıcıyla çalışır; kullanıcılar ham veri göndermeden BYOK (localStorage) ile dilediğinde Gemini AI modunu açabilir.",
+      },
+    ],
+    links: [
+      {
+        label: { en: "Live app", tr: "Canlı uygulama" },
+        href: "https://cyberchef.bugragormus.dev",
+        external: true,
+      },
+      {
+        label: { en: "GitHub repository", tr: "GitHub reposu" },
+        href: "https://github.com/bugragormus/ai-cyberchef",
+        external: true,
+      },
+    ],
+  },
+  {
     slug: "padok",
     name: "Padok",
     category: "ai-research",
