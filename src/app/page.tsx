@@ -23,6 +23,7 @@ export default function HomePage() {
   const settly = getProject("settly")!;
   const nalburos = getProject("nalburos")!;
   const clipcraft = getProject("clipcraft-studio")!;
+  const openswiss = getProject("openswiss")!;
 
   return (
     <div className="shell">
@@ -569,6 +570,67 @@ export default function HomePage() {
                   ? "Local-first macOS vertical video studio with Tauri, Remotion, VideoToolbox, and whisper.cpp."
                   : "Tauri, Remotion, VideoToolbox ve whisper.cpp destekli yerel öncelikli macOS dikey video stüdyosu."}
               </p>
+            </div>
+          </Link>
+
+          {/* OpenSwiss — Full-width Swiss Editorial Paper Showcase */}
+          <Link
+            href={`/projects/${openswiss.slug}`}
+            className="showcase-card md:col-span-2 p-6 flex flex-col justify-between"
+            style={{ backgroundColor: "#F7F7F5", borderColor: "#E3E3DC", color: "#111110" }}
+          >
+            <div className="grid grid-cols-12 gap-4 mb-5 items-center">
+              <div
+                className="col-span-12 md:col-span-9 aspect-[16/10] overflow-hidden border"
+                style={{ borderRadius: "var(--radius-sm)", borderColor: "#E3E3DC", backgroundColor: "#FFFFFF" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/openswiss/desktop-map.webp"
+                  alt={
+                    locale === "en"
+                      ? "OpenSwiss desktop topographic map and live alpine telemetry"
+                      : "OpenSwiss masaüstü topoğrafik harita ve canlı alp telemetrisi"
+                  }
+                  width={1024}
+                  height={640}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top block zoom-media"
+                />
+              </div>
+              <div className="hidden md:flex md:col-span-3 justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/openswiss/mobile-view.webp"
+                  alt={
+                    locale === "en"
+                      ? "OpenSwiss mobile 9:16 layout"
+                      : "OpenSwiss mobil 9:16 yerleşim"
+                  }
+                  width={473}
+                  height={1024}
+                  loading="lazy"
+                  className="max-h-[340px] w-auto rounded-xl border border-[#E3E3DC] shadow-sm block zoom-media"
+                />
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div>
+                <span className="meta-label" style={{ color: "#D52B1E" }}>
+                  {t(openswiss.domain, locale)} · {t(openswiss.status, locale)}
+                </span>
+                <h3 className="text-[1.4rem] font-semibold mt-1" style={{ color: "#111110" }}>
+                  {openswiss.name}
+                </h3>
+                <p className="text-[0.92rem] mt-1.5 leading-[1.55] max-w-[68ch]" style={{ color: "#5E5E58" }}>
+                  {locale === "en"
+                    ? "Live Swiss alpine weather, official swisstopo hiking maps, DTM2/DTM25 elevation profiles, SLF avalanche danger, and SBB departures — zero API keys, 5 languages, 9:16 poster export."
+                    : "API anahtarı gerektirmeyen canlı İsviçre hava durumu, resmi swisstopo yürüyüş haritaları, yükseklik profilleri, SLF çığ bülteni ve SBB kalkışları — 5 dil, 9:16 kart export."}
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-[0.78rem] text-[#5E5E58]">
+                openswiss.bugragormus.dev →
+              </span>
             </div>
           </Link>
         </div>

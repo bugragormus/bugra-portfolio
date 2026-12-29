@@ -763,6 +763,130 @@ export const projectsData: ProjectItem[] = [
     ],
   },
   {
+    slug: "openswiss",
+    name: "OpenSwiss",
+    category: "products",
+    domain: {
+      en: "Open Data · Swiss Alps Telemetry",
+      tr: "Açık Veri · İsviçre Alpleri Telemetrisi",
+    },
+    status: {
+      en: "Live · Open source (MIT)",
+      tr: "Canlı · Açık kaynak (MIT)",
+    },
+    year: "2026",
+    role: {
+      en: "Product design, edge proxy architecture, GIS & multilingual UI",
+      tr: "Ürün tasarımı, edge proxy mimarisi, GIS ve çok dilli arayüz",
+    },
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Tailwind v4",
+      "MapLibre GL",
+      "Cloudflare Workers",
+      "swisstopo WMTS",
+      "MeteoSwiss OGD",
+      "SLF CAAML",
+    ],
+    tagline: {
+      en: "Live Swiss alpine conditions, official swisstopo hiking maps, DTM2/DTM25 elevation profiles, SLF avalanche danger bulletins, and real-time SBB/cableway departures—powered by four zero-API-key Swiss open government data sources.",
+      tr: "Dört resmi ve API anahtarı gerektirmeyen İsviçre açık kamu verisi kaynağını tek ekranda birleştiren canlı alp koşulları, swisstopo harita, yükseklik profili, SLF çığ tehlikesi ve SBB/teleferik kalkış uygulaması.",
+    },
+    summary: {
+      en: "Built as an editorial-precision instrument panel on Cloudflare Workers edge caching, solving MeteoSwiss CORS and Latin-1 encoding constraints, running edge point-in-polygon lookups on the 2.2 MB SLF avalanche GeoJSON (~571 B response), and exporting 9:16 PNG route posters with real stitched swisstopo maps.",
+      tr: "Cloudflare Workers edge önbelleklemesi üzerinde çalışan, MeteoSwiss CORS ve Latin-1 (windows-1252) kısıtlarını çözen, 2.2 MB SLF çığ GeoJSON verisini edge'de point-in-polygon ile ~571 bayta indiren ve gerçek swisstopo haritalı 9:16 PNG kart üreten açık kaynak web uygulaması.",
+    },
+    accentBg: "#F7F7F5",
+    accentText: "#D52B1E",
+    heroMedia: {
+      src: "/work/openswiss/desktop-map.webp",
+      alt: {
+        en: "OpenSwiss desktop workspace showing official swisstopo topographic map, trail-snapped Gornergrat — Riffelsee route, live MeteoSwiss weather, and elevation profile",
+        tr: "OpenSwiss masaüstü görünümü: resmi swisstopo topoğrafik haritası, patikaya oturtulmuş Gornergrat — Riffelsee rotası, canlı MeteoSwiss verisi ve yükseklik profili",
+      },
+      caption: {
+        en: "Desktop workspace at openswiss.bugragormus.dev with official swisstopo tiles, hiking overlay, and live Gornergrat telemetry.",
+        tr: "openswiss.bugragormus.dev masaüstü arayüzü: resmi swisstopo altlık, yürüyüş katmanı ve canlı Gornergrat telemetrisi.",
+      },
+      width: 1024,
+      height: 640,
+    },
+    gallery: [
+      {
+        src: "/work/openswiss/mobile-view.webp",
+        alt: {
+          en: "OpenSwiss mobile 390x844 vertical layout showing swisstopo map, route selector, and live telemetry",
+          tr: "OpenSwiss 390x844 mobil dikey görünüm: swisstopo harita, rota seçici ve canlı telemetri",
+        },
+        caption: {
+          en: "Mobile 9:16 vertical layout designed for clean readability and short-form video demos.",
+          tr: "Kısa dikey video demolarında net okunabilirlik için tasarlanmış 9:16 mobil yerleşim.",
+        },
+        width: 473,
+        height: 1024,
+      },
+    ],
+    highlights: [
+      { label: { en: "Official open sources", tr: "Resmi açık kaynak" }, value: "4 (0 keys)" },
+      { label: { en: "MeteoSwiss stations", tr: "MeteoSwiss istasyonu" }, value: "158 live" },
+      { label: { en: "SLF edge payload", tr: "SLF edge çıktısı" }, value: "~571 B" },
+      { label: { en: "Languages", tr: "Dil desteği" }, value: "EN · TR · DE · FR · IT" },
+    ],
+    sections: [
+      {
+        title: { en: "Engineering constraints & edge proxy", tr: "Mühendislik kısıtları ve edge proxy" },
+        body: {
+          en: "Direct browser calls to MeteoSwiss CSV feeds fail due to missing CORS headers and arrive encoded in Windows-1252 (breaking names like Säntis and Genève). OpenSwiss routes MeteoSwiss and SLF requests through a lightweight Cloudflare Worker with explicit edge caching.",
+          tr: "MeteoSwiss CSV dosyalarında CORS header'ı bulunmuyor ve Windows-1252 kodlamasıyla geliyor (Säntis, Genève gibi karakterler bozuluyor). OpenSwiss bu kaynakları ve SLF bültenini hafif bir Cloudflare Worker üzerinden önbellekli olarak sunar.",
+        },
+        bullets: [
+          {
+            en: "Decodes MeteoSwiss VQHA80.csv and station metadata in Windows-1252 with 10-minute edge cache (s-maxage=600).",
+            tr: "MeteoSwiss VQHA80.csv ve istasyon üstverisini Windows-1252 ile çözer; 10 dk edge önbellek kullanır.",
+          },
+          {
+            en: "Runs point-in-polygon matching against the 2.2 MB SLF CAAML GeoJSON directly at the edge, returning ~571 bytes per lookup.",
+            tr: "2.2 MB SLF CAAML GeoJSON üzerinde edge'de point-in-polygon araması yaparak ~571 bayt JSON döner.",
+          },
+          {
+            en: "Automatically skips partial/wind-only stations so users always see active temperature and intraday series.",
+            tr: "Sadece rüzgar ölçen kısmi istasyonları atlayarak her zaman gerçek sıcaklık ve gün içi seri gösterir.",
+          },
+        ],
+      },
+      {
+        title: { en: "Trail-snapped routes & 9:16 poster export", tr: "Gerçek patika geometrileri ve 9:16 kart" },
+        body: {
+          en: "Curated alpine routes use real trail-snapped geometries paired with live swisstopo DTM2/DTM25 elevation profiles. A pure Canvas2D exporter stitches CORS-enabled swisstopo WMTS tiles directly in the browser to create shareable 1080×1920 telemetry posters.",
+          tr: "Kürasyonlu Alp rotaları gerçek patika geometrileri ve canlı swisstopo DTM2/DTM25 yükseklik profilleriyle çalışır. Saf Canvas2D üretici, swisstopo WMTS tile'larını tarayıcıda birleştirip 1080×1920 paylaşım kartları üretir.",
+        },
+      },
+    ],
+    limitations: [
+      {
+        en: "Displays live 10-minute station measurements rather than multi-hour weather forecasts.",
+        tr: "Çok saatlik hava tahmini yerine 10 dakikalık anlık istasyon ölçümlerini gösterir.",
+      },
+      {
+        en: "The Ebenalp — Seealpsee route uses simplified ridge waypoints due to an OSM routing valley detour.",
+        tr: "Ebenalp — Seealpsee rotası, OSM yönlendirmesindeki vadi dolanımı nedeniyle sadeleştirilmiş sırt noktalarını kullanır.",
+      },
+    ],
+    links: [
+      {
+        label: { en: "Live app", tr: "Canlı uygulama" },
+        href: "https://openswiss.bugragormus.dev",
+        external: true,
+      },
+      {
+        label: { en: "GitHub repository", tr: "GitHub reposu" },
+        href: "https://github.com/bugragormus/openswiss",
+        external: true,
+      },
+    ],
+  },
+  {
     slug: "settly",
     name: "SETTLY",
     category: "products",
