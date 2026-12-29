@@ -26,6 +26,7 @@ export default function HomePage() {
   const openswiss = getProject("openswiss")!;
   const ossIndex = getProject("oss-index")!;
   const promptLedger = getProject("prompt-ledger")!;
+  const aiCyberChef = getProject("ai-cyberchef")!;
 
   return (
     <div className="shell">
@@ -575,192 +576,159 @@ export default function HomePage() {
             </div>
           </Link>
 
-          {/* OpenSwiss — Full-width Swiss Editorial Paper Showcase */}
+          {/* OpenSwiss — Swiss Editorial Paper Showcase */}
           <Link
             href={`/projects/${openswiss.slug}`}
-            className="showcase-card md:col-span-2 p-6 flex flex-col justify-between"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "#F7F7F5", borderColor: "#E3E3DC", color: "#111110" }}
           >
-            <div className="grid grid-cols-12 gap-4 mb-5 items-center">
-              <div
-                className="col-span-12 md:col-span-9 aspect-[16/10] overflow-hidden border"
-                style={{ borderRadius: "var(--radius-sm)", borderColor: "#E3E3DC", backgroundColor: "#FFFFFF" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/openswiss/desktop-map.webp"
-                  alt={
-                    locale === "en"
-                      ? "OpenSwiss desktop topographic map and live alpine telemetry"
-                      : "OpenSwiss masaüstü topoğrafik harita ve canlı alp telemetrisi"
-                  }
-                  width={1024}
-                  height={640}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top block zoom-media"
-                />
-              </div>
-              <div className="hidden md:flex md:col-span-3 justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/openswiss/mobile-view.webp"
-                  alt={
-                    locale === "en"
-                      ? "OpenSwiss mobile 9:16 layout"
-                      : "OpenSwiss mobil 9:16 yerleşim"
-                  }
-                  width={473}
-                  height={1024}
-                  loading="lazy"
-                  className="max-h-[340px] w-auto rounded-xl border border-[#E3E3DC] shadow-sm block zoom-media"
-                />
-              </div>
+            <div
+              className="aspect-[16/10] overflow-hidden mb-5 border"
+              style={{ borderRadius: "var(--radius-sm)", borderColor: "#E3E3DC", backgroundColor: "#FFFFFF" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/openswiss/desktop-map.webp"
+                alt={
+                  locale === "en"
+                    ? "OpenSwiss desktop topographic map and live alpine telemetry"
+                    : "OpenSwiss masaüstü topoğrafik harita ve canlı alp telemetrisi"
+                }
+                width={1024}
+                height={640}
+                loading="lazy"
+                className="w-full h-full object-cover object-top block zoom-media"
+              />
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-              <div>
-                <span className="meta-label" style={{ color: "#D52B1E" }}>
-                  {t(openswiss.domain, locale)} · {t(openswiss.status, locale)}
-                </span>
-                <h3 className="text-[1.4rem] font-semibold mt-1" style={{ color: "#111110" }}>
-                  {openswiss.name}
-                </h3>
-                <p className="text-[0.92rem] mt-1.5 leading-[1.55] max-w-[68ch]" style={{ color: "#5E5E58" }}>
-                  {locale === "en"
-                    ? "Live Swiss alpine weather, official swisstopo hiking maps, DTM2/DTM25 elevation profiles, SLF avalanche danger, and SBB departures — zero API keys, 5 languages, 9:16 poster export."
-                    : "API anahtarı gerektirmeyen canlı İsviçre hava durumu, resmi swisstopo yürüyüş haritaları, yükseklik profilleri, SLF çığ bülteni ve SBB kalkışları — 5 dil, 9:16 kart export."}
-                </p>
-              </div>
-              <span className="shrink-0 font-mono text-[0.78rem] text-[#5E5E58]">
-                openswiss.bugragormus.dev →
+            <div>
+              <span className="meta-label" style={{ color: "#D52B1E" }}>
+                {t(openswiss.domain, locale)} · {t(openswiss.status, locale)}
               </span>
+              <h3 className="text-[1.35rem] font-semibold mt-1" style={{ color: "#111110" }}>
+                {openswiss.name}
+              </h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#5E5E58" }}>
+                {locale === "en"
+                  ? "Live Swiss alpine weather, swisstopo hiking maps, SLF avalanche danger, and SBB departures — zero API keys, 5 languages."
+                  : "API anahtarı gerektirmeyen canlı İsviçre hava durumu, swisstopo haritaları, SLF çığ bülteni ve SBB kalkışları."}
+              </p>
             </div>
           </Link>
 
-          {/* OSS Index — Full-width Swiss Public Code Monograph Showcase */}
+          {/* OSS Index — Swiss Public Code Monograph Showcase */}
           <Link
             href={`/projects/${ossIndex.slug}`}
-            className="showcase-card md:col-span-2 p-6 flex flex-col justify-between"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "#FAF9F6", borderColor: "#E5E2DA", color: "#111113" }}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-              <div
-                className="aspect-[16/10] overflow-hidden border"
-                style={{ borderRadius: "var(--radius-sm)", borderColor: "#E5E2DA", backgroundColor: "#FFFFFF" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/oss-index/desktop-catalog.webp"
-                  alt={
-                    locale === "en"
-                      ? "OSS Index catalog homepage with search bar and distribution bars"
-                      : "OSS Index katalog ana sayfası: arama çubuğu ve dağılım çubukları"
-                  }
-                  width={1024}
-                  height={640}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top block zoom-media"
-                />
-              </div>
-              <div
-                className="hidden md:block aspect-[16/10] overflow-hidden border"
-                style={{ borderRadius: "var(--radius-sm)", borderColor: "#E5E2DA", backgroundColor: "#FFFFFF" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/oss-index/desktop-similar.webp"
-                  alt={
-                    locale === "en"
-                      ? "OSS Index semantically similar tools powered by local embeddings"
-                      : "OSS Index yerel embedding ile eşleştirilen semantik benzer araçlar"
-                  }
-                  width={1024}
-                  height={640}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top block zoom-media"
-                />
-              </div>
+            <div
+              className="aspect-[16/10] overflow-hidden mb-5 border"
+              style={{ borderRadius: "var(--radius-sm)", borderColor: "#E5E2DA", backgroundColor: "#FFFFFF" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/oss-index/desktop-catalog.webp"
+                alt={
+                  locale === "en"
+                    ? "OSS Index catalog homepage with search bar and distribution bars"
+                    : "OSS Index katalog ana sayfası: arama çubuğu ve dağılım çubukları"
+                }
+                width={1024}
+                height={640}
+                loading="lazy"
+                className="w-full h-full object-cover object-top block zoom-media"
+              />
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-              <div>
-                <span className="meta-label" style={{ color: "#D64526" }}>
-                  {t(ossIndex.domain, locale)} · {t(ossIndex.status, locale)}
-                </span>
-                <h3 className="text-[1.4rem] font-semibold mt-1" style={{ color: "#111113" }}>
-                  {ossIndex.name}
-                </h3>
-                <p className="text-[0.92rem] mt-1.5 leading-[1.55] max-w-[68ch]" style={{ color: "#595960" }}>
-                  {locale === "en"
-                    ? "127 Swiss federal, cantonal, and municipal open-source tools indexed from publiccode.yml v0.5.0 — local all-MiniLM-L6-v2 embeddings, side-by-side compare mode, and zero runtime LLM cost."
-                    : "publiccode.yml v0.5.0 standardından indekslenen 127 İsviçre kamu açık kaynak aracı — yerel all-MiniLM-L6-v2 embedding, yan yana karşılaştırma ve çalışma anında sıfır LLM maliyeti."}
-                </p>
-              </div>
-              <span className="shrink-0 font-mono text-[0.78rem] text-[#595960]">
-                oss.bugragormus.dev →
+            <div>
+              <span className="meta-label" style={{ color: "#D64526" }}>
+                {t(ossIndex.domain, locale)} · {t(ossIndex.status, locale)}
               </span>
+              <h3 className="text-[1.35rem] font-semibold mt-1" style={{ color: "#111113" }}>
+                {ossIndex.name}
+              </h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#595960" }}>
+                {locale === "en"
+                  ? "127 Swiss public open-source tools indexed from publiccode.yml with local semantic embeddings and compare mode."
+                  : "publiccode.yml standardından indekslenen 127 İsviçre kamu açık kaynak aracı; yerel embedding ve karşılaştırma."}
+              </p>
             </div>
           </Link>
 
-          {/* PromptLedger — Full-width Dark Engineering Registry Showcase */}
+          {/* PromptLedger — Dark Engineering Registry Showcase */}
           <Link
             href={`/projects/${promptLedger.slug}`}
-            className="showcase-card md:col-span-2 p-6 flex flex-col justify-between"
+            className="showcase-card p-6 flex flex-col justify-between"
             style={{ backgroundColor: "#0B0D11", borderColor: "#232833", color: "#F3F4F6" }}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-              <div
-                className="aspect-[16/10] overflow-hidden border"
-                style={{ borderRadius: "var(--radius-sm)", borderColor: "#232833", backgroundColor: "#12151B" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/prompt-ledger/dashboard-dark.webp"
-                  alt={
-                    locale === "en"
-                      ? "PromptLedger dark mode overview with KPI strip and active HTTP 400 guardrail warning"
-                      : "PromptLedger koyu tema özet paneli: KPI şeridi ve aktif HTTP 400 guardrail uyarısı"
-                  }
-                  width={1024}
-                  height={640}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top block zoom-media"
-                />
-              </div>
-              <div
-                className="hidden md:block aspect-[16/10] overflow-hidden border"
-                style={{ borderRadius: "var(--radius-sm)", borderColor: "#232833", backgroundColor: "#12151B" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/work/prompt-ledger/prompts-diff.webp"
-                  alt={
-                    locale === "en"
-                      ? "PromptLedger side-by-side prompt diff view with inline eval scores"
-                      : "PromptLedger satır içi eval skorlu yan yana prompt diff görünümü"
-                  }
-                  width={1024}
-                  height={640}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top block zoom-media"
-                />
-              </div>
+            <div
+              className="aspect-[16/10] overflow-hidden mb-5 border"
+              style={{ borderRadius: "var(--radius-sm)", borderColor: "#232833", backgroundColor: "#12151B" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/prompt-ledger/dashboard-dark.webp"
+                alt={
+                  locale === "en"
+                    ? "PromptLedger dark mode overview with KPI strip and active HTTP 400 guardrail warning"
+                    : "PromptLedger koyu tema özet paneli: KPI şeridi ve aktif HTTP 400 guardrail uyarısı"
+                }
+                width={1024}
+                height={640}
+                loading="lazy"
+                className="w-full h-full object-cover object-top block zoom-media"
+              />
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-              <div>
-                <span className="meta-label" style={{ color: "#60A5FA" }}>
-                  {t(promptLedger.domain, locale)} · {t(promptLedger.status, locale)}
-                </span>
-                <h3 className="text-[1.4rem] font-semibold mt-1 text-white">
-                  {promptLedger.name}
-                </h3>
-                <p className="text-[0.92rem] mt-1.5 leading-[1.55] max-w-[68ch]" style={{ color: "#A1A8B3" }}>
-                  {locale === "en"
-                    ? "Lightweight AI Model & Prompt Registry inspired by GCHQ Bailo — Cloudflare Workers + D1, GitHub OAuth, live HTTP 400 guardrails, side-by-side diff with eval scores, custom models, and $0 infra."
-                    : "GCHQ Bailo’dan ilham alan hafif AI Model ve Prompt kayıt paneli — Cloudflare Workers + D1, GitHub OAuth, canlı HTTP 400 guardrails, eval skorlu yan yana diff, özel modeller ve $0 altyapı."}
-                </p>
-              </div>
-              <span className="shrink-0 font-mono text-[0.78rem]" style={{ color: "#A1A8B3" }}>
-                ledger.bugragormus.dev →
+            <div>
+              <span className="meta-label" style={{ color: "#60A5FA" }}>
+                {t(promptLedger.domain, locale)} · {t(promptLedger.status, locale)}
               </span>
+              <h3 className="text-[1.35rem] font-semibold mt-1 text-white">
+                {promptLedger.name}
+              </h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "#A1A8B3" }}>
+                {locale === "en"
+                  ? "Lightweight AI model & prompt registry on Cloudflare Workers + D1 with live HTTP 400 guardrails and eval diffs."
+                  : "Cloudflare Workers + D1 üzerinde canlı HTTP 400 kontrolleri ve eval skorlu diff sunan AI model/prompt kayıt paneli."}
+              </p>
+            </div>
+          </Link>
+
+          {/* AI CyberChef — Privacy-First Workbench Showcase */}
+          <Link
+            href={`/projects/${aiCyberChef.slug}`}
+            className="showcase-card p-6 flex flex-col justify-between"
+            style={{ backgroundColor: "var(--surface)", borderColor: "var(--line)" }}
+          >
+            <div
+              className="aspect-[16/10] overflow-hidden mb-5 border"
+              style={{ borderRadius: "var(--radius-sm)", borderColor: "var(--line)", backgroundColor: "var(--surface-subtle)" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/ai-cyberchef/workbench.webp"
+                alt={
+                  locale === "en"
+                    ? "AI CyberChef warm alabaster workbench with inline Diff and JSON output"
+                    : "AI CyberChef satır içi Diff ve renklendirilmiş JSON çıktılı çalışma alanı"
+                }
+                width={1024}
+                height={640}
+                loading="lazy"
+                className="w-full h-full object-cover object-top block zoom-media"
+              />
+            </div>
+            <div>
+              <span className="meta-label" style={{ color: "var(--accent)" }}>
+                {t(aiCyberChef.domain, locale)} · {t(aiCyberChef.status, locale)}
+              </span>
+              <h3 className="text-[1.35rem] font-semibold mt-1" style={{ color: "var(--ink)" }}>
+                {aiCyberChef.name}
+              </h3>
+              <p className="text-[0.92rem] mt-1.5 leading-[1.55]" style={{ color: "var(--muted)" }}>
+                {locale === "en"
+                  ? "25 in-browser encoding, crypto, and log-debugging operations with inline diffs and zero raw payload upload."
+                  : "Ham veri göndermeden tarayıcıda çalışan 25 kodlama, kripto ve log hata ayıklama operasyonu."}
+              </p>
             </div>
           </Link>
         </div>
