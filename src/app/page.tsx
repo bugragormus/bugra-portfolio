@@ -24,6 +24,7 @@ export default function HomePage() {
   const nalburos = getProject("nalburos")!;
   const clipcraft = getProject("clipcraft-studio")!;
   const openswiss = getProject("openswiss")!;
+  const ossIndex = getProject("oss-index")!;
 
   return (
     <div className="shell">
@@ -630,6 +631,70 @@ export default function HomePage() {
               </div>
               <span className="shrink-0 font-mono text-[0.78rem] text-[#5E5E58]">
                 openswiss.bugragormus.dev →
+              </span>
+            </div>
+          </Link>
+
+          {/* OSS Index — Full-width Swiss Public Code Monograph Showcase */}
+          <Link
+            href={`/projects/${ossIndex.slug}`}
+            className="showcase-card md:col-span-2 p-6 flex flex-col justify-between"
+            style={{ backgroundColor: "#FAF9F6", borderColor: "#E5E2DA", color: "#111113" }}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div
+                className="aspect-[16/10] overflow-hidden border"
+                style={{ borderRadius: "var(--radius-sm)", borderColor: "#E5E2DA", backgroundColor: "#FFFFFF" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/oss-index/desktop-catalog.webp"
+                  alt={
+                    locale === "en"
+                      ? "OSS Index catalog homepage with search bar and distribution bars"
+                      : "OSS Index katalog ana sayfası: arama çubuğu ve dağılım çubukları"
+                  }
+                  width={1024}
+                  height={640}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top block zoom-media"
+                />
+              </div>
+              <div
+                className="hidden md:block aspect-[16/10] overflow-hidden border"
+                style={{ borderRadius: "var(--radius-sm)", borderColor: "#E5E2DA", backgroundColor: "#FFFFFF" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/oss-index/desktop-similar.webp"
+                  alt={
+                    locale === "en"
+                      ? "OSS Index semantically similar tools powered by local embeddings"
+                      : "OSS Index yerel embedding ile eşleştirilen semantik benzer araçlar"
+                  }
+                  width={1024}
+                  height={640}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top block zoom-media"
+                />
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div>
+                <span className="meta-label" style={{ color: "#D64526" }}>
+                  {t(ossIndex.domain, locale)} · {t(ossIndex.status, locale)}
+                </span>
+                <h3 className="text-[1.4rem] font-semibold mt-1" style={{ color: "#111113" }}>
+                  {ossIndex.name}
+                </h3>
+                <p className="text-[0.92rem] mt-1.5 leading-[1.55] max-w-[68ch]" style={{ color: "#595960" }}>
+                  {locale === "en"
+                    ? "127 Swiss federal, cantonal, and municipal open-source tools indexed from publiccode.yml v0.5.0 — local all-MiniLM-L6-v2 embeddings, side-by-side compare mode, and zero runtime LLM cost."
+                    : "publiccode.yml v0.5.0 standardından indekslenen 127 İsviçre kamu açık kaynak aracı — yerel all-MiniLM-L6-v2 embedding, yan yana karşılaştırma ve çalışma anında sıfır LLM maliyeti."}
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-[0.78rem] text-[#595960]">
+                oss.bugragormus.dev →
               </span>
             </div>
           </Link>

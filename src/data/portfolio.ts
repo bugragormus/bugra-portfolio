@@ -887,6 +887,145 @@ export const projectsData: ProjectItem[] = [
     ],
   },
   {
+    slug: "oss-index",
+    name: "OSS Index",
+    category: "applied",
+    domain: {
+      en: "Open Source Discovery · Public Code",
+      tr: "Açık Kaynak Keşfi · Kamu Kodu",
+    },
+    status: {
+      en: "Live · Open source (MIT)",
+      tr: "Canlı · Açık kaynak (MIT)",
+    },
+    year: "2026",
+    role: {
+      en: "Data pipeline, local embeddings, Astro frontend & upstream QA",
+      tr: "Veri hattı, yerel embedding, Astro arayüz ve upstream kalite kontrolü",
+    },
+    stack: ["Astro 5", "TypeScript", "React", "Tailwind CSS v4", "MiniSearch", "Transformers.js", "Zod", "Cloudflare Workers"],
+    tagline: {
+      en: "An editorial discovery and search interface for software built by or for the Swiss Confederation, cantons, and municipalities — indexed from swiss/index and publiccode.yml v0.5.0 with zero runtime LLM calls.",
+      tr: "İsviçre Federal Yönetimi, kantonlar ve belediyeler tarafından geliştirilen açık kaynak yazılımlar için editoryal keşif ve arama arayüzü — swiss/index ve publiccode.yml v0.5.0 üzerine kurulu, çalışma anında sıfır LLM maliyeti.",
+    },
+    summary: {
+      en: "OSS Index scans 59 public Swiss GitHub organizations, validates 127 publiccode.yml catalogs with Zod, pre-computes local all-MiniLM-L6-v2 embeddings for semantic neighbors, and ships 260 bilingual static pages on Cloudflare edge.",
+      tr: "OSS Index, 59 İsviçre kamu GitHub organizasyonunu tarar, 127 publiccode.yml kaydını Zod ile doğrular, yerel all-MiniLM-L6-v2 vektörleriyle semantik benzer araçları eşleştirir ve Cloudflare üzerinde 260 çift dilli statik sayfa sunar.",
+    },
+    heroMedia: {
+      src: "/work/oss-index/desktop-catalog.webp",
+      alt: {
+        en: "OSS Index desktop homepage showing command-style search bar, live metrics, and proportional publisher and license distribution bars",
+        tr: "OSS Index masaüstü ana sayfası: komut çubuğu arama, canlı metrikler ve oransal kurum/lisans dağılım çubukları",
+      },
+      caption: {
+        en: "OSS Index catalog at oss.bugragormus.dev with instant bilingual search and clickable distribution bars.",
+        tr: "oss.bugragormus.dev katalog ekranı: anlık çift dilli arama ve tıklanabilir dağılım çubukları.",
+      },
+      width: 1024,
+      height: 640,
+    },
+    gallery: [
+      {
+        src: "/work/oss-index/desktop-grid.webp",
+        alt: {
+          en: "OSS Index filter bar and 3-column card grid with side-by-side compare buttons",
+          tr: "OSS Index filtre çubuğu ve yan yana karşılaştırma butonlu 3 sütunlu kart ızgarası",
+        },
+        caption: {
+          en: "Multi-facet filters and side-by-side comparison mode (up to 3 tools).",
+          tr: "Çoklu filtreler ve yan yana karşılaştırma modu (en fazla 3 araç).",
+        },
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/work/oss-index/desktop-detail.webp",
+        alt: {
+          en: "OSS Index detail page for swisstopo swissgeol-ocr with Overview and publiccode.yml tabs",
+          tr: "swisstopo swissgeol-ocr detay sayfası: Genel bakış ve publiccode.yml sekmeleri",
+        },
+        caption: {
+          en: "Monograph detail view with copyable raw publiccode.yml source tab and automated quality notes.",
+          tr: "Kopyalanabilir ham publiccode.yml sekmesi ve otomatik veri kalitesi notları içeren detay sayfası.",
+        },
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/work/oss-index/desktop-similar.webp",
+        alt: {
+          en: "Semantically similar tools matched using build-time local all-MiniLM-L6-v2 embeddings",
+          tr: "Build-time yerel all-MiniLM-L6-v2 vektörleriyle eşleştirilen anlamsal olarak benzer araçlar",
+        },
+        caption: {
+          en: "Zero-key semantic neighbor matching computed at build time via Transformers.js.",
+          tr: "Transformers.js ile build-time hesaplanan anahtarsız semantik benzer araç eşleştirmesi.",
+        },
+        width: 1024,
+        height: 640,
+      },
+    ],
+    highlights: [
+      { label: { en: "Indexed tools", tr: "İndekslenen araç" }, value: "127 (23 orgs)" },
+      { label: { en: "Static pages", tr: "Statik sayfa" }, value: "260 EN/TR" },
+      { label: { en: "Runtime LLM cost", tr: "Çalışma anı LLM" }, value: "$0 (0 keys)" },
+      { label: { en: "Local embeddings", tr: "Yerel embedding" }, value: "all-MiniLM-L6-v2" },
+    ],
+    sections: [
+      {
+        title: { en: "Zero-key pipeline & local semantic embeddings", tr: "Anahtarsız pipeline ve yerel semantik vektörler" },
+        body: {
+          en: "Instead of running a backend database or calling paid LLM APIs per query, a weekly GitHub Actions pipeline scans swiss/index organizations, validates each publiccode.yml file against a Zod schema, and generates q8 local embeddings using Transformers.js (Xenova/all-MiniLM-L6-v2).",
+          tr: "Sunucu veritabanı veya sorgu başına ücretli LLM API'si yerine haftalık GitHub Actions pipeline'ı swiss/index organizasyonlarını tarar, her publiccode.yml dosyasını Zod şemasıyla doğrular ve Transformers.js (Xenova/all-MiniLM-L6-v2) ile q8 yerel embedding vektörleri üretir.",
+        },
+        bullets: [
+          {
+            en: "Client-side MiniSearch with weighted fields, score cutoffs, and a bilingual EN/TR intent synonym map.",
+            tr: "Ağırlıklı alanlar, skor eşiği ve çift dilli EN/TR eşanlamlılık sözlüğüyle istemci taraflı MiniSearch.",
+          },
+          {
+            en: "Build-time cosine similarity surfaces 4 accurate semantic neighbors on every tool detail page with zero runtime model downloads.",
+            tr: "Build-time kosinüs benzerliğiyle her detay sayfasında tarayıcıya model indirmeden 4 semantik benzer araç.",
+          },
+          {
+            en: "Optional BYOK --enrich=llm CLI mode exists for forks while keeping the live site completely key-free.",
+            tr: "Fork'layanlar için opsiyonel BYOK --enrich=llm CLI modu; canlı site ise tamamen anahtarsız çalışır.",
+          },
+        ],
+      },
+      {
+        title: { en: "Real upstream data-quality findings", tr: "Gerçek upstream veri kalitesi bulguları" },
+        body: {
+          en: "Automated normalization surfaced 21 non-fatal schema issues across public Swiss repositories — including missing categories, empty keys parsing as null, and unquoted Markdown links breaking YAML 1.2 parsers. Two minimal fixes were prepared and pushed as fork branches for opendata-swiss/ogdch-handbook and swisstopo/topo-satromo.",
+          tr: "Otomatik normalizasyon, İsviçre kamu repolarında 21 şema bulgusu ortaya çıkardı: eksik kategoriler, null olarak parse edilen boş anahtarlar ve katı YAML parser'larını bozan tırnaksız Markdown bağlantıları. opendata-swiss/ogdch-handbook ve swisstopo/topo-satromo için iki minimal düzeltme fork branch'i hazırlandı.",
+        },
+      },
+    ],
+    limitations: [
+      {
+        en: "Only repositories with a root publiccode.yml on GitHub are currently indexed (GitLab orgs and repos without publiccode.yml are not yet included).",
+        tr: "Şu an yalnızca GitHub üzerinde kök dizinde publiccode.yml bulunan repolar indeksleniyor (GitLab org'ları ve YAML dosyası olmayan repolar henüz dahil değil).",
+      },
+      {
+        en: "Turkish mode localizes the UI, categories, and filters, while upstream publiccode.yml descriptions fall back honestly to their source language with an EN badge.",
+        tr: "Türkçe mod arayüzü, kategorileri ve filtreleri yerelleştirir; üst akış publiccode.yml açıklamaları dürüst biçimde EN rozetiyle kaynak dilinde gösterilir.",
+      },
+    ],
+    links: [
+      {
+        label: { en: "Live app", tr: "Canlı uygulama" },
+        href: "https://oss.bugragormus.dev",
+        external: true,
+      },
+      {
+        label: { en: "GitHub repository", tr: "GitHub reposu" },
+        href: "https://github.com/bugragormus/oss-index",
+        external: true,
+      },
+    ],
+  },
+  {
     slug: "settly",
     name: "SETTLY",
     category: "products",
