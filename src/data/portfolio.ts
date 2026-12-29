@@ -926,7 +926,9 @@ export const projectsData: ProjectItem[] = [
       "HTTP / Threading",
       "FFmpeg",
       "Kokoro v1.0",
-      "ElevenLabs",
+      "ElevenLabs API",
+      "BytePlus Seedream",
+      "Google Colab (CUDA)",
       "Cloudflare R2",
       "HTML / JS / CSS",
     ],
@@ -1053,6 +1055,27 @@ export const projectsData: ProjectItem[] = [
           {
             en: "Progressive low-pass softening across Anchor → Settle → Drift, gentle de-harshing for male resonance, multi-layer weighted ambience blending, dissolve tails, and peak-ceiling verification.",
             tr: "Anchor → Settle → Drift fazlarında kademeli low-pass yumuşatma, erkek seste tiz sertliği azaltma, ağırlıklı çok katmanlı ambiyans miksleme, dissolve kuyruğu ve tepe seviye (peak) doğrulaması.",
+          },
+        ],
+      },
+      {
+        title: { en: "Automated asset pipelines & GPU offloading", tr: "Otomatik varlık hatları ve GPU aktarımı" },
+        body: {
+          en: "Beyond the control panel, a suite of standalone Python scripts automates large-batch media generation with dry-run modes, resume-safe skipping, and strict catalog schemas so dozens of episodes can be expanded without repetitive manual work.",
+          tr: "Kontrol panelinin ötesinde, bağımsız Python betikleri; dry-run modları, kaldığı yerden devam etme ve katı katalog şemalarıyla büyük hacimli medya üretimini otomatikleştirerek onlarca bölümün tekrar eden manuel iş olmadan ölçeklenmesini sağlar.",
+        },
+        bullets: [
+          {
+            en: "API-driven audio, SFX & music builders (ElevenLabs): batch scripts generate ambient beds, foley/micro-SFX packs, country music beds, and transition stings directly into structured folders with automatic format normalization.",
+            tr: "API tabanlı ses, SFX ve müzik üreticileri (ElevenLabs): toplu betikler ortam döngülerini, mikro-SFX paketlerini, ülke müzik yataklarını ve geçiş seslerini otomatik format normalizasyonuyla doğrudan yapılandırılmış klasörlere yazar.",
+          },
+          {
+            en: "Style-locked artwork automation (BytePlus ModelArk / Seedream): generate_artwork_byteplus.py reads season plans (SEASON_2_PLAN.json, SEASON_3_PLAN.json), attaches a base64 --ref image for consistent visual style, and center-crops outputs to exact 5:4 cover (1080×864) and 4:5 player (864×1080) PNGs.",
+            tr: "Stil kilitli görsel otomasyonu (BytePlus ModelArk / Seedream): generate_artwork_byteplus.py sezon planlarını (SEASON_2_PLAN.json, SEASON_3_PLAN.json) okur, görsel tutarlılık için base64 --ref referans görselini ekler ve çıktıları tam 5:4 kapak (1080×864) ve 4:5 player (864×1080) PNG ölçülerine kırpar.",
+          },
+          {
+            en: "Cloud GPU offloading (Google Colab): colab_build_voices.ipynb packs scripts and custom blended voice tensors into a lightweight zip, renders multi-voice narration stems on CUDA T4 GPUs with Google Drive persistence, and applies the exact same FFmpeg mastering chain as the local builder.",
+            tr: "Bulut GPU aktarımı (Google Colab): colab_build_voices.ipynb senaryoları ve özel harmanlanmış ses tensörlerini hafif bir zip paketinde toplar; Google Drive kalıcılığıyla CUDA T4 GPU üzerinde çoklu anlatıcı stem’lerini yerel FFmpeg mastering zinciriyle birebir üretir.",
           },
         ],
       },
