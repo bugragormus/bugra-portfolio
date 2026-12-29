@@ -25,6 +25,7 @@ export default function HomePage() {
   const clipcraft = getProject("clipcraft-studio")!;
   const openswiss = getProject("openswiss")!;
   const ossIndex = getProject("oss-index")!;
+  const promptLedger = getProject("prompt-ledger")!;
 
   return (
     <div className="shell">
@@ -695,6 +696,70 @@ export default function HomePage() {
               </div>
               <span className="shrink-0 font-mono text-[0.78rem] text-[#595960]">
                 oss.bugragormus.dev →
+              </span>
+            </div>
+          </Link>
+
+          {/* PromptLedger — Full-width Dark Engineering Registry Showcase */}
+          <Link
+            href={`/projects/${promptLedger.slug}`}
+            className="showcase-card md:col-span-2 p-6 flex flex-col justify-between"
+            style={{ backgroundColor: "#0B0D11", borderColor: "#232833", color: "#F3F4F6" }}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div
+                className="aspect-[16/10] overflow-hidden border"
+                style={{ borderRadius: "var(--radius-sm)", borderColor: "#232833", backgroundColor: "#12151B" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/prompt-ledger/dashboard-dark.webp"
+                  alt={
+                    locale === "en"
+                      ? "PromptLedger dark mode overview with KPI strip and active HTTP 400 guardrail warning"
+                      : "PromptLedger koyu tema özet paneli: KPI şeridi ve aktif HTTP 400 guardrail uyarısı"
+                  }
+                  width={1024}
+                  height={640}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top block zoom-media"
+                />
+              </div>
+              <div
+                className="hidden md:block aspect-[16/10] overflow-hidden border"
+                style={{ borderRadius: "var(--radius-sm)", borderColor: "#232833", backgroundColor: "#12151B" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/prompt-ledger/prompts-diff.webp"
+                  alt={
+                    locale === "en"
+                      ? "PromptLedger side-by-side prompt diff view with inline eval scores"
+                      : "PromptLedger satır içi eval skorlu yan yana prompt diff görünümü"
+                  }
+                  width={1024}
+                  height={640}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top block zoom-media"
+                />
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div>
+                <span className="meta-label" style={{ color: "#60A5FA" }}>
+                  {t(promptLedger.domain, locale)} · {t(promptLedger.status, locale)}
+                </span>
+                <h3 className="text-[1.4rem] font-semibold mt-1 text-white">
+                  {promptLedger.name}
+                </h3>
+                <p className="text-[0.92rem] mt-1.5 leading-[1.55] max-w-[68ch]" style={{ color: "#A1A8B3" }}>
+                  {locale === "en"
+                    ? "Lightweight AI Model & Prompt Registry inspired by GCHQ Bailo — Cloudflare Workers + D1, GitHub OAuth, live HTTP 400 guardrails, side-by-side diff with eval scores, custom models, and $0 infra."
+                    : "GCHQ Bailo’dan ilham alan hafif AI Model ve Prompt kayıt paneli — Cloudflare Workers + D1, GitHub OAuth, canlı HTTP 400 guardrails, eval skorlu yan yana diff, özel modeller ve $0 altyapı."}
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-[0.78rem]" style={{ color: "#A1A8B3" }}>
+                ledger.bugragormus.dev →
               </span>
             </div>
           </Link>

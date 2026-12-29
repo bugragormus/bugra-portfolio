@@ -1742,6 +1742,122 @@ export const projectsData: ProjectItem[] = [
       { label: { en: "Visit site", tr: "Siteye git" }, href: "https://troysarl.com", external: true },
     ],
   },
+  {
+    slug: "prompt-ledger",
+    name: "PromptLedger",
+    category: "products",
+    domain: { en: "AI Registry · Web App", tr: "AI Kayıt Paneli · Web Uygulaması" },
+    status: { en: "v1.2 · Live on Cloudflare", tr: "v1.2 · Cloudflare’de yayında" },
+    year: "2026",
+    role: {
+      en: "Product design, React SPA, Cloudflare Worker API & D1 schema",
+      tr: "Ürün tasarımı, React SPA, Cloudflare Worker API ve D1 şeması",
+    },
+    stack: ["React 19", "TypeScript", "Tailwind CSS v4", "Cloudflare Workers", "Hono", "D1 (SQLite)", "GitHub OAuth", "Zod", "Vitest"],
+    tagline: {
+      en: "Lightweight AI Model & Prompt Registry for small teams and indie developers — inspired by GCHQ Bailo, without the enterprise bloat.",
+      tr: "Küçük ekipler ve indie geliştiriciler için kurumsal şişkinlikten arındırılmış hafif AI Model ve Prompt kayıt paneli — GCHQ Bailo’dan ilham alınmıştır.",
+    },
+    summary: {
+      en: "Track which model, thinking_level, prompt version, eval score, HTTP 400 guardrail status, and monthly cost power every AI feature in your product. Runs at $0 on Cloudflare Workers + D1 with instant unauthenticated demo sandbox, GitHub OAuth sync, unified/side-by-side diffs, custom models, and Bailo-compatible JSON export.",
+      tr: "Ürününüzdeki her AI özelliğinde hangi modelin, thinking_level ayarının, prompt sürümünün, eval skorunun, HTTP 400 guardrail durumunun ve aylık maliyetin çalıştığını tek panelde takip edin. Cloudflare Workers + D1 üzerinde $0 maliyetle çalışır; girişsiz demo sandbox, GitHub OAuth senkronu, yan yana diff, özel model ekleme ve Bailo-uyumlu JSON dışa aktarımı sunar.",
+    },
+    accentBg: "#0B0D11",
+    accentText: "#F3F4F6",
+    heroMedia: {
+      src: "/work/prompt-ledger/dashboard-dark.webp",
+      alt: {
+        en: "PromptLedger dark mode overview dashboard with KPI strip and active HTTP 400 warning banner",
+        tr: "PromptLedger koyu tema özet paneli: KPI şeridi ve aktif HTTP 400 uyarı bandı",
+      },
+      caption: {
+        en: "PromptLedger Overview — live HTTP 400 guardrail detection on Gemini 4 configs.",
+        tr: "PromptLedger Genel Bakış — Gemini 4 yapılandırmalarında canlı HTTP 400 tespiti.",
+      },
+      width: 1024,
+      height: 640,
+    },
+    gallery: [
+      {
+        src: "/work/prompt-ledger/dashboard-dark.webp",
+        alt: { en: "PromptLedger dashboard overview", tr: "PromptLedger özet paneli" },
+        caption: { en: "Overview & HTTP 400 traps", tr: "Özet ve HTTP 400 uyarıları" },
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/work/prompt-ledger/prompts-diff.webp",
+        alt: { en: "Side-by-side prompt version diff with inline eval scores", tr: "Satır içi eval skorlu yan yana prompt diff görünümü" },
+        caption: { en: "Side-by-side diff & eval scores", tr: "Yan yana diff ve eval skorları" },
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/work/prompt-ledger/model-matrix.webp",
+        alt: { en: "Model reference matrix with local MLX/Ollama and custom models", tr: "Yerel MLX/Ollama ve özel model destekli model matrisi" },
+        caption: { en: "Model matrix & custom models", tr: "Model matrisi ve özel modeller" },
+        width: 1024,
+        height: 640,
+      },
+      {
+        src: "/work/prompt-ledger/cost-chart.webp",
+        alt: { en: "Monthly token cost simulator and stacked bar comparison chart", tr: "Aylık token maliyet simülatörü ve karşılaştırma grafiği" },
+        caption: { en: "Monthly cost simulator", tr: "Aylık maliyet simülatörü" },
+        width: 1024,
+        height: 640,
+      },
+    ],
+    highlights: [
+      { label: { en: "Edge startup", tr: "Edge başlatma" }, value: "5–16 ms" },
+      { label: { en: "Main JS bundle", tr: "Ana JS paketi" }, value: "425 kB" },
+      { label: { en: "Unit tests", tr: "Birim testleri" }, value: "12 / 12" },
+      { label: { en: "Infra cost", tr: "Altyapı maliyeti" }, value: "$0 / mo" },
+    ],
+    sections: [
+      {
+        title: { en: "The problem", tr: "Problem" },
+        body: {
+          en: "Enterprise ML governance tools like GCHQ Bailo are built for large organizations with MongoDB stacks, approval committees, and RBAC matrices. Solo developers and small studios just need one fast place to see which model, thinking level, prompt version, and cost run inside each AI feature—and catch breaking API mistakes before shipping.",
+          tr: "GCHQ Bailo gibi kurumsal ML yönetişim araçları MongoDB yığınları, onay komiteleri ve karmaşık rol matrisleriyle büyük kurumlara hitap eder. Tek geliştiriciler ve küçük stüdyoların ihtiyacı ise her AI özelliğinde hangi modelin, thinking seviyesinin, prompt sürümünün ve maliyetin çalıştığını 10 saniyede görüp kırıcı API hatalarını yayına çıkmadan yakalamaktır.",
+        },
+      },
+      {
+        title: { en: "Architecture & reliability", tr: "Mimari ve güvenilirlik" },
+        body: {
+          en: "Deployed as a single Cloudflare Worker serving static React 19 SPA assets alongside a Hono REST API backed by Cloudflare D1 (SQLite). Authentication uses GitHub OAuth with CSRF state cookies and HMAC-SHA256 signed HttpOnly session cookies. Logged-out visitors land directly on a populated demo workspace with localStorage sandbox editing; first-time signed-in users can import the demo workspace to D1 with one click via a batched, ID-remapped POST /api/import endpoint.",
+          tr: "Statik React 19 SPA varlıklarını ve Cloudflare D1 (SQLite) destekli Hono REST API’yi tek bir Cloudflare Worker altında sunar. Kimlik doğrulama CSRF korumalı GitHub OAuth ve HMAC-SHA256 imzalı HttpOnly oturum çereziyle çalışır. Giriş yapmamış ziyaretçiler doğrudan dolu bir demo alanında localStorage sandbox ile deneyebilir; ilk kez giriş yapan kullanıcılar tek tıkla demo projelerini D1 bulutuna aktarabilir.",
+        },
+        bullets: [
+          {
+            en: "Live Gemini 4 guardrail engine flags HTTP 400 traps (thinking_budget, MINIMAL, XHIGH on gemini-4-carbon), parallel tool signature order, continuation stability, and caching prefix thresholds (< 4,096 tokens).",
+            tr: "Canlı Gemini 4 guardrail motoru HTTP 400 tuzaklarını (thinking_budget, MINIMAL, gemini-4-carbon üzerinde XHIGH), paralel tool signature sırasını, continuation sabitliğini ve 4.096 token cache eşiklerini anlık yakalar.",
+          },
+          {
+            en: "Prompt versioning with unified/side-by-side diff, inline eval status/score/notes (pass/fail, 0–100), one-click Activate, and copy-ready Interactions API snippets (Python & TypeScript).",
+            tr: "Birleşik/yan yana diff, satır içi eval durumu/skoru/notu (geçti/başarısız, 0–100), tek tıkla aktif etme ve kopyalamaya hazır Interactions API kod parçaları (Python ve TypeScript).",
+          },
+          {
+            en: "Multi-provider support: Gemini 4 reference matrix, Local (MLX / Ollama) $0 preset, custom user-defined models, ⌘K command palette, full EN/TR i18n, and Bailo-compatible JSON export.",
+            tr: "Çoklu sağlayıcı desteği: Gemini 4 referans matrisi, Local (MLX / Ollama) $0 hazır ayarı, kullanıcı tanımlı özel modeller, ⌘K komut paleti, tam EN/TR desteği ve Bailo-uyumlu JSON dışa aktarımı.",
+          },
+        ],
+      },
+    ],
+    limitations: [
+      {
+        en: "No live LLM eval runner yet—prompt eval scores are lightweight manual snapshots to keep v1 free of stored user API keys.",
+        tr: "Henüz canlı LLM eval çalıştırıcısı yok; v1’de kullanıcı API anahtarı saklamamak için eval skorları hafif manuel kayıtlar olarak tutulur.",
+      },
+      {
+        en: "Integrates with the Bailo ecosystem via Bailo-compatible JSON export rather than syncing to a live enterprise Bailo server.",
+        tr: "Canlı bir kurumsal Bailo sunucusuna bağlanmak yerine Bailo-uyumlu JSON dışa aktarımıyla köprü kurar.",
+      },
+    ],
+    links: [
+      { label: { en: "Open live app", tr: "Uygulamayı aç" }, href: "https://ledger.bugragormus.dev", external: true },
+      { label: { en: "View source on GitHub", tr: "GitHub’da incele" }, href: "https://github.com/bugragormus/prompt-ledger", external: true },
+    ],
+  },
 ];
 
 export const archiveList = [
